@@ -179,10 +179,11 @@ BUL_academy_category = {
 		}
 		complete_effect = {
 			add_to_variable = { BUL_academy_active_studies = 1 }
-			BUL_academy_consume_cram_charge_effect = yes
+			BUL_academy_consume_cram_pol_effect = yes
 		}
 		remove_effect = {
 			subtract_from_variable = { BUL_academy_active_studies = 1 }
+			BUL_academy_sync_study_days_effect = yes
 			add_to_variable = { BUL_study_pol_prog = 1 }
 			if = {
 				limit = { NOT = { check_variable = { BUL_study_pol_prog < BUL_study_pol_need } } }
@@ -222,10 +223,11 @@ BUL_academy_category = {
 		}
 		complete_effect = {
 			add_to_variable = { BUL_academy_active_studies = 1 }
-			BUL_academy_consume_cram_charge_effect = yes
+			BUL_academy_consume_cram_tech_effect = yes
 		}
 		remove_effect = {
 			subtract_from_variable = { BUL_academy_active_studies = 1 }
+			BUL_academy_sync_study_days_effect = yes
 			add_to_variable = { BUL_study_tech_prog = 1 }
 			if = {
 				limit = { NOT = { check_variable = { BUL_study_tech_prog < BUL_study_tech_need } } }
@@ -265,10 +267,11 @@ BUL_academy_category = {
 		}
 		complete_effect = {
 			add_to_variable = { BUL_academy_active_studies = 1 }
-			BUL_academy_consume_cram_charge_effect = yes
+			BUL_academy_consume_cram_prod_effect = yes
 		}
 		remove_effect = {
 			subtract_from_variable = { BUL_academy_active_studies = 1 }
+			BUL_academy_sync_study_days_effect = yes
 			add_to_variable = { BUL_study_prod_prog = 1 }
 			if = {
 				limit = { NOT = { check_variable = { BUL_study_prod_prog < BUL_study_prod_need } } }
@@ -307,10 +310,11 @@ BUL_academy_category = {
 		}
 		complete_effect = {
 			add_to_variable = { BUL_academy_active_studies = 1 }
-			BUL_academy_consume_cram_charge_effect = yes
+			BUL_academy_consume_cram_mil_effect = yes
 		}
 		remove_effect = {
 			subtract_from_variable = { BUL_academy_active_studies = 1 }
+			BUL_academy_sync_study_days_effect = yes
 			add_to_variable = { BUL_study_mil_prog = 1 }
 			if = {
 				limit = { NOT = { check_variable = { BUL_study_mil_prog < BUL_study_mil_need } } }

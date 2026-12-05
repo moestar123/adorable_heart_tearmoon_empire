@@ -505,12 +505,57 @@ BUL_academy_sync_study_days_effect = {
 	}
 }
 
-BUL_academy_consume_cram_charge_effect = {
+BUL_academy_consume_cram_pol_effect = {
 	if = {
 		limit = { check_variable = { BUL_academy_cram_charges > 0 } }
 		subtract_from_variable = { BUL_academy_cram_charges = 1 }
+		if = {
+			limit = { check_variable = { BUL_academy_cram_charges = 0 } }
+			# HOI4 先执行 complete_effect 再读取 days_remove：保留当前启动科目减5天，其余三科立刻恢复原价，待 remove_effect 统一同步
+			set_variable = { BUL_study_tech_days = 30 }
+			set_variable = { BUL_study_prod_days = 35 }
+			set_variable = { BUL_study_mil_days = 35 }
+		}
 	}
-	BUL_academy_sync_study_days_effect = yes
+}
+
+BUL_academy_consume_cram_tech_effect = {
+	if = {
+		limit = { check_variable = { BUL_academy_cram_charges > 0 } }
+		subtract_from_variable = { BUL_academy_cram_charges = 1 }
+		if = {
+			limit = { check_variable = { BUL_academy_cram_charges = 0 } }
+			set_variable = { BUL_study_pol_days = 25 }
+			set_variable = { BUL_study_prod_days = 35 }
+			set_variable = { BUL_study_mil_days = 35 }
+		}
+	}
+}
+
+BUL_academy_consume_cram_prod_effect = {
+	if = {
+		limit = { check_variable = { BUL_academy_cram_charges > 0 } }
+		subtract_from_variable = { BUL_academy_cram_charges = 1 }
+		if = {
+			limit = { check_variable = { BUL_academy_cram_charges = 0 } }
+			set_variable = { BUL_study_pol_days = 25 }
+			set_variable = { BUL_study_tech_days = 30 }
+			set_variable = { BUL_study_mil_days = 35 }
+		}
+	}
+}
+
+BUL_academy_consume_cram_mil_effect = {
+	if = {
+		limit = { check_variable = { BUL_academy_cram_charges > 0 } }
+		subtract_from_variable = { BUL_academy_cram_charges = 1 }
+		if = {
+			limit = { check_variable = { BUL_academy_cram_charges = 0 } }
+			set_variable = { BUL_study_pol_days = 25 }
+			set_variable = { BUL_study_tech_days = 30 }
+			set_variable = { BUL_study_prod_days = 35 }
+		}
+	}
 }
 
 BUL_academy_sync_thought_bar_effect = {
