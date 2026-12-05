@@ -1,0 +1,19 @@
+spriteTypes = {
+	# ==================== MAC 桑克兰德王国 领袖、副领袖与将领 ====================
+	spriteType = {
+		name = "GFX_MAC_sion_sol_sunkland"
+		texturefile = "gfx/leaders/MAC/MAC_sion_sol_sunkland.png"
+	}
+	spriteType = {
+		name = "GFX_MAC_tiona_rudolvon_deputy"
+		texturefile = "gfx/leaders/MAC/MAC_tiona_rudolvon_deputy.png"
+	}
+	spriteType = {
+		name = "GFX_MAC_tiona_rudolvon_small"
+		texturefile = "gfx/leaders/MAC/small/MAC_tiona_rudolvon_small.png"
+	}
+	spriteType = {
+		name = "GFX_MAC_keithwood"
+		texturefile = "gfx/leaders/MAC/MAC_keithwood.png"
+	}
+}

@@ -1,0 +1,273 @@
+guiTypes = {
+	# ==================== 右下角浮动入口按钮：米娅的日记（位于袭击行动上方） ====================
+	containerWindowType = {
+		name = "BUL_mia_diary_btn_window"
+		position = { x = -196 y = -348 }
+		size = { width = 184 height = 64 }
+		Orientation = LOWER_RIGHT
+		moveable = yes
+		click_to_front = yes
+
+		buttonType = {
+			name = "btn_toggle_mia_diary"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_BUL_mia_diary_btn"
+			pdx_tooltip = "BUL_mia_diary_btn_tt"
+			clicksound = click_default
+		}
+
+		instantTextBoxType = {
+			name = "mia_diary_btn_title"
+			position = { x = 58 y = 12 }
+			font = "hoi_18mbs"
+			text = "BUL_mia_diary_title"
+			maxWidth = 116
+			maxHeight = 22
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "mia_diary_btn_sub"
+			position = { x = 58 y = 36 }
+			font = "hoi_16mbs"
+			text = "BUL_mia_diary_btn_sub_loc"
+			maxWidth = 116
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "mia_diary_alert_badge"
+			spriteType = "GFX_BUL_mia_diary_alert"
+			position = { x = 162 y = -4 }
+			alwaystransparent = yes
+		}
+	}
+
+	# ==================== 主弹窗：米娅的日记（960x640） ====================
+	containerWindowType = {
+		name = "BUL_mia_diary_window"
+		position = { x = 0 y = 0 }
+		size = { width = 960 height = 640 }
+		Orientation = center
+		origo = center
+		moveable = yes
+		click_to_front = yes
+		fade_time = 180
+		fade_type = linear
+
+		# ---------- 第 0 页：封面与右侧简介 ----------
+		iconType = {
+			name = "diary_cover_bg"
+			spriteType = "GFX_BUL_mia_diary_cover_bg"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "diary_cover_title"
+			position = { x = 472 y = 76 }
+			font = "Lines_36"
+			text = "BUL_mia_diary_cover_title"
+			maxWidth = 432
+			maxHeight = 46
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "diary_cover_desc"
+			position = { x = 488 y = 166 }
+			font = "hoi_18mbs"
+			text = "BUL_mia_diary_cover_desc"
+			maxWidth = 400
+			maxHeight = 290
+			format = left
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "diary_cover_progress"
+			position = { x = 488 y = 476 }
+			font = "hoi_16mbs"
+			text = "BUL_mia_diary_cover_progress"
+			maxWidth = 400
+			maxHeight = 26
+			format = center
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "btn_open_diary"
+			position = { x = 578 y = 516 }
+			quadTextureSprite = "GFX_BUL_mia_diary_open_btn"
+			buttonText = "BUL_mia_diary_open_btn_txt"
+			buttonFont = "hoi_20bs"
+			pdx_tooltip = "BUL_mia_diary_open_btn_tt"
+			clicksound = click_default
+		}
+
+		# ---------- 第 1+ 页：双页展开（左侧可滚动正文，右侧抉择） ----------
+		iconType = {
+			name = "diary_spread_bg"
+			spriteType = "GFX_BUL_mia_diary_spread_bg"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "diary_left_header"
+			position = { x = 56 y = 52 }
+			font = "Lines_20"
+			text = "BUL_mia_diary_chapter_title_loc"
+			maxWidth = 396
+			maxHeight = 32
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "diary_left_body"
+			position = { x = 62 y = 106 }
+			font = "hoi_18mbs"
+			text = "BUL_mia_diary_chapter_body_loc"
+			maxWidth = 376
+			maxHeight = 430
+			format = left
+			scrollbartype = "standardtext_slider"
+		}
+
+		instantTextBoxType = {
+			name = "diary_right_header"
+			position = { x = 508 y = 52 }
+			font = "Lines_20"
+			text = "BUL_mia_diary_right_header"
+			maxWidth = 396
+			maxHeight = 32
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "diary_right_hint"
+			position = { x = 514 y = 110 }
+			font = "hoi_16mbs"
+			text = "BUL_mia_diary_choice_status_loc"
+			maxWidth = 384
+			maxHeight = 36
+			format = center
+			alwaystransparent = yes
+		}
+
+		# 两个可选抉择卡片（未抉择时显示）
+		buttonType = {
+			name = "btn_diary_choice_1"
+			position = { x = 522 y = 174 }
+			quadTextureSprite = "GFX_BUL_mia_diary_choice_btn"
+			pdx_tooltip = "BUL_mia_diary_choice_warn_tt"
+			clicksound = click_default
+		}
+
+		instantTextBoxType = {
+			name = "diary_choice_1_text"
+			position = { x = 542 y = 194 }
+			font = "hoi_18mbs"
+			text = "BUL_mia_diary_opt1_loc"
+			maxWidth = 328
+			maxHeight = 86
+			format = left
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "btn_diary_choice_2"
+			position = { x = 522 y = 326 }
+			quadTextureSprite = "GFX_BUL_mia_diary_choice_btn"
+			pdx_tooltip = "BUL_mia_diary_choice_warn_tt"
+			clicksound = click_default
+		}
+
+		instantTextBoxType = {
+			name = "diary_choice_2_text"
+			position = { x = 542 y = 346 }
+			font = "hoi_18mbs"
+			text = "BUL_mia_diary_opt2_loc"
+			maxWidth = 328
+			maxHeight = 86
+			format = left
+			alwaystransparent = yes
+		}
+
+		# 已抉择锁定火漆卡片（做出选择后另一选项消失、仅展示此卡片）
+		iconType = {
+			name = "diary_choice_locked_card"
+			spriteType = "GFX_BUL_mia_diary_choice_locked"
+			position = { x = 522 y = 224 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "diary_choice_locked_label"
+			position = { x = 544 y = 242 }
+			font = "hoi_16mbs"
+			text = "BUL_mia_diary_choice_locked_label"
+			maxWidth = 250
+			maxHeight = 22
+			format = left
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "diary_choice_locked_text"
+			position = { x = 544 y = 274 }
+			font = "hoi_18mbs"
+			text = "BUL_mia_diary_chosen_text_loc"
+			maxWidth = 300
+			maxHeight = 88
+			format = left
+			alwaystransparent = yes
+		}
+
+		# 底部翻页栏
+		buttonType = {
+			name = "btn_diary_prev"
+			position = { x = 60 y = 558 }
+			quadTextureSprite = "GFX_BUL_mia_diary_nav_btn"
+			buttonText = "BUL_mia_diary_prev_label_loc"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+
+		instantTextBoxType = {
+			name = "diary_page_indicator"
+			position = { x = 380 y = 564 }
+			font = "hoi_18mbs"
+			text = "BUL_mia_diary_page_indicator"
+			maxWidth = 200
+			maxHeight = 24
+			format = center
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "btn_diary_next"
+			position = { x = 776 y = 558 }
+			quadTextureSprite = "GFX_BUL_mia_diary_nav_btn"
+			buttonText = "BUL_mia_diary_next_label"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "BUL_mia_diary_next_tt"
+			clicksound = click_default
+		}
+
+		# 右上关闭按钮（常驻）
+		buttonType = {
+			name = "btn_close_mia_diary"
+			position = { x = 916 y = 12 }
+			quadTextureSprite = "GFX_BUL_mia_diary_close_btn"
+			shortcut = "ESCAPE"
+			clicksound = click_close
+		}
+	}
+}

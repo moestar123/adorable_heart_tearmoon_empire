@@ -1,0 +1,38 @@
+# ==================== 迪阿姆帝国 专属特殊纪年 Scripted GUI ====================
+scripted_gui = {
+	BUL_time_window = {
+		context_type = player_context
+		window_name = "BUL_time_window"
+		visible = {
+			is_ai = no
+			original_tag = BUL
+			has_country_flag = BUL_use_tearmoon_calendar
+			NOT = { has_country_flag = BUL_time_window_hidden }
+		}
+		ai_enabled = { always = no }
+
+		effects = {
+			close_button_click = {
+				set_country_flag = BUL_time_window_hidden
+			}
+		}
+	}
+
+	BUL_time_open_window = {
+		context_type = player_context
+		window_name = "BUL_time_open_window"
+		visible = {
+			is_ai = no
+			original_tag = BUL
+			has_country_flag = BUL_use_tearmoon_calendar
+			has_country_flag = BUL_time_window_hidden
+		}
+		ai_enabled = { always = no }
+
+		effects = {
+			open_button_click = {
+				clr_country_flag = BUL_time_window_hidden
+			}
+		}
+	}
+}

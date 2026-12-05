@@ -1,0 +1,199 @@
+capital = 48
+
+set_stability = 0.25
+set_war_support = 0.20
+
+set_research_slots = 3
+set_convoys = 25
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	gw_artillery = 1
+	interwar_artillery = 1
+	magic_weapons0 = 1
+	magic_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	fuel_silos = 1
+	basic_train = 1
+}
+
+if = {
+	limit = { has_dlc = "No Step Back" }
+	set_technology = {
+		gwtank_chassis = 1
+	}
+	else = {
+		set_technology = {
+			gwtank = 1
+		}
+	}
+}
+
+set_oob = "BUL_1936"
+
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		early_ship_hull_light = 1
+		early_ship_hull_cruiser = 1
+		early_ship_hull_submarine = 1
+		basic_depth_charges = 1
+		basic_torpedo = 1
+		basic_battery = 1
+		basic_light_battery = 1
+	}
+	else = {
+		set_technology = {
+			early_destroyer = 1
+			early_light_cruiser = 1
+			early_submarine = 1
+		}
+	}
+}
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_technology = {
+		iw_small_airframe = 1
+		aa_lmg = 1
+		engines_1 = 1
+	}
+	set_air_oob = "BUL_1936_air_bba"
+	else = {
+		set_technology = {
+			early_fighter = 1
+		}
+		set_air_oob = "BUL_1936_air_legacy"
+	}
+}
+
+set_cosmetic_tag = BUL_tearmoon
+
+set_party_name = {
+	ideology = neutrality
+	long_name = BUL_tearmoon_neutrality_party_long
+	name = BUL_tearmoon_neutrality_party
+}
+set_party_name = {
+	ideology = democratic
+	long_name = BUL_tearmoon_democratic_party_long
+	name = BUL_tearmoon_democratic_party
+}
+set_party_name = {
+	ideology = communism
+	long_name = BUL_tearmoon_communism_party_long
+	name = BUL_tearmoon_communism_party
+}
+set_party_name = {
+	ideology = fascism
+	long_name = BUL_tearmoon_fascism_party_long
+	name = BUL_tearmoon_fascism_party
+}
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1935.1.22"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	neutrality = 65
+	democratic = 15
+	communism = 15
+	fascism = 5
+}
+
+add_ideas = {
+	BUL_dying_empire_idea
+	BUL_regency_council_deputy
+	volunteer_only
+}
+
+set_variable = { welcome_ui_var = 1 }
+set_variable = { Country_History_Page_Var = 1 }
+set_variable = { deputy_country_leader_var = token:BUL_regency_council_deputy }
+set_country_flag = BUL_use_tearmoon_calendar
+set_variable = { BUL_era_type = 1 }
+set_variable = { BUL_era_year = 28 }
+set_variable = { BUL_era_month = 1 }
+set_variable = { BUL_era_day = 1 }
+
+recruit_character = BUL_mia_luna_tearmoon
+recruit_character = BUL_dion_alaia
+recruit_character = BUL_bell
+recruit_character = BUL_lin_malong
+recruit_character = BUL_ludwig_hewitt
+recruit_character = BUL_sion_sol_sunkland
+recruit_character = BUL_anne_littstein
+recruit_character = BUL_liora_lulu
+recruit_character = BUL_celo_rudolvon
+recruit_character = BUL_elise_littstein
+recruit_character = BUL_rafina_orca_belluga
+recruit_character = BUL_chloe_forkroad
+recruit_character = BUL_graham
+
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	create_equipment_variant = {
+		name = "Hope Class"
+		type = ship_hull_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_medium_battery_1
+			fixed_ship_anti_air_slot = empty
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_1
+			fixed_ship_secondaries_slot = ship_secondaries_1
+			fixed_ship_armor_slot = ship_armor_cruiser_1
+			mid_1_custom_slot = ship_torpedo_1
+			mid_2_custom_slot = empty
+			rear_1_custom_slot = empty
+		}
+	}
+	create_equipment_variant = {
+		name = "Bold Class"
+		type = ship_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = empty
+			fixed_ship_fire_control_system_slot = empty
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = ship_torpedo_1
+			rear_1_custom_slot = empty
+		}
+	}
+	create_equipment_variant = {
+		name = "Great War Class"
+		type = ship_hull_submarine_1
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_1
+			fixed_ship_engine_slot = sub_ship_engine_1
+			rear_1_custom_slot = empty
+		}
+	}
+}
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	create_equipment_variant = {
+		name = "Stambolov 13"
+		type = small_plane_airframe_0
+		modules = {
+			fixed_main_weapon_slot = light_mg_2x
+			fixed_auxiliary_weapon_slot_1 = empty
+			engine_type_slot = engine_1_1x
+			special_type_slot_1 = empty
+			special_type_slot_2 = empty
+		}
+	}
+}

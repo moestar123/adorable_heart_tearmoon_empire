@@ -1,0 +1,503 @@
+# ==================== 迪阿姆帝国 专属纪年、动态修正等级与米娅日记 Scripted Localisation ====================
+
+# --- 开局欢迎界面：国家介绍三页 ---
+defined_text = {
+	name = GET_BUL_Country_History
+	text = {
+		trigger = { check_variable = { Country_History_Page_Var = 1 } }
+		localization_key = BUL_Country_History_Page_01
+	}
+	text = {
+		trigger = { check_variable = { Country_History_Page_Var = 2 } }
+		localization_key = BUL_Country_History_Page_02
+	}
+	text = {
+		trigger = { check_variable = { Country_History_Page_Var = 3 } }
+		localization_key = BUL_Country_History_Page_03
+	}
+	text = {
+		localization_key = BUL_Country_History_Page_01
+	}
+}
+
+# --- 专属特殊纪年（帝国历 / 预留共和国历） ---
+defined_text = {
+	name = Get_BUL_era_type
+	text = {
+		localization_key = BUL_era_type_[?BUL_era_type]
+	}
+}
+
+defined_text = {
+	name = Get_BUL_era_year
+	text = {
+		localization_key = BUL_era_year_[?BUL_era_year]
+	}
+}
+
+defined_text = {
+	name = Get_BUL_era_month
+	text = {
+		localization_key = BUL_era_month_[?BUL_era_month]
+	}
+}
+
+defined_text = {
+	name = Get_BUL_era_day
+	text = {
+		localization_key = BUL_era_day_[?BUL_era_day]
+	}
+}
+
+# --- 帝国行政体系等级（七级） ---
+defined_text = {
+	name = Get_BUL_admin_tier
+	text = {
+		trigger = { check_variable = { BUL_admin_tier = 1 } }
+		localization_key = BUL_admin_tier_1
+	}
+	text = {
+		trigger = { check_variable = { BUL_admin_tier = 2 } }
+		localization_key = BUL_admin_tier_2
+	}
+	text = {
+		trigger = { check_variable = { BUL_admin_tier = 3 } }
+		localization_key = BUL_admin_tier_3
+	}
+	text = {
+		trigger = { check_variable = { BUL_admin_tier = 4 } }
+		localization_key = BUL_admin_tier_4
+	}
+	text = {
+		trigger = { check_variable = { BUL_admin_tier = 5 } }
+		localization_key = BUL_admin_tier_5
+	}
+	text = {
+		trigger = { check_variable = { BUL_admin_tier = 6 } }
+		localization_key = BUL_admin_tier_6
+	}
+	text = {
+		trigger = { check_variable = { BUL_admin_tier = 7 } }
+		localization_key = BUL_admin_tier_7
+	}
+	text = {
+		localization_key = BUL_admin_tier_1
+	}
+}
+
+# --- 帝国经济情况等级（七级） ---
+defined_text = {
+	name = Get_BUL_economy_tier
+	text = {
+		trigger = { check_variable = { BUL_economy_tier = 1 } }
+		localization_key = BUL_economy_tier_1
+	}
+	text = {
+		trigger = { check_variable = { BUL_economy_tier = 2 } }
+		localization_key = BUL_economy_tier_2
+	}
+	text = {
+		trigger = { check_variable = { BUL_economy_tier = 3 } }
+		localization_key = BUL_economy_tier_3
+	}
+	text = {
+		trigger = { check_variable = { BUL_economy_tier = 4 } }
+		localization_key = BUL_economy_tier_4
+	}
+	text = {
+		trigger = { check_variable = { BUL_economy_tier = 5 } }
+		localization_key = BUL_economy_tier_5
+	}
+	text = {
+		trigger = { check_variable = { BUL_economy_tier = 6 } }
+		localization_key = BUL_economy_tier_6
+	}
+	text = {
+		trigger = { check_variable = { BUL_economy_tier = 7 } }
+		localization_key = BUL_economy_tier_7
+	}
+	text = {
+		localization_key = BUL_economy_tier_1
+	}
+}
+
+# --- 帝国人民现状等级（七级） ---
+defined_text = {
+	name = Get_BUL_famine_tier
+	text = {
+		trigger = { check_variable = { BUL_famine_tier = 1 } }
+		localization_key = BUL_famine_tier_1
+	}
+	text = {
+		trigger = { check_variable = { BUL_famine_tier = 2 } }
+		localization_key = BUL_famine_tier_2
+	}
+	text = {
+		trigger = { check_variable = { BUL_famine_tier = 3 } }
+		localization_key = BUL_famine_tier_3
+	}
+	text = {
+		trigger = { check_variable = { BUL_famine_tier = 4 } }
+		localization_key = BUL_famine_tier_4
+	}
+	text = {
+		trigger = { check_variable = { BUL_famine_tier = 5 } }
+		localization_key = BUL_famine_tier_5
+	}
+	text = {
+		trigger = { check_variable = { BUL_famine_tier = 6 } }
+		localization_key = BUL_famine_tier_6
+	}
+	text = {
+		trigger = { check_variable = { BUL_famine_tier = 7 } }
+		localization_key = BUL_famine_tier_7
+	}
+	text = {
+		localization_key = BUL_famine_tier_1
+	}
+}
+
+# --- 帝国军队现状等级（七级） ---
+defined_text = {
+	name = Get_BUL_army_tier
+	text = {
+		trigger = { check_variable = { BUL_army_tier = 1 } }
+		localization_key = BUL_army_tier_1
+	}
+	text = {
+		trigger = { check_variable = { BUL_army_tier = 2 } }
+		localization_key = BUL_army_tier_2
+	}
+	text = {
+		trigger = { check_variable = { BUL_army_tier = 3 } }
+		localization_key = BUL_army_tier_3
+	}
+	text = {
+		trigger = { check_variable = { BUL_army_tier = 4 } }
+		localization_key = BUL_army_tier_4
+	}
+	text = {
+		trigger = { check_variable = { BUL_army_tier = 5 } }
+		localization_key = BUL_army_tier_5
+	}
+	text = {
+		trigger = { check_variable = { BUL_army_tier = 6 } }
+		localization_key = BUL_army_tier_6
+	}
+	text = {
+		trigger = { check_variable = { BUL_army_tier = 7 } }
+		localization_key = BUL_army_tier_7
+	}
+	text = {
+		localization_key = BUL_army_tier_1
+	}
+}
+
+# --- 米娅学院进修：当前学期考核目标动态文本 ---
+defined_text = {
+	name = Get_BUL_academy_semester_goal
+	text = {
+		trigger = { check_variable = { BUL_academy_semester = 1 } }
+		localization_key = BUL_academy_goal_s1
+	}
+	text = {
+		trigger = { check_variable = { BUL_academy_semester = 2 } }
+		localization_key = BUL_academy_goal_s2
+	}
+	text = {
+		trigger = { check_variable = { BUL_academy_semester = 3 } }
+		localization_key = BUL_academy_goal_s3
+	}
+	text = {
+		trigger = { check_variable = { BUL_academy_semester = 4 } }
+		localization_key = BUL_academy_goal_s4
+	}
+	text = {
+		trigger = { check_variable = { BUL_academy_semester = 5 } }
+		localization_key = BUL_academy_goal_s5
+	}
+	text = {
+		trigger = { check_variable = { BUL_academy_semester = 6 } }
+		localization_key = BUL_academy_goal_s6
+	}
+	text = {
+		trigger = { check_variable = { BUL_academy_semester = 7 } }
+		localization_key = BUL_academy_goal_s7
+	}
+	text = {
+		trigger = { check_variable = { BUL_academy_semester = 8 } }
+		localization_key = BUL_academy_goal_s8
+	}
+	text = {
+		trigger = { check_variable = { BUL_academy_semester = 9 } }
+		localization_key = BUL_academy_goal_s9
+	}
+	text = {
+		trigger = { check_variable = { BUL_academy_semester = 10 } }
+		localization_key = BUL_academy_goal_s10
+	}
+	text = {
+		localization_key = BUL_academy_goal_graduated
+	}
+}
+
+# --- 米娅学院进修：意识形态偏向状态文本 ---
+defined_text = {
+	name = Get_BUL_academy_thought_status
+	text = {
+		trigger = { has_country_flag = BUL_academy_path_monarchical_socialism }
+		localization_key = BUL_academy_thought_locked_left
+	}
+	text = {
+		trigger = { has_country_flag = BUL_academy_path_constitutional_monarchy }
+		localization_key = BUL_academy_thought_locked_right
+	}
+	text = {
+		trigger = { check_variable = { BUL_academy_thought < 0 } }
+		localization_key = BUL_academy_thought_leaning_left
+	}
+	text = {
+		trigger = { check_variable = { BUL_academy_thought > 0 } }
+		localization_key = BUL_academy_thought_leaning_right
+	}
+	text = {
+		localization_key = BUL_academy_thought_neutral
+	}
+}
+
+# --- 米娅的日记：浮动按钮副标题 ---
+defined_text = {
+	name = Get_BUL_diary_btn_sub
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					has_country_flag = BUL_mia_diary_ch1_unlocked
+					check_variable = { BUL_mia_diary_ch1_choice = 0 }
+				}
+				AND = {
+					has_country_flag = BUL_mia_diary_ch2_unlocked
+					check_variable = { BUL_mia_diary_ch2_choice = 0 }
+				}
+				AND = {
+					has_country_flag = BUL_mia_diary_ch3_unlocked
+					check_variable = { BUL_mia_diary_ch3_choice = 0 }
+				}
+				AND = {
+					has_country_flag = BUL_mia_diary_ch4_unlocked
+					check_variable = { BUL_mia_diary_ch4_choice = 0 }
+				}
+			}
+		}
+		localization_key = BUL_mia_diary_btn_sub_new
+	}
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_unlocked_count > 0 } }
+		localization_key = BUL_mia_diary_btn_sub_count
+	}
+	text = {
+		localization_key = BUL_mia_diary_btn_sub_empty
+	}
+}
+
+# --- 米娅的日记：当前页标题 ---
+defined_text = {
+	name = Get_BUL_diary_chapter_title
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 1 } }
+		localization_key = BUL_mia_diary_ch1_title
+	}
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 2 } }
+		localization_key = BUL_mia_diary_ch2_title
+	}
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 3 } }
+		localization_key = BUL_mia_diary_ch3_title
+	}
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 4 } }
+		localization_key = BUL_mia_diary_ch4_title
+	}
+	text = {
+		localization_key = BUL_mia_diary_title
+	}
+}
+
+# --- 米娅的日记：当前页正文 ---
+defined_text = {
+	name = Get_BUL_diary_chapter_body
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 1 } }
+		localization_key = BUL_mia_diary_ch1_body
+	}
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 2 } }
+		localization_key = BUL_mia_diary_ch2_body
+	}
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 3 } }
+		localization_key = BUL_mia_diary_ch3_body
+	}
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 4 } }
+		localization_key = BUL_mia_diary_ch4_body
+	}
+	text = {
+		localization_key = BUL_empty_text
+	}
+}
+
+# --- 米娅的日记：右侧页状态提示 ---
+defined_text = {
+	name = Get_BUL_diary_choice_status
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					check_variable = { BUL_mia_diary_page = 1 }
+					check_variable = { BUL_mia_diary_ch1_choice > 0 }
+				}
+				AND = {
+					check_variable = { BUL_mia_diary_page = 2 }
+					check_variable = { BUL_mia_diary_ch2_choice > 0 }
+				}
+				AND = {
+					check_variable = { BUL_mia_diary_page = 3 }
+					check_variable = { BUL_mia_diary_ch3_choice > 0 }
+				}
+				AND = {
+					check_variable = { BUL_mia_diary_page = 4 }
+					check_variable = { BUL_mia_diary_ch4_choice > 0 }
+				}
+			}
+		}
+		localization_key = BUL_mia_diary_status_done
+	}
+	text = {
+		localization_key = BUL_mia_diary_status_pending
+	}
+}
+
+# --- 米娅的日记：选项① / 选项② ---
+defined_text = {
+	name = Get_BUL_diary_opt1
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 1 } }
+		localization_key = BUL_mia_diary_ch1_opt1
+	}
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 2 } }
+		localization_key = BUL_mia_diary_ch2_opt1
+	}
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 3 } }
+		localization_key = BUL_mia_diary_ch3_opt1
+	}
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 4 } }
+		localization_key = BUL_mia_diary_ch4_opt1
+	}
+	text = {
+		localization_key = BUL_mia_diary_ch1_opt1
+	}
+}
+
+defined_text = {
+	name = Get_BUL_diary_opt2
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 1 } }
+		localization_key = BUL_mia_diary_ch1_opt2
+	}
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 2 } }
+		localization_key = BUL_mia_diary_ch2_opt2
+	}
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 3 } }
+		localization_key = BUL_mia_diary_ch3_opt2
+	}
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 4 } }
+		localization_key = BUL_mia_diary_ch4_opt2
+	}
+	text = {
+		localization_key = BUL_mia_diary_ch1_opt2
+	}
+}
+
+# --- 米娅的日记：已选锁定文本 ---
+defined_text = {
+	name = Get_BUL_diary_chosen_text
+	text = {
+		trigger = {
+			check_variable = { BUL_mia_diary_page = 1 }
+			check_variable = { BUL_mia_diary_ch1_choice = 1 }
+		}
+		localization_key = BUL_mia_diary_ch1_opt1
+	}
+	text = {
+		trigger = {
+			check_variable = { BUL_mia_diary_page = 1 }
+			check_variable = { BUL_mia_diary_ch1_choice = 2 }
+		}
+		localization_key = BUL_mia_diary_ch1_opt2
+	}
+	text = {
+		trigger = {
+			check_variable = { BUL_mia_diary_page = 2 }
+			check_variable = { BUL_mia_diary_ch2_choice = 1 }
+		}
+		localization_key = BUL_mia_diary_ch2_opt1
+	}
+	text = {
+		trigger = {
+			check_variable = { BUL_mia_diary_page = 2 }
+			check_variable = { BUL_mia_diary_ch2_choice = 2 }
+		}
+		localization_key = BUL_mia_diary_ch2_opt2
+	}
+	text = {
+		trigger = {
+			check_variable = { BUL_mia_diary_page = 3 }
+			check_variable = { BUL_mia_diary_ch3_choice = 1 }
+		}
+		localization_key = BUL_mia_diary_ch3_opt1
+	}
+	text = {
+		trigger = {
+			check_variable = { BUL_mia_diary_page = 3 }
+			check_variable = { BUL_mia_diary_ch3_choice = 2 }
+		}
+		localization_key = BUL_mia_diary_ch3_opt2
+	}
+	text = {
+		trigger = {
+			check_variable = { BUL_mia_diary_page = 4 }
+			check_variable = { BUL_mia_diary_ch4_choice = 1 }
+		}
+		localization_key = BUL_mia_diary_ch4_opt1
+	}
+	text = {
+		trigger = {
+			check_variable = { BUL_mia_diary_page = 4 }
+			check_variable = { BUL_mia_diary_ch4_choice = 2 }
+		}
+		localization_key = BUL_mia_diary_ch4_opt2
+	}
+	text = {
+		localization_key = BUL_mia_diary_status_done
+	}
+}
+
+# --- 上一页 / 返回封面 按钮标签 ---
+defined_text = {
+	name = Get_BUL_diary_prev_label
+	text = {
+		trigger = { check_variable = { BUL_mia_diary_page = 1 } }
+		localization_key = BUL_mia_diary_back_cover_label
+	}
+	text = {
+		localization_key = BUL_mia_diary_prev_page_label
+	}
+}

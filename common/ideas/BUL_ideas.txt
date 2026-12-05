@@ -1,0 +1,354 @@
+ideas = {
+	country = {
+		BUL_dying_empire_idea = {
+			picture = BUL_dying_empire_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			on_add = {
+				country_lock_all_division_template = yes
+			}
+			on_remove = {
+				country_lock_all_division_template = no
+			}
+			modifier = {
+				stability_factor = -0.50
+				war_support_factor = -0.50
+				consumer_goods_factor = 1.00
+				army_attack_factor = -1.00
+				army_defence_factor = -1.00
+				hcp_income_factor_monthly = -1.00
+				production_speed_buildings_factor = -0.50
+				industrial_capacity_factory = -0.50
+				political_advisor_cost_factor = 100.0
+				army_chief_cost_factor = 100.0
+				navy_chief_cost_factor = 100.0
+				air_chief_cost_factor = 100.0
+				high_command_cost_factor = 100.0
+				theorist_cost_factor = 100.0
+				custom_modifier_tooltip = BUL_dying_empire_lock_tt
+			}
+		}
+
+		# 时空迷雾之中（三国设定性民族精神：回溯后添加，二阶段开始时移除）
+		BUL_time_fog_idea = {
+			picture = BUL_time_fog_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			rule = {
+				can_not_declare_war = yes
+			}
+			modifier = {
+				justify_war_goal_time = 100.0
+				generate_wargoal_tension = 1.00
+			}
+		}
+
+		# 失败之国（改革限时任务失败后的惩罚精神）
+		BUL_failed_state_idea = {
+			picture = BUL_dying_empire_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			on_add = {
+				country_lock_all_division_template = yes
+			}
+			on_remove = {
+				country_lock_all_division_template = no
+			}
+			modifier = {
+				political_power_cost = 5.0
+				production_factory_max_efficiency_factor = -1.00
+				production_factory_efficiency_gain_factor = -1.00
+				industrial_capacity_factory = -1.00
+				army_org_factor = -1.00
+				army_attack_factor = -1.00
+				army_defence_factor = -1.00
+				custom_modifier_tooltip = BUL_dying_empire_lock_tt
+			}
+		}
+
+		# ==================== 政治改革民族精神 ====================
+		# 新帝国金月省（全面改组摄政议会）
+		BUL_new_goldmoon_ministry_idea = {
+			picture = BUL_imperial_admin_dm
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.50
+				political_power_factor = 0.10
+				stability_factor = 0.10
+				war_support_factor = 0.10
+				hcp_income_factor_monthly = 0.10
+			}
+		}
+
+		# 皇室节俭新风（削减皇室支出，365天）
+		BUL_royal_austerity_timed_idea = {
+			picture = BUL_imperial_economy_dm
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.08
+				stability_weekly = 0.002
+			}
+		}
+
+		# 帝国维新舆论（有限放开舆论限制）
+		BUL_reform_press_idea = {
+			picture = BUL_mia_studying_dm
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+				compliance_growth = 0.10
+				research_speed_factor = 0.05
+				party_popularity_stability_factor = 0.10
+			}
+		}
+
+		# ==================== 经济改革民族精神 ====================
+		# 新帝国工业体系（重建帝国工业体系）
+		BUL_new_imperial_industry_idea = {
+			picture = BUL_imperial_economy_dm
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.15
+				consumer_goods_factor = -0.10
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_arms_factory_factor = 0.10
+				global_building_slots_factor = 0.10
+			}
+		}
+
+		# 巴尔干商道枢纽（恢复商业秩序）
+		BUL_balkan_commerce_idea = {
+			picture = BUL_imperial_economy_dm
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.25
+				hcp_income_factor_monthly = 0.10
+				local_resources_factor = 0.15
+			}
+		}
+
+		# 帝国科技振兴院（科技引领发展）
+		BUL_imperial_tech_academy_idea = {
+			picture = BUL_mia_studying_dm
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.08
+				specialization_land_speed_factor = 0.10
+				specialization_naval_speed_factor = 0.10
+				specialization_air_speed_factor = 0.10
+			}
+		}
+
+		# ==================== 民生改革民族精神 ====================
+		# 帝国新农村（助力乡村振兴）
+		BUL_imperial_new_countryside_idea = {
+			picture = BUL_imperial_famine_dm
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.05
+				monthly_population = 0.10
+				global_building_slots_factor = 0.05
+			}
+		}
+
+		# 迪阿姆福利体系（建立社保体系）
+		BUL_tearmoon_welfare_system_idea = {
+			picture = BUL_imperial_famine_dm
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.05
+				monthly_population = 0.10
+				production_factory_efficiency_gain_factor = 0.15
+				production_factory_max_efficiency_factor = 0.10
+			}
+		}
+
+		# 万众一心（感恩帝国人民）
+		BUL_grateful_people_idea = {
+			picture = BUL_our_home_our_faith_dm
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_attack_factor = 0.05
+				army_core_defence_factor = 0.05
+				party_popularity_stability_factor = 0.15
+			}
+		}
+
+		# ==================== 军事改革民族精神 ====================
+		# 渡鸦体系（整肃帝国情报系统）
+		BUL_raven_intel_system_idea = {
+			picture = BUL_imperial_army_dm
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				intel_from_combat_factor = 0.15
+				intel_from_operatives_factor = 0.15
+				operative_slot = 1
+			}
+		}
+
+		# 新帝国军衔制（革新贵族军衔制）
+		BUL_new_imperial_rank_system_idea = {
+			picture = BUL_imperial_army_dm
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				experience_gain_army_factor = 0.10
+				experience_gain_navy_factor = 0.10
+				experience_gain_air_factor = 0.10
+				land_mastery_gain_factor = 0.10
+				naval_mastery_gain_factor = 0.10
+				air_mastery_gain_factor = 0.10
+				army_org_factor = 0.10
+				army_org_regain = 0.05
+			}
+		}
+
+		# 帝国灵装兵团（重视魔法兵装）
+		BUL_magic_armaments_corps_idea = {
+			picture = BUL_imperial_army_dm
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				modifier_army_sub_unit_category_magic_attack_factor = 0.15
+				modifier_army_sub_unit_category_magic_defence_factor = 0.10
+				breakthrough_factor = 0.10
+			}
+			equipment_bonus = {
+				magic_assault_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				magic_artillery_equipment = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+		}
+
+		# 帝国步兵战术（学习现代战术）
+		BUL_imperial_infantry_tactics_idea = {
+			picture = BUL_imperial_army_dm
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_infantry_attack_factor = 0.10
+				army_infantry_defence_factor = 0.10
+				army_artillery_attack_factor = 0.10
+				army_artillery_defence_factor = 0.10
+				combat_width_factor = -0.10
+				unit_artillery_brigade_design_cost_factor = -0.10
+			}
+		}
+
+		# 巴尔干小普鲁士（再铸帝国利剑）
+		BUL_little_prussia_idea = {
+			picture = BUL_our_home_our_faith_dm
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				army_defence_factor = 0.10
+				planning_speed = 0.15
+				max_planning_factor = 0.10
+				breakthrough_factor = 0.10
+			}
+		}
+	}
+
+	industrial_concern = {
+		# 迪阿姆实业：工业研究速度+15%，民用与军用工厂建设速度+10%
+		BUL_tearmoon_industry_corp = {
+			picture = generic_industrial_concern_1
+			allowed = {
+				original_tag = BUL
+			}
+			cost = 150
+			research_bonus = {
+				industry = 0.15
+			}
+			modifier = {
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_arms_factory_factor = 0.10
+			}
+			traits = { industrial_concern }
+			ai_will_do = {
+				factor = 2
+			}
+		}
+
+		# 迪阿姆技术联合：电子研究、合成资源研究和工业研究速度+10%
+		BUL_tearmoon_tech_union = {
+			picture = generic_electronics_concern_1
+			allowed = {
+				original_tag = BUL
+			}
+			cost = 150
+			research_bonus = {
+				electronics = 0.10
+				synth_resources = 0.10
+				industry = 0.10
+			}
+			traits = { electronics_concern }
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+
+	hidden_ideas = {
+		BUL_regency_council_deputy = {
+			name = BUL_regency_council_deputy
+			modifier = {
+				stability_factor = -0.10
+				political_advisor_cost_factor = 0.20
+				industrial_capacity_factory = -0.10
+			}
+		}
+
+		BUL_orderly_regency_council_deputy = {
+			name = BUL_orderly_regency_council_deputy
+			modifier = {
+				stability_factor = 0.10
+				political_advisor_cost_factor = -0.10
+				political_power_factor = 0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		BUL_republic_reorg_committee_deputy = {
+			name = BUL_republic_reorg_committee_deputy
+			modifier = {
+				stability_factor = -0.05
+				political_advisor_cost_factor = 0.10
+				consumer_goods_factor = 0.10
+			}
+		}
+	}
+}

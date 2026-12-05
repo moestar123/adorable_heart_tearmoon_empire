@@ -1,0 +1,161 @@
+leader_traits = {
+	# ==================== 国家领袖特质 ====================
+	BUL_hopeless_princess_trait = {
+		random = no
+		consumer_goods_factor = 0.50
+		stability_factor = -0.20
+		political_power_factor = -0.10
+	}
+
+	BUL_clever_politician_trait = {
+		random = no
+		political_advisor_cost_factor = -0.10
+		drift_defence_factor = 0.10
+	}
+
+	BUL_awaiting_fate_princess_trait = {
+		random = no
+		stability_factor = -0.10
+		political_power_factor = -0.10
+		war_support_factor = -0.10
+	}
+
+	BUL_second_chance_princess_trait = {
+		random = no
+		consumer_goods_factor = -0.05
+		stability_factor = 0.05
+		political_power_factor = 0.05
+	}
+
+	BUL_studying_princess_trait = {
+		random = no
+		custom_modifier_tooltip = BUL_studying_princess_trait_tt
+	}
+
+	# ==================== 政治顾问特质 ====================
+	# ① 路德维希·休伊特：全能组织专家
+	BUL_all_round_organizer_trait = {
+		random = no
+		sprite = 13
+		political_power_factor = 0.15
+		stability_factor = 0.10
+		industrial_capacity_factory = 0.10
+		hcp_income_factor_monthly = 0.10
+	}
+
+	# ② 锡安·索尔·桑克兰德：理想的改革者
+	BUL_idealistic_reformer_trait = {
+		random = no
+		sprite = 13
+		consumer_goods_factor = -0.15
+		political_power_factor = 0.05
+		production_factory_max_efficiency_factor = 0.05
+	}
+
+	# ③ 蒂奥娜·鲁道冯：踌躇满志的实干家
+	BUL_ambitious_doer_trait = {
+		random = no
+		sprite = 13
+		political_power_factor = 0.10
+		stability_factor = 0.05
+		war_support_factor = 0.10
+		political_advisor_cost_factor = -0.10
+	}
+
+	# ④ 安妮：贴心的陪伴者
+	BUL_caring_companion_trait = {
+		random = no
+		sprite = 10
+		production_factory_efficiency_gain_factor = 0.10
+		production_speed_industrial_complex_factor = 0.10
+		party_popularity_stability_factor = 0.15
+	}
+
+	# ⑤ 莉奥拉：自来熟的伙伴
+	BUL_outgoing_partner_trait = {
+		random = no
+		sprite = 13
+		stability_factor = 0.05
+		opinion_gain_monthly_factor = 0.25
+		resistance_target = -0.05
+	}
+
+	# ⑥ 赛罗·鲁道冯：可堪大用的神童
+	BUL_capable_prodigy_trait = {
+		random = no
+		sprite = 14
+		research_speed_factor = 0.10
+		specialization_land_speed_factor = 0.10
+		specialization_naval_speed_factor = 0.10
+		specialization_air_speed_factor = 0.10
+	}
+
+	# ⑦ 艾莉丝：前途远大的新人作家
+	BUL_promising_novelist_trait = {
+		random = no
+		sprite = 13
+		political_power_factor = 0.20
+		stability_factor = 0.05
+		war_support_factor = 0.05
+		compliance_growth = 0.05
+	}
+
+	# ⑧ 拉菲娜·奥路加·威尔加：圣诺艾尔学院的院长
+	BUL_st_noel_dean_trait = {
+		random = no
+		sprite = 14
+		research_speed_factor = 0.05
+		modifier_army_sub_unit_category_magic_attack_factor = 0.05
+		equipment_bonus = {
+			magic_assault_equipment = {
+				build_cost_ic = -0.05
+				instant = yes
+			}
+			magic_artillery_equipment = {
+				build_cost_ic = -0.05
+				instant = yes
+			}
+		}
+	}
+
+	# ⑨ 狄翁·阿拉亚：训练有素的军队指挥官
+	BUL_trained_army_commander_trait = {
+		random = no
+		sprite = 7
+		army_org_factor = 0.05
+		army_attack_factor = 0.10
+		army_speed_factor = 0.10
+		org_loss_when_moving = -0.05
+	}
+
+	# ⑩ 克萝耶·福克罗德：商会的代表
+	BUL_merchant_guild_rep_trait = {
+		random = no
+		sprite = 10
+		production_speed_industrial_complex_factor = 0.10
+		production_speed_arms_factory_factor = 0.10
+		hcp_income_factor_monthly = 0.05
+		consumer_goods_factor = 0.10
+	}
+
+	# ⑪ 葛雷亚姆：“渡鸦”之主
+	BUL_master_of_ravens_trait = {
+		random = no
+		sprite = 15
+		encryption_factor = 0.10
+		decryption_factor = 0.10
+		intel_from_operatives_factor = 0.15
+		operative_slot = 1
+	}
+
+	# ==================== 理论家特质 ====================
+	# 狄翁·阿拉亚：身经百战之人
+	BUL_battle_hardened_theorist_trait = {
+		random = no
+		sprite = 14
+		land_mastery_gain_factor = 0.10
+		naval_mastery_gain_factor = 0.10
+		air_mastery_gain_factor = 0.10
+		land_doctrine_cost_factor = -0.10
+	}
+}

@@ -1,0 +1,13 @@
+ideas = {
+	hidden_ideas = {
+		ALB_abel_remno_deputy = {
+			name = ALB_abel_remno_deputy
+			modifier = {
+				political_power_gain = -0.50
+				political_power_factor = -0.10
+				army_core_attack_factor = -0.15
+				army_core_defence_factor = -0.15
+			}
+		}
+	}
+}

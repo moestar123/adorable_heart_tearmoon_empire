@@ -1,0 +1,546 @@
+# ==================== 迪阿姆帝国 专属纪年、七级动态修正升级、学院进修与战时脚本效果 ====================
+# BUL_era_type: 1 = 帝国历, 2 = 共和国历（预留）
+# 开局 1936.1.1 = 帝国历二十八年一月一日（HOI4 引擎无闰年，2月恒为28天）
+
+BUL_tearmoon_calendar_init_effect = {
+	set_country_flag = BUL_use_tearmoon_calendar
+	set_variable = { BUL_era_type = 1 }
+	set_variable = { BUL_era_year = 28 }
+	set_variable = { BUL_era_month = 1 }
+	set_variable = { BUL_era_day = 1 }
+}
+
+BUL_tearmoon_calendar_daily_effect = {
+	add_to_variable = { BUL_era_day = 1 }
+
+	if = {
+		limit = {
+			check_variable = { BUL_era_month = 2 }
+			check_variable = { BUL_era_day > 28 }
+		}
+		set_variable = { BUL_era_day = 1 }
+		add_to_variable = { BUL_era_month = 1 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { BUL_era_month = 4 }
+				check_variable = { BUL_era_month = 6 }
+				check_variable = { BUL_era_month = 9 }
+				check_variable = { BUL_era_month = 11 }
+			}
+			check_variable = { BUL_era_day > 30 }
+		}
+		set_variable = { BUL_era_day = 1 }
+		add_to_variable = { BUL_era_month = 1 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { BUL_era_day > 31 }
+		}
+		set_variable = { BUL_era_day = 1 }
+		add_to_variable = { BUL_era_month = 1 }
+	}
+
+	if = {
+		limit = {
+			check_variable = { BUL_era_month > 12 }
+		}
+		set_variable = { BUL_era_month = 1 }
+		add_to_variable = { BUL_era_year = 1 }
+	}
+}
+
+# ==================== 1. 帝国行政体系（七级：1~3负面，4正常，5~7正面） ====================
+BUL_apply_admin_tier_values_effect = {
+	if = {
+		limit = { check_variable = { BUL_admin_tier = 1 } }
+		set_variable = { BUL_admin_pp_factor = -0.15 }
+		set_variable = { BUL_admin_pp_cost = 0.30 }
+		set_variable = { BUL_admin_stab_factor = -0.30 }
+		set_variable = { BUL_admin_drift_defence = -0.30 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_admin_tier = 2 } }
+		set_variable = { BUL_admin_pp_factor = -0.10 }
+		set_variable = { BUL_admin_pp_cost = 0.20 }
+		set_variable = { BUL_admin_stab_factor = -0.20 }
+		set_variable = { BUL_admin_drift_defence = -0.20 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_admin_tier = 3 } }
+		set_variable = { BUL_admin_pp_factor = -0.05 }
+		set_variable = { BUL_admin_pp_cost = 0.10 }
+		set_variable = { BUL_admin_stab_factor = -0.10 }
+		set_variable = { BUL_admin_drift_defence = -0.10 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_admin_tier = 4 } }
+		set_variable = { BUL_admin_pp_factor = 0 }
+		set_variable = { BUL_admin_pp_cost = 0 }
+		set_variable = { BUL_admin_stab_factor = 0 }
+		set_variable = { BUL_admin_drift_defence = 0 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_admin_tier = 5 } }
+		set_variable = { BUL_admin_pp_factor = 0.05 }
+		set_variable = { BUL_admin_pp_cost = -0.20 }
+		set_variable = { BUL_admin_stab_factor = 0.05 }
+		set_variable = { BUL_admin_drift_defence = 0.10 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_admin_tier = 6 } }
+		set_variable = { BUL_admin_pp_factor = 0.10 }
+		set_variable = { BUL_admin_pp_cost = -0.35 }
+		set_variable = { BUL_admin_stab_factor = 0.10 }
+		set_variable = { BUL_admin_drift_defence = 0.20 }
+	}
+	else = {
+		set_variable = { BUL_admin_pp_factor = 0.15 }
+		set_variable = { BUL_admin_pp_cost = -0.50 }
+		set_variable = { BUL_admin_stab_factor = 0.15 }
+		set_variable = { BUL_admin_drift_defence = 0.30 }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+BUL_upgrade_admin_tier_effect = {
+	custom_effect_tooltip = BUL_upgrade_admin_tier_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { BUL_admin_tier < 7 } }
+			add_to_variable = { BUL_admin_tier = 1 }
+		}
+		BUL_apply_admin_tier_values_effect = yes
+	}
+}
+
+# ==================== 2. 帝国经济情况（七级：1~3负面，4正常，5~7正面） ====================
+BUL_apply_economy_tier_values_effect = {
+	if = {
+		limit = { check_variable = { BUL_economy_tier = 1 } }
+		set_variable = { BUL_econ_cg_factor = 0.60 }
+		set_variable = { BUL_econ_trade_opinion = -0.30 }
+		set_variable = { BUL_econ_civ_speed = -0.30 }
+		set_variable = { BUL_econ_mil_speed = -0.30 }
+		set_variable = { BUL_econ_hcp_income = -0.30 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_economy_tier = 2 } }
+		set_variable = { BUL_econ_cg_factor = 0.40 }
+		set_variable = { BUL_econ_trade_opinion = -0.20 }
+		set_variable = { BUL_econ_civ_speed = -0.20 }
+		set_variable = { BUL_econ_mil_speed = -0.20 }
+		set_variable = { BUL_econ_hcp_income = -0.20 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_economy_tier = 3 } }
+		set_variable = { BUL_econ_cg_factor = 0.20 }
+		set_variable = { BUL_econ_trade_opinion = -0.10 }
+		set_variable = { BUL_econ_civ_speed = -0.10 }
+		set_variable = { BUL_econ_mil_speed = -0.10 }
+		set_variable = { BUL_econ_hcp_income = -0.10 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_economy_tier = 4 } }
+		set_variable = { BUL_econ_cg_factor = 0 }
+		set_variable = { BUL_econ_trade_opinion = 0 }
+		set_variable = { BUL_econ_civ_speed = 0 }
+		set_variable = { BUL_econ_mil_speed = 0 }
+		set_variable = { BUL_econ_hcp_income = 0 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_economy_tier = 5 } }
+		set_variable = { BUL_econ_cg_factor = -0.10 }
+		set_variable = { BUL_econ_trade_opinion = 0.20 }
+		set_variable = { BUL_econ_civ_speed = 0.10 }
+		set_variable = { BUL_econ_mil_speed = 0.10 }
+		set_variable = { BUL_econ_hcp_income = 0.10 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_economy_tier = 6 } }
+		set_variable = { BUL_econ_cg_factor = -0.15 }
+		set_variable = { BUL_econ_trade_opinion = 0.30 }
+		set_variable = { BUL_econ_civ_speed = 0.15 }
+		set_variable = { BUL_econ_mil_speed = 0.15 }
+		set_variable = { BUL_econ_hcp_income = 0.15 }
+	}
+	else = {
+		set_variable = { BUL_econ_cg_factor = -0.20 }
+		set_variable = { BUL_econ_trade_opinion = 0.40 }
+		set_variable = { BUL_econ_civ_speed = 0.20 }
+		set_variable = { BUL_econ_mil_speed = 0.20 }
+		set_variable = { BUL_econ_hcp_income = 0.20 }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+BUL_upgrade_economy_tier_effect = {
+	custom_effect_tooltip = BUL_upgrade_economy_tier_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { BUL_economy_tier < 7 } }
+			add_to_variable = { BUL_economy_tier = 1 }
+		}
+		BUL_apply_economy_tier_values_effect = yes
+	}
+}
+
+# ==================== 3. 帝国人民现状（七级：1~3负面，4正常，5~7正面） ====================
+BUL_apply_famine_tier_values_effect = {
+	if = {
+		limit = { check_variable = { BUL_famine_tier = 1 } }
+		set_variable = { BUL_famine_monthly_pop = -0.30 }
+		set_variable = { BUL_famine_eff_gain = -0.15 }
+		set_variable = { BUL_famine_max_eff = -0.15 }
+		set_variable = { BUL_famine_factory_output = -0.30 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_famine_tier = 2 } }
+		set_variable = { BUL_famine_monthly_pop = -0.20 }
+		set_variable = { BUL_famine_eff_gain = -0.10 }
+		set_variable = { BUL_famine_max_eff = -0.10 }
+		set_variable = { BUL_famine_factory_output = -0.20 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_famine_tier = 3 } }
+		set_variable = { BUL_famine_monthly_pop = -0.10 }
+		set_variable = { BUL_famine_eff_gain = -0.05 }
+		set_variable = { BUL_famine_max_eff = -0.05 }
+		set_variable = { BUL_famine_factory_output = -0.10 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_famine_tier = 4 } }
+		set_variable = { BUL_famine_monthly_pop = 0 }
+		set_variable = { BUL_famine_eff_gain = 0 }
+		set_variable = { BUL_famine_max_eff = 0 }
+		set_variable = { BUL_famine_factory_output = 0 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_famine_tier = 5 } }
+		set_variable = { BUL_famine_monthly_pop = 0.10 }
+		set_variable = { BUL_famine_eff_gain = 0.10 }
+		set_variable = { BUL_famine_max_eff = 0.05 }
+		set_variable = { BUL_famine_factory_output = 0.10 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_famine_tier = 6 } }
+		set_variable = { BUL_famine_monthly_pop = 0.20 }
+		set_variable = { BUL_famine_eff_gain = 0.15 }
+		set_variable = { BUL_famine_max_eff = 0.10 }
+		set_variable = { BUL_famine_factory_output = 0.15 }
+	}
+	else = {
+		set_variable = { BUL_famine_monthly_pop = 0.30 }
+		set_variable = { BUL_famine_eff_gain = 0.20 }
+		set_variable = { BUL_famine_max_eff = 0.15 }
+		set_variable = { BUL_famine_factory_output = 0.20 }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+BUL_upgrade_famine_tier_effect = {
+	custom_effect_tooltip = BUL_upgrade_famine_tier_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { BUL_famine_tier < 7 } }
+			add_to_variable = { BUL_famine_tier = 1 }
+		}
+		BUL_apply_famine_tier_values_effect = yes
+	}
+}
+
+# ==================== 4. 帝国军队现状（七级：1~3负面，4正常，5~7正面） ====================
+BUL_apply_army_tier_values_effect = {
+	if = {
+		limit = { check_variable = { BUL_army_tier = 1 } }
+		set_variable = { BUL_army_war_support = -0.15 }
+		set_variable = { BUL_army_conscription = -0.15 }
+		set_variable = { BUL_army_attack = -0.15 }
+		set_variable = { BUL_army_defence = -0.15 }
+		set_variable = { BUL_army_xp_gain = -0.30 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_army_tier = 2 } }
+		set_variable = { BUL_army_war_support = -0.10 }
+		set_variable = { BUL_army_conscription = -0.10 }
+		set_variable = { BUL_army_attack = -0.10 }
+		set_variable = { BUL_army_defence = -0.10 }
+		set_variable = { BUL_army_xp_gain = -0.20 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_army_tier = 3 } }
+		set_variable = { BUL_army_war_support = -0.05 }
+		set_variable = { BUL_army_conscription = -0.05 }
+		set_variable = { BUL_army_attack = -0.05 }
+		set_variable = { BUL_army_defence = -0.05 }
+		set_variable = { BUL_army_xp_gain = -0.10 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_army_tier = 4 } }
+		set_variable = { BUL_army_war_support = 0 }
+		set_variable = { BUL_army_conscription = 0 }
+		set_variable = { BUL_army_attack = 0 }
+		set_variable = { BUL_army_defence = 0 }
+		set_variable = { BUL_army_xp_gain = 0 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_army_tier = 5 } }
+		set_variable = { BUL_army_war_support = 0.10 }
+		set_variable = { BUL_army_conscription = 0.10 }
+		set_variable = { BUL_army_attack = 0.05 }
+		set_variable = { BUL_army_defence = 0.05 }
+		set_variable = { BUL_army_xp_gain = 0.10 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_army_tier = 6 } }
+		set_variable = { BUL_army_war_support = 0.15 }
+		set_variable = { BUL_army_conscription = 0.15 }
+		set_variable = { BUL_army_attack = 0.10 }
+		set_variable = { BUL_army_defence = 0.10 }
+		set_variable = { BUL_army_xp_gain = 0.20 }
+	}
+	else = {
+		set_variable = { BUL_army_war_support = 0.20 }
+		set_variable = { BUL_army_conscription = 0.20 }
+		set_variable = { BUL_army_attack = 0.15 }
+		set_variable = { BUL_army_defence = 0.15 }
+		set_variable = { BUL_army_xp_gain = 0.30 }
+	}
+	force_update_dynamic_modifier = yes
+}
+
+BUL_upgrade_army_tier_effect = {
+	custom_effect_tooltip = BUL_upgrade_army_tier_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { BUL_army_tier < 7 } }
+			add_to_variable = { BUL_army_tier = 1 }
+		}
+		BUL_apply_army_tier_values_effect = yes
+	}
+}
+
+# ==================== 5. 改革失败 Bad End 统一结算效果 ====================
+BUL_bad_end_collapse_effect = {
+	set_country_flag = BUL_tearmoon_bad_end_collapsed
+	clr_country_flag = BUL_academy_unlocked
+	set_politics = {
+		ruling_party = democratic
+		elections_allowed = no
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = BUL_mia_studying_dm } }
+		remove_dynamic_modifier = { modifier = BUL_mia_studying_dm }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = BUL_our_home_our_faith_dm } }
+		remove_dynamic_modifier = { modifier = BUL_our_home_our_faith_dm }
+	}
+	remove_ideas = {
+		BUL_regency_council_deputy
+		BUL_orderly_regency_council_deputy
+		BUL_time_fog_idea
+	}
+	set_variable = { BUL_admin_tier = 1 }
+	set_variable = { BUL_economy_tier = 1 }
+	set_variable = { BUL_famine_tier = 1 }
+	set_variable = { BUL_army_tier = 1 }
+	BUL_apply_admin_tier_values_effect = yes
+	BUL_apply_economy_tier_values_effect = yes
+	BUL_apply_famine_tier_values_effect = yes
+	BUL_apply_army_tier_values_effect = yes
+	add_ideas = BUL_failed_state_idea
+	load_focus_tree = {
+		tree = BUL_tearmoon_failed_tree
+		keep_completed = no
+	}
+}
+
+# ==================== 6. 米娅圣诺艾尔学院进修：初始化、属性同步与学期结算 ====================
+BUL_academy_init_effect = {
+	set_country_flag = BUL_academy_unlocked
+	set_variable = { BUL_academy_semester = 1 }
+	set_variable = { BUL_academy_cram_uses = 0 }
+	set_variable = { BUL_academy_cram_charges = 0 }
+	set_variable = { BUL_academy_active_studies = 0 }
+	set_variable = { BUL_academy_adventure_step = 1 }
+
+	# 4 科目等级与当前进度（0→1需1次，1→2需2次，以此类推）
+	set_variable = { BUL_study_pol_lv = 0 }
+	set_variable = { BUL_study_pol_prog = 0 }
+	set_variable = { BUL_study_pol_need = 1 }
+
+	set_variable = { BUL_study_tech_lv = 0 }
+	set_variable = { BUL_study_tech_prog = 0 }
+	set_variable = { BUL_study_tech_need = 1 }
+
+	set_variable = { BUL_study_prod_lv = 0 }
+	set_variable = { BUL_study_prod_prog = 0 }
+	set_variable = { BUL_study_prod_need = 1 }
+
+	set_variable = { BUL_study_mil_lv = 0 }
+	set_variable = { BUL_study_mil_prog = 0 }
+	set_variable = { BUL_study_mil_need = 1 }
+
+	# 学习决议天数变量（支持“不眠不休地学习”动态减5天）
+	set_variable = { BUL_study_pol_days = 25 }
+	set_variable = { BUL_study_tech_days = 30 }
+	set_variable = { BUL_study_prod_days = 35 }
+	set_variable = { BUL_study_mil_days = 35 }
+
+	# 双向思考条：0=中立居中，范围 -100（君主社会主义） ~ +100（君主立宪制）；UI 显示帧 1..101（51为居中）
+	set_variable = { BUL_academy_thought = 0 }
+	set_variable = { BUL_academy_thought_frame = 51 }
+
+	# 初始动态修正变量（全 0）
+	set_variable = { BUL_mia_study_pp_gain = 0 }
+	set_variable = { BUL_mia_study_research = 0 }
+	set_variable = { BUL_mia_study_cg = 0 }
+	set_variable = { BUL_mia_study_factory = 0 }
+	set_variable = { BUL_mia_study_mastery = 0 }
+	set_variable = { BUL_mia_study_org_regain = 0 }
+
+	add_dynamic_modifier = {
+		modifier = BUL_mia_studying_dm
+	}
+	activate_mission = BUL_academy_semester_exam
+}
+
+BUL_academy_sync_modifiers_effect = {
+	set_variable = { BUL_mia_study_pp_gain = BUL_study_pol_lv }
+	multiply_variable = { BUL_mia_study_pp_gain = 0.50 }
+
+	set_variable = { BUL_mia_study_research = BUL_study_tech_lv }
+	multiply_variable = { BUL_mia_study_research = 0.02 }
+
+	set_variable = { BUL_mia_study_cg = BUL_study_prod_lv }
+	multiply_variable = { BUL_mia_study_cg = -0.02 }
+
+	set_variable = { BUL_mia_study_factory = BUL_study_prod_lv }
+	multiply_variable = { BUL_mia_study_factory = 0.02 }
+
+	set_variable = { BUL_mia_study_mastery = BUL_study_mil_lv }
+	multiply_variable = { BUL_mia_study_mastery = 0.02 }
+
+	set_variable = { BUL_mia_study_org_regain = BUL_study_mil_lv }
+	multiply_variable = { BUL_mia_study_org_regain = 0.01 }
+
+	force_update_dynamic_modifier = yes
+}
+
+BUL_academy_sync_study_days_effect = {
+	if = {
+		limit = { check_variable = { BUL_academy_cram_charges > 0 } }
+		set_variable = { BUL_study_pol_days = 20 }
+		set_variable = { BUL_study_tech_days = 25 }
+		set_variable = { BUL_study_prod_days = 30 }
+		set_variable = { BUL_study_mil_days = 30 }
+	}
+	else = {
+		set_variable = { BUL_study_pol_days = 25 }
+		set_variable = { BUL_study_tech_days = 30 }
+		set_variable = { BUL_study_prod_days = 35 }
+		set_variable = { BUL_study_mil_days = 35 }
+	}
+}
+
+BUL_academy_consume_cram_charge_effect = {
+	if = {
+		limit = { check_variable = { BUL_academy_cram_charges > 0 } }
+		subtract_from_variable = { BUL_academy_cram_charges = 1 }
+	}
+	BUL_academy_sync_study_days_effect = yes
+}
+
+BUL_academy_sync_thought_bar_effect = {
+	clamp_variable = {
+		var = BUL_academy_thought
+		min = -100
+		max = 100
+	}
+	# 映射 -100（左满红）..+100（右满蓝）到红条占比 100..0（50为居中）
+	set_variable = { BUL_academy_thought_frame = 100 }
+	subtract_from_variable = { BUL_academy_thought_frame = BUL_academy_thought }
+	divide_variable = { BUL_academy_thought_frame = 2 }
+	round_variable = BUL_academy_thought_frame
+	clamp_variable = {
+		var = BUL_academy_thought_frame
+		min = 0
+		max = 100
+	}
+	if = {
+		limit = { check_variable = { BUL_academy_thought = -100 } }
+		set_country_flag = BUL_academy_path_monarchical_socialism
+		set_country_flag = BUL_academy_thought_locked
+	}
+	else_if = {
+		limit = { check_variable = { BUL_academy_thought = 100 } }
+		set_country_flag = BUL_academy_path_constitutional_monarchy
+		set_country_flag = BUL_academy_thought_locked
+	}
+}
+
+BUL_academy_advance_semester_effect = {
+	if = {
+		limit = { check_variable = { BUL_academy_semester < 10 } }
+		add_to_variable = { BUL_academy_semester = 1 }
+		set_variable = { BUL_academy_cram_uses = 0 }
+		activate_mission = BUL_academy_semester_exam
+	}
+	else = {
+		set_country_flag = BUL_academy_graduated
+		country_event = {
+			id = BUL_tearmoon.30
+			hours = 2
+		}
+	}
+}
+
+# ==================== 7. 战时动态修正三国同步（停战自动移除、再战自动恢复且保留累计加成） ====================
+BUL_sync_war_faith_dm_effect = {
+	if = {
+		limit = { has_country_flag = BUL_war_faith_unlocked }
+		every_country = {
+			limit = {
+				OR = {
+					tag = BUL
+					AND = {
+						OR = {
+							tag = MAC
+							tag = ALB
+						}
+						is_in_faction_with = BUL
+					}
+				}
+			}
+			# 同步由 BUL 维护的累计战时变量到三国
+			set_variable = { BUL_war_resist_var = BUL.BUL_war_resist_var }
+			set_variable = { BUL_war_inf_def_var = BUL.BUL_war_inf_def_var }
+			set_variable = { BUL_war_core_def_var = BUL.BUL_war_core_def_var }
+			set_variable = { BUL_war_coord_var = BUL.BUL_war_coord_var }
+			set_variable = { BUL_war_reinforce_var = BUL.BUL_war_reinforce_var }
+			set_variable = { BUL_war_org_var = BUL.BUL_war_org_var }
+			set_variable = { BUL_war_org_regain_var = BUL.BUL_war_org_regain_var }
+
+			if = {
+				limit = { has_war = yes }
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = BUL_our_home_our_faith_dm } } }
+					add_dynamic_modifier = {
+						modifier = BUL_our_home_our_faith_dm
+					}
+				}
+				force_update_dynamic_modifier = yes
+			}
+			else = {
+				if = {
+					limit = { has_dynamic_modifier = { modifier = BUL_our_home_our_faith_dm } }
+					remove_dynamic_modifier = {
+						modifier = BUL_our_home_our_faith_dm
+					}
+				}
+			}
+		}
+	}
+}

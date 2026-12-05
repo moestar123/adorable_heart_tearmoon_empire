@@ -1,0 +1,448 @@
+# ==================== 迪阿姆帝国：最后期限倒计时任务 & 米娅的圣诺艾尔学院进修决议 ====================
+
+BUL_deadline_category = {
+	# 1. 贵族暴动（220天）：行政达到4级「运作正常」即解除
+	BUL_deadline_noble_coup = {
+		icon = generic_political_discourse
+		allowed = { always = no }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_deadline_admin_ok_tt
+				check_variable = { BUL_admin_tier > 3 }
+			}
+		}
+		activation = { always = no }
+		is_good = no
+		selectable_mission = no
+		days_mission_timeout = 220
+		complete_effect = {
+			add_political_power = 50
+			add_stability = 0.05
+		}
+		timeout_effect = {
+			country_event = { id = BUL_tearmoon.23 }
+		}
+	}
+
+	# 2. 经济混乱（365天）：经济达到4级「有所好转」即解除
+	BUL_deadline_econ_collapse = {
+		icon = generic_operation
+		allowed = { always = no }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_deadline_econ_ok_tt
+				check_variable = { BUL_economy_tier > 3 }
+			}
+		}
+		activation = { always = no }
+		is_good = no
+		selectable_mission = no
+		days_mission_timeout = 365
+		complete_effect = {
+			add_political_power = 50
+			subtract_from_variable = { ubs_load = 100 }
+			custom_effect_tooltip = BUL_debt_reduce_100_tt
+		}
+		timeout_effect = {
+			country_event = { id = BUL_tearmoon.24 }
+		}
+	}
+
+	# 3. 人民起义（510天）：民生达到4级「温饱无余」即解除
+	BUL_deadline_people_uprising = {
+		icon = generic_civil_support
+		allowed = { always = no }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_deadline_famine_ok_tt
+				check_variable = { BUL_famine_tier > 3 }
+			}
+		}
+		activation = { always = no }
+		is_good = no
+		selectable_mission = no
+		days_mission_timeout = 510
+		complete_effect = {
+			add_stability = 0.08
+			add_manpower = 15000
+		}
+		timeout_effect = {
+			country_event = { id = BUL_tearmoon.25 }
+		}
+	}
+
+	# 4. 军队哗变（660天）：军事达到4级「略有起色」即解除
+	BUL_deadline_army_mutiny = {
+		icon = generic_prepare_civil_war
+		allowed = { always = no }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_deadline_army_ok_tt
+				check_variable = { BUL_army_tier > 3 }
+			}
+		}
+		activation = { always = no }
+		is_good = no
+		selectable_mission = no
+		days_mission_timeout = 660
+		complete_effect = {
+			army_experience = 35
+			add_war_support = 0.08
+		}
+		timeout_effect = {
+			country_event = { id = BUL_tearmoon.26 }
+		}
+	}
+}
+
+BUL_academy_category = {
+	# ==================== 学期末检定考核（10个学期，每学期180天） ====================
+	BUL_academy_semester_exam = {
+		icon = generic_research
+		allowed = { always = no }
+		available = {
+			OR = {
+				AND = { check_variable = { BUL_academy_semester = 1 }  check_variable = { BUL_study_pol_lv > 0 } }
+				AND = { check_variable = { BUL_academy_semester = 2 }  check_variable = { BUL_study_tech_lv > 0 } }
+				AND = { check_variable = { BUL_academy_semester = 3 }  check_variable = { BUL_study_prod_lv > 0 } }
+				AND = { check_variable = { BUL_academy_semester = 4 }  check_variable = { BUL_study_mil_lv > 0 } }
+				AND = { check_variable = { BUL_academy_semester = 5 }  check_variable = { BUL_study_pol_lv > 1 } }
+				AND = { check_variable = { BUL_academy_semester = 6 }  check_variable = { BUL_study_tech_lv > 1 } }
+				AND = { check_variable = { BUL_academy_semester = 7 }  check_variable = { BUL_study_prod_lv > 1 } }
+				AND = { check_variable = { BUL_academy_semester = 8 }  check_variable = { BUL_study_mil_lv > 1 } }
+				AND = { check_variable = { BUL_academy_semester = 9 }  check_variable = { BUL_study_pol_lv > 2 } }
+				AND = { check_variable = { BUL_academy_semester = 10 } check_variable = { BUL_study_tech_lv > 2 } }
+			}
+		}
+		activation = { always = no }
+		is_good = no
+		selectable_mission = no
+		days_mission_timeout = 180
+		complete_effect = {
+			add_political_power = 50
+			add_stability = 0.05
+			add_war_support = 0.05
+			random_list = {
+				50 = {
+					add_tech_bonus = {
+						name = BUL_academy_semester_exam
+						ahead_reduction = 0.1
+						bonus = 0.10
+						uses = 1
+						category = industry
+						category = electronics
+						category = infantry_weapons
+					}
+				}
+				50 = {
+					add_doctrine_cost_reduction = {
+						name = BUL_academy_semester_exam
+						cost_reduction = 0.10
+						uses = 1
+						category = land_doctrine
+						category = naval_doctrine
+						category = air_doctrine
+					}
+				}
+			}
+			BUL_academy_advance_semester_effect = yes
+		}
+		timeout_effect = {
+			add_political_power = -50
+			add_stability = -0.05
+			add_war_support = -0.05
+			BUL_academy_advance_semester_effect = yes
+		}
+	}
+
+	# ==================== 四大进修科目（每次最多同时进行2项，毕业后锁定） ====================
+	BUL_study_politics = {
+		icon = generic_political_discourse
+		cost = 15
+		days_remove = BUL_study_pol_days
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = BUL_academy_graduated }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_max_2_studies_tt
+				check_variable = { BUL_academy_active_studies < 2 }
+			}
+		}
+		complete_effect = {
+			add_to_variable = { BUL_academy_active_studies = 1 }
+			BUL_academy_consume_cram_charge_effect = yes
+		}
+		remove_effect = {
+			subtract_from_variable = { BUL_academy_active_studies = 1 }
+			add_to_variable = { BUL_study_pol_prog = 1 }
+			if = {
+				limit = { NOT = { check_variable = { BUL_study_pol_prog < BUL_study_pol_need } } }
+				set_variable = { BUL_study_pol_prog = 0 }
+				add_to_variable = { BUL_study_pol_lv = 1 }
+				set_variable = { BUL_study_pol_need = BUL_study_pol_lv }
+				add_to_variable = { BUL_study_pol_need = 1 }
+				BUL_academy_sync_modifiers_effect = yes
+			}
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 4
+				OR = {
+					check_variable = { BUL_academy_semester = 1 }
+					check_variable = { BUL_academy_semester = 5 }
+					check_variable = { BUL_academy_semester = 9 }
+				}
+			}
+		}
+	}
+
+	BUL_study_tech = {
+		icon = generic_research
+		cost = 15
+		days_remove = BUL_study_tech_days
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = BUL_academy_graduated }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_max_2_studies_tt
+				check_variable = { BUL_academy_active_studies < 2 }
+			}
+		}
+		complete_effect = {
+			add_to_variable = { BUL_academy_active_studies = 1 }
+			BUL_academy_consume_cram_charge_effect = yes
+		}
+		remove_effect = {
+			subtract_from_variable = { BUL_academy_active_studies = 1 }
+			add_to_variable = { BUL_study_tech_prog = 1 }
+			if = {
+				limit = { NOT = { check_variable = { BUL_study_tech_prog < BUL_study_tech_need } } }
+				set_variable = { BUL_study_tech_prog = 0 }
+				add_to_variable = { BUL_study_tech_lv = 1 }
+				set_variable = { BUL_study_tech_need = BUL_study_tech_lv }
+				add_to_variable = { BUL_study_tech_need = 1 }
+				BUL_academy_sync_modifiers_effect = yes
+			}
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 4
+				OR = {
+					check_variable = { BUL_academy_semester = 2 }
+					check_variable = { BUL_academy_semester = 6 }
+					check_variable = { BUL_academy_semester = 10 }
+				}
+			}
+		}
+	}
+
+	BUL_study_prod = {
+		icon = generic_construction
+		cost = 20
+		days_remove = BUL_study_prod_days
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = BUL_academy_graduated }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_max_2_studies_tt
+				check_variable = { BUL_academy_active_studies < 2 }
+			}
+		}
+		complete_effect = {
+			add_to_variable = { BUL_academy_active_studies = 1 }
+			BUL_academy_consume_cram_charge_effect = yes
+		}
+		remove_effect = {
+			subtract_from_variable = { BUL_academy_active_studies = 1 }
+			add_to_variable = { BUL_study_prod_prog = 1 }
+			if = {
+				limit = { NOT = { check_variable = { BUL_study_prod_prog < BUL_study_prod_need } } }
+				set_variable = { BUL_study_prod_prog = 0 }
+				add_to_variable = { BUL_study_prod_lv = 1 }
+				set_variable = { BUL_study_prod_need = BUL_study_prod_lv }
+				add_to_variable = { BUL_study_prod_need = 1 }
+				BUL_academy_sync_modifiers_effect = yes
+			}
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 4
+				OR = {
+					check_variable = { BUL_academy_semester = 3 }
+					check_variable = { BUL_academy_semester = 7 }
+				}
+			}
+		}
+	}
+
+	BUL_study_mil = {
+		icon = generic_army_support
+		cost = 25
+		days_remove = BUL_study_mil_days
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = BUL_academy_graduated }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_max_2_studies_tt
+				check_variable = { BUL_academy_active_studies < 2 }
+			}
+		}
+		complete_effect = {
+			add_to_variable = { BUL_academy_active_studies = 1 }
+			BUL_academy_consume_cram_charge_effect = yes
+		}
+		remove_effect = {
+			subtract_from_variable = { BUL_academy_active_studies = 1 }
+			add_to_variable = { BUL_study_mil_prog = 1 }
+			if = {
+				limit = { NOT = { check_variable = { BUL_study_mil_prog < BUL_study_mil_need } } }
+				set_variable = { BUL_study_mil_prog = 0 }
+				add_to_variable = { BUL_study_mil_lv = 1 }
+				set_variable = { BUL_study_mil_need = BUL_study_mil_lv }
+				add_to_variable = { BUL_study_mil_need = 1 }
+				BUL_academy_sync_modifiers_effect = yes
+			}
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 4
+				OR = {
+					check_variable = { BUL_academy_semester = 4 }
+					check_variable = { BUL_academy_semester = 8 }
+				}
+			}
+		}
+	}
+
+	# 不眠不休地学习（立即完成，下两次学习决议减5天，不可叠加，每学期最多2次）
+	BUL_academy_cram_study = {
+		icon = generic_decision
+		cost = 30
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = BUL_academy_graduated }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_cram_limit_tt
+				check_variable = { BUL_academy_cram_uses < 2 }
+			}
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_cram_not_active_tt
+				check_variable = { BUL_academy_cram_charges = 0 }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = BUL_academy_cram_study_tt
+			add_to_variable = { BUL_academy_cram_uses = 1 }
+			set_variable = { BUL_academy_cram_charges = 2 }
+			BUL_academy_sync_study_days_effect = yes
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	# ==================== 双向思考条决议（互斥、冷却30天、任一端满100锁定） ====================
+	BUL_academy_read_magna_carta = {
+		icon = generic_political_discourse
+		cost = 25
+		days_remove = 15
+		days_re_enable = 30
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = BUL_academy_thought_locked }
+		}
+		available = {
+			NOT = { has_country_flag = BUL_academy_thought_busy }
+			NOT = { has_country_flag = BUL_academy_thought_locked }
+		}
+		complete_effect = {
+			set_country_flag = BUL_academy_thought_busy
+		}
+		remove_effect = {
+			clr_country_flag = BUL_academy_thought_busy
+			add_to_variable = { BUL_academy_thought = 20 }
+			BUL_academy_sync_thought_bar_effect = yes
+			custom_effect_tooltip = BUL_academy_shift_constitutional_tt
+		}
+		ai_will_do = { base = 15 }
+	}
+
+	BUL_academy_read_soviet_books = {
+		icon = generic_political_discourse
+		cost = 25
+		days_remove = 15
+		days_re_enable = 30
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = BUL_academy_thought_locked }
+		}
+		available = {
+			NOT = { has_country_flag = BUL_academy_thought_busy }
+			NOT = { has_country_flag = BUL_academy_thought_locked }
+		}
+		complete_effect = {
+			set_country_flag = BUL_academy_thought_busy
+		}
+		remove_effect = {
+			clr_country_flag = BUL_academy_thought_busy
+			subtract_from_variable = { BUL_academy_thought = 20 }
+			BUL_academy_sync_thought_bar_effect = yes
+			custom_effect_tooltip = BUL_academy_shift_socialism_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+
+	# ==================== 米娅的圣诺艾尔奇妙冒险（每个7天，执行后30天CD开启下一章） ====================
+	BUL_academy_adv_1 = {
+		icon = generic_civil_support
+		days_remove = 7
+		fire_only_once = yes
+		visible = {
+			check_variable = { BUL_academy_adventure_step = 1 }
+		}
+		remove_effect = {
+			country_event = { id = BUL_tearmoon.27 }
+			set_variable = { BUL_academy_adventure_step = 2 }
+			set_country_flag = {
+				flag = BUL_academy_adv_cooldown
+				days = 30
+				value = 1
+			}
+		}
+		ai_will_do = { base = 40 }
+	}
+
+	BUL_academy_adv_2 = {
+		icon = generic_civil_support
+		days_remove = 7
+		fire_only_once = yes
+		visible = {
+			check_variable = { BUL_academy_adventure_step = 2 }
+		}
+		available = {
+			NOT = { has_country_flag = BUL_academy_adv_cooldown }
+		}
+		remove_effect = {
+			country_event = { id = BUL_tearmoon.28 }
+			set_variable = { BUL_academy_adventure_step = 3 }
+			set_country_flag = {
+				flag = BUL_academy_adv_cooldown
+				days = 30
+				value = 1
+			}
+		}
+		ai_will_do = { base = 40 }
+	}
+}

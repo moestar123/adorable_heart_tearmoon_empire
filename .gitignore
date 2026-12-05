@@ -1,0 +1,8 @@
+# HOI4 / 工具缓存与临时文件
+.hoi4skill/
+*.bak
+*.tmp
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,19 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_BUL_academy_banner"
+		texturefile = "gfx/interface/gui/BUL/BUL_academy_banner.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_academy_bar_frame"
+		texturefile = "gfx/interface/gui/BUL/BUL_academy_bar_frame.png"
+	}
+	progressbartype = {
+		name = "GFX_BUL_academy_thought_bar"
+		textureFile1 = "gfx/interface/gui/BUL/BUL_academy_bar_red.png"
+		textureFile2 = "gfx/interface/gui/BUL/BUL_academy_bar_blue.png"
+		size = { x = 440 y = 22 }
+		effectFile = "gfx/FX/progress.lua"
+		horizontal = yes
+		steps = 100
+	}
+}

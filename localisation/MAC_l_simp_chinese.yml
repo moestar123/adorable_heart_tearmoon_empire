@@ -1,0 +1,17 @@
+﻿l_simp_chinese:
+#政党
+ MAC_sunkland_neutrality_party: "桑克兰德王室"
+ MAC_sunkland_neutrality_party_long: "桑克兰德王室"
+
+#领袖、副领袖与将领
+ MAC_sion_sol_sunkland: "锡安·索尔·桑克兰德"
+ MAC_sion_sol_sunkland_desc: "锡安·索尔·桑克兰德，桑克兰德王国的现任国王。锡安虽生在皇家，却从小厌恶贵族的等级制度，他在圣诺艾尔学院游学的过程中结识并热恋上了迪阿姆帝国南方落寞贵族家的千金蒂奥娜·鲁道冯，逐渐认同了蒂奥娜的革命思想。在登上王位后，锡安迅速对王国开展了各项政治经济改革，力排众议准备迎娶蒂奥娜。而这对“王国的双子星”早已跃跃欲试，准备向东方曾经的盟友发起一场声势浩大的“射日行动”。"
+ MAC_sion_sol_sunkland_rewind_desc: "锡安·索尔·桑克兰德，桑克兰德王国的现任国王。锡安虽生在皇家，却从小厌恶贵族的等级制度，对平民展现出了极大的关怀。如今的他已经到了前往圣诺艾尔学院进修的年龄，而他的这趟进修之旅势必会对他的人生带来深远的影响。"
+ MAC_enlightened_idealist_trait: "开明的理想者"
+ MAC_tiona_rudolvon: "蒂奥娜·鲁道冯"
+ MAC_keithwood: "基斯伍德"
+ MAC_tiona_rudolvon_deputy: "蒂奥娜·鲁道冯"
+ MAC_tiona_rudolvon_deputy_name: "蒂奥娜·鲁道冯"
+ MAC_tiona_rudolvon_deputy_political_desc: "§Y蒂奥娜·鲁道冯§!\n@MAC§Y桑克兰德王国§!的§O女王§!\n\n§Y进步思想的利剑§!\n  - $MODIFIER_WAR_SUPPORT_FACTOR$：§G+10.00%§!\n  - $MODIFIERS_ARMY_ATTACK_FACTOR$：§G+10.00%§!\n  - $MODIFIERS_ARMY_DEFENCE_FACTOR$：§G+10.00%§!\n  - $MODIFIER_PRODUCTION_FACTORY_MAX_EFFICIENCY_FACTOR$：§G+10.00%§!"
+ MAC_tiona_rudolvon_deputy_diplomacy_desc: "$MAC_tiona_rudolvon_deputy_political_desc$"
+ MAC_tiona_rudolvon_deputy_deputy_leader_desc: "§L逆境能否改变一个人的性格与生活？这个问题的答案在蒂奥娜的身上不言自明。蒂奥娜出生于帝国南方一个落寞的小贵族家庭，与所有年龄相仿的人一样，曾经的她以为自己的人生能够如父辈一样平淡而安稳地度过。她的父亲花费了大量人脉与金钱才将她送进了帝国最优秀的圣诺艾尔学院，可她却在学习期间屡遭同学的冷眼与嘲讽，直到与桑克兰德王国的锡安王子相识才一定程度上改变了这种情况。从学校毕业后的她原本想为帝国效力，可一心想着为帝国与贫民贡献微薄之力的父亲却在此时被以叛国罪处死。如今的蒂奥娜早已与八年前不同，她有着帝国人民与桑克兰德王国的全面支持，有着一腔革命的热血，只待帝国咽下那最后一口气的那一刻，她便会代表人民给帝国盖上最后一块棺材板。§!"

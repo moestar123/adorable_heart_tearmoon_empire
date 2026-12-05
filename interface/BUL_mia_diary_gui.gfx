@@ -1,0 +1,39 @@
+spriteTypes = {
+	# ==================== BUL 米娅的日记 GUI 贴图 ====================
+	spriteType = {
+		name = "GFX_BUL_mia_diary_btn"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_btn.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_alert"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_alert.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_cover_bg"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_cover_bg.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_spread_bg"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_spread_bg.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_choice_btn"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_choice_btn.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_choice_locked"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_choice_locked.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_open_btn"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_open_btn.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_nav_btn"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_nav_btn.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_close_btn"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_close_btn.png"
+	}
+}

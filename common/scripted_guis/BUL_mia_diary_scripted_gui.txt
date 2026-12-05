@@ -1,0 +1,351 @@
+scripted_gui = {
+	# ==================== 右下角浮动入口：米娅的日记（袭击行动上方） ====================
+	BUL_mia_diary_btn_gui = {
+		context_type = player_context
+		window_name = "BUL_mia_diary_btn_window"
+		visible = {
+			is_ai = no
+			original_tag = BUL
+			has_country_flag = BUL_mia_diary_unlocked
+		}
+		ai_enabled = { always = no }
+
+		triggers = {
+			mia_diary_alert_badge_visible = {
+				OR = {
+					AND = {
+						has_country_flag = BUL_mia_diary_ch1_unlocked
+						check_variable = { BUL_mia_diary_ch1_choice = 0 }
+					}
+					AND = {
+						has_country_flag = BUL_mia_diary_ch2_unlocked
+						check_variable = { BUL_mia_diary_ch2_choice = 0 }
+					}
+					AND = {
+						has_country_flag = BUL_mia_diary_ch3_unlocked
+						check_variable = { BUL_mia_diary_ch3_choice = 0 }
+					}
+					AND = {
+						has_country_flag = BUL_mia_diary_ch4_unlocked
+						check_variable = { BUL_mia_diary_ch4_choice = 0 }
+					}
+				}
+			}
+		}
+
+		effects = {
+			btn_toggle_mia_diary_click = {
+				if = {
+					limit = { has_country_flag = BUL_mia_diary_open }
+					clr_country_flag = BUL_mia_diary_open
+				}
+				else = {
+					set_country_flag = BUL_mia_diary_open
+				}
+			}
+		}
+	}
+
+	# ==================== 主窗口：米娅的日记 ====================
+	BUL_mia_diary_gui = {
+		context_type = player_context
+		window_name = "BUL_mia_diary_window"
+		visible = {
+			is_ai = no
+			original_tag = BUL
+			has_country_flag = BUL_mia_diary_unlocked
+			has_country_flag = BUL_mia_diary_open
+		}
+		ai_enabled = { always = no }
+
+		triggers = {
+			# 封面元素（第 0 页）
+			diary_cover_bg_visible = {
+				check_variable = { BUL_mia_diary_page = 0 }
+			}
+			diary_cover_title_visible = {
+				check_variable = { BUL_mia_diary_page = 0 }
+			}
+			diary_cover_desc_visible = {
+				check_variable = { BUL_mia_diary_page = 0 }
+			}
+			diary_cover_progress_visible = {
+				check_variable = { BUL_mia_diary_page = 0 }
+			}
+			btn_open_diary_visible = {
+				check_variable = { BUL_mia_diary_page = 0 }
+			}
+			btn_open_diary_click_enabled = {
+				check_variable = { BUL_mia_diary_unlocked_count > 0 }
+			}
+
+			# 双页展开元素（第 1+ 页）
+			diary_spread_bg_visible = {
+				check_variable = { BUL_mia_diary_page > 0 }
+			}
+			diary_left_header_visible = {
+				check_variable = { BUL_mia_diary_page > 0 }
+			}
+			diary_left_body_visible = {
+				check_variable = { BUL_mia_diary_page > 0 }
+			}
+			diary_right_header_visible = {
+				check_variable = { BUL_mia_diary_page > 0 }
+			}
+			diary_right_hint_visible = {
+				check_variable = { BUL_mia_diary_page > 0 }
+			}
+			btn_diary_prev_visible = {
+				check_variable = { BUL_mia_diary_page > 0 }
+			}
+			diary_page_indicator_visible = {
+				check_variable = { BUL_mia_diary_page > 0 }
+			}
+			btn_diary_next_visible = {
+				check_variable = { BUL_mia_diary_page > 0 }
+			}
+			btn_diary_next_click_enabled = {
+				check_variable = { BUL_mia_diary_page < BUL_mia_diary_unlocked_count }
+			}
+
+			# 未抉择时显示两个选项按钮（第 1~4 篇）
+			btn_diary_choice_1_visible = {
+				OR = {
+					AND = {
+						check_variable = { BUL_mia_diary_page = 1 }
+						check_variable = { BUL_mia_diary_ch1_choice = 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 2 }
+						check_variable = { BUL_mia_diary_ch2_choice = 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 3 }
+						check_variable = { BUL_mia_diary_ch3_choice = 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 4 }
+						check_variable = { BUL_mia_diary_ch4_choice = 0 }
+					}
+				}
+			}
+			diary_choice_1_text_visible = {
+				OR = {
+					AND = {
+						check_variable = { BUL_mia_diary_page = 1 }
+						check_variable = { BUL_mia_diary_ch1_choice = 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 2 }
+						check_variable = { BUL_mia_diary_ch2_choice = 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 3 }
+						check_variable = { BUL_mia_diary_ch3_choice = 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 4 }
+						check_variable = { BUL_mia_diary_ch4_choice = 0 }
+					}
+				}
+			}
+			btn_diary_choice_2_visible = {
+				OR = {
+					AND = {
+						check_variable = { BUL_mia_diary_page = 1 }
+						check_variable = { BUL_mia_diary_ch1_choice = 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 2 }
+						check_variable = { BUL_mia_diary_ch2_choice = 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 3 }
+						check_variable = { BUL_mia_diary_ch3_choice = 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 4 }
+						check_variable = { BUL_mia_diary_ch4_choice = 0 }
+					}
+				}
+			}
+			diary_choice_2_text_visible = {
+				OR = {
+					AND = {
+						check_variable = { BUL_mia_diary_page = 1 }
+						check_variable = { BUL_mia_diary_ch1_choice = 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 2 }
+						check_variable = { BUL_mia_diary_ch2_choice = 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 3 }
+						check_variable = { BUL_mia_diary_ch3_choice = 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 4 }
+						check_variable = { BUL_mia_diary_ch4_choice = 0 }
+					}
+				}
+			}
+
+			# 已抉择时：另一选项消失，仅显示不可更改的火漆锁定卡片
+			diary_choice_locked_card_visible = {
+				OR = {
+					AND = {
+						check_variable = { BUL_mia_diary_page = 1 }
+						check_variable = { BUL_mia_diary_ch1_choice > 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 2 }
+						check_variable = { BUL_mia_diary_ch2_choice > 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 3 }
+						check_variable = { BUL_mia_diary_ch3_choice > 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 4 }
+						check_variable = { BUL_mia_diary_ch4_choice > 0 }
+					}
+				}
+			}
+			diary_choice_locked_label_visible = {
+				OR = {
+					AND = {
+						check_variable = { BUL_mia_diary_page = 1 }
+						check_variable = { BUL_mia_diary_ch1_choice > 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 2 }
+						check_variable = { BUL_mia_diary_ch2_choice > 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 3 }
+						check_variable = { BUL_mia_diary_ch3_choice > 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 4 }
+						check_variable = { BUL_mia_diary_ch4_choice > 0 }
+					}
+				}
+			}
+			diary_choice_locked_text_visible = {
+				OR = {
+					AND = {
+						check_variable = { BUL_mia_diary_page = 1 }
+						check_variable = { BUL_mia_diary_ch1_choice > 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 2 }
+						check_variable = { BUL_mia_diary_ch2_choice > 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 3 }
+						check_variable = { BUL_mia_diary_ch3_choice > 0 }
+					}
+					AND = {
+						check_variable = { BUL_mia_diary_page = 4 }
+						check_variable = { BUL_mia_diary_ch4_choice > 0 }
+					}
+				}
+			}
+		}
+
+		effects = {
+			btn_close_mia_diary_click = {
+				clr_country_flag = BUL_mia_diary_open
+			}
+
+			btn_open_diary_click = {
+				if = {
+					limit = { check_variable = { BUL_mia_diary_unlocked_count > 0 } }
+					set_variable = { BUL_mia_diary_page = 1 }
+				}
+			}
+
+			btn_diary_prev_click = {
+				if = {
+					limit = { check_variable = { BUL_mia_diary_page > 0 } }
+					subtract_from_variable = { BUL_mia_diary_page = 1 }
+				}
+			}
+
+			btn_diary_next_click = {
+				if = {
+					limit = { check_variable = { BUL_mia_diary_page < BUL_mia_diary_unlocked_count } }
+					add_to_variable = { BUL_mia_diary_page = 1 }
+				}
+			}
+
+			# 选项①（反省路线）
+			btn_diary_choice_1_click = {
+				if = {
+					limit = {
+						check_variable = { BUL_mia_diary_page = 1 }
+						check_variable = { BUL_mia_diary_ch1_choice = 0 }
+					}
+					set_variable = { BUL_mia_diary_ch1_choice = 1 }
+					add_to_variable = { BUL_mia_diary_reflect_count = 1 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { BUL_mia_diary_page = 2 }
+						check_variable = { BUL_mia_diary_ch2_choice = 0 }
+					}
+					set_variable = { BUL_mia_diary_ch2_choice = 1 }
+					add_to_variable = { BUL_mia_diary_reflect_count = 1 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { BUL_mia_diary_page = 3 }
+						check_variable = { BUL_mia_diary_ch3_choice = 0 }
+					}
+					set_variable = { BUL_mia_diary_ch3_choice = 1 }
+					add_to_variable = { BUL_mia_diary_reflect_count = 1 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { BUL_mia_diary_page = 4 }
+						check_variable = { BUL_mia_diary_ch4_choice = 0 }
+					}
+					set_variable = { BUL_mia_diary_ch4_choice = 1 }
+					add_to_variable = { BUL_mia_diary_reflect_count = 1 }
+				}
+			}
+
+			# 选项②（执迷不悟 / 放弃希望）
+			btn_diary_choice_2_click = {
+				if = {
+					limit = {
+						check_variable = { BUL_mia_diary_page = 1 }
+						check_variable = { BUL_mia_diary_ch1_choice = 0 }
+					}
+					set_variable = { BUL_mia_diary_ch1_choice = 2 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { BUL_mia_diary_page = 2 }
+						check_variable = { BUL_mia_diary_ch2_choice = 0 }
+					}
+					set_variable = { BUL_mia_diary_ch2_choice = 2 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { BUL_mia_diary_page = 3 }
+						check_variable = { BUL_mia_diary_ch3_choice = 0 }
+					}
+					set_variable = { BUL_mia_diary_ch3_choice = 2 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { BUL_mia_diary_page = 4 }
+						check_variable = { BUL_mia_diary_ch4_choice = 0 }
+					}
+					set_variable = { BUL_mia_diary_ch4_choice = 2 }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,27 @@
+# ==================== 迪阿姆帝国 决议分类（最后期限 & 米娅的圣诺艾尔学院进修） ====================
+
+BUL_deadline_category = {
+	icon = GFX_decision_category_generic_crisis
+	priority = 220
+	allowed = {
+		original_tag = BUL
+	}
+	visible = {
+		has_country_flag = BUL_deadline_missions_active
+		NOT = { has_country_flag = BUL_tearmoon_bad_end_collapsed }
+	}
+}
+
+BUL_academy_category = {
+	icon = GFX_decision_category_generic_political_actions
+	priority = 210
+	scripted_gui = BUL_academy_ui_window
+	visible_when_empty = yes
+	allowed = {
+		original_tag = BUL
+	}
+	visible = {
+		has_country_flag = BUL_academy_unlocked
+		NOT = { has_country_flag = BUL_tearmoon_bad_end_collapsed }
+	}
+}

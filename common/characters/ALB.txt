@@ -1,0 +1,65 @@
+characters = {
+	ALB_abel_remno = {
+		name = ALB_abel_remno
+		portraits = {
+			civilian = {
+				large = GFX_ALB_abel_remno
+			}
+			army = {
+				large = GFX_ALB_abel_remno_general
+			}
+		}
+		country_leader = {
+			desc = ALB_abel_remno_desc
+			ideology = despotism
+			traits = {
+				ALB_timid_royal_trait
+			}
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		field_marshal = {
+			traits = {
+				cavalry_officer
+				trait_cautious
+				inflexible_strategist
+				politically_connected
+			}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+
+	ALB_franz_remno = {
+		name = ALB_franz_remno
+		portraits = {
+			civilian = {
+				large = GFX_ALB_franz_remno
+			}
+		}
+	}
+
+	ALB_griel = {
+		name = ALB_griel
+		portraits = {
+			army = {
+				large = GFX_ALB_griel
+			}
+		}
+		corps_commander = {
+			traits = {
+				infantry_officer
+				trait_cautious
+				career_officer
+			}
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+}

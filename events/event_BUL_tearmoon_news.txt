@@ -1,0 +1,36 @@
+add_namespace = BUL_tearmoon_news
+
+# ==================== 迪阿姆帝国 新闻事件 ====================
+news_event = {
+	#共和军占领索非亚
+	id = BUL_tearmoon_news.1
+	title = BUL_tearmoon_news.1.t
+	desc = BUL_tearmoon_news.1.d
+	picture = GFX_news_event_BUL_republican_army_sofia
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = BUL_tearmoon_news.1.a
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+news_event = {
+	#迪阿姆—马其顿地区陷入无线电静默状态
+	id = BUL_tearmoon_news.2
+	title = BUL_tearmoon_news.2.t
+	desc = BUL_tearmoon_news.2.d
+	picture = GFX_news_event_BUL_radio_silence
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = BUL_tearmoon_news.2.a
+		ai_chance = {
+			base = 100
+		}
+	}
+}

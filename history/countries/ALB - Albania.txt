@@ -1,0 +1,36 @@
+capital = 44
+
+OOB = "ALB_1936"
+
+set_technology = {
+	infantry_weapons = 1
+	tech_trucks = 1
+	tech_support = 1
+	tech_recon = 1
+}
+
+set_party_name = {
+	ideology = neutrality
+	long_name = ALB_remno_neutrality_party_long
+	name = ALB_remno_neutrality_party
+}
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1933.3.5"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	neutrality = 70
+	democratic = 15
+	communism = 10
+	fascism = 5
+}
+
+set_convoys = 5
+
+recruit_character = ALB_abel_remno
+recruit_character = ALB_franz_remno
+recruit_character = ALB_griel

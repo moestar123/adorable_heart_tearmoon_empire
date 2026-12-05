@@ -1,0 +1,9 @@
+add_namespace = bulgaria_ah
+
+# 拦截父 MOD ME_on_actions.txt 第56天对 BUL 触发的旧大萧条事件，防止旧内容串戏或报缺失事件错误
+country_event = {
+	id = bulgaria_ah.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {}
+}

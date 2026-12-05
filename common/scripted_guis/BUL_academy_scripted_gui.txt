@@ -1,0 +1,16 @@
+scripted_gui = {
+	BUL_academy_ui_window = {
+		context_type = decision_category
+		window_name = "BUL_academy_ui_window"
+
+		visible = {
+			has_country_flag = BUL_academy_unlocked
+		}
+
+		properties = {
+			BUL_academy_thought_bar = {
+				frame = BUL_academy_thought_frame
+			}
+		}
+	}
+}

@@ -1,0 +1,23 @@
+spriteTypes = {
+	# ==================== ALB 莱姆诺王国 领袖、副领袖与将领 ====================
+	spriteType = {
+		name = "GFX_ALB_abel_remno"
+		texturefile = "gfx/leaders/ALB/ALB_abel_remno.png"
+	}
+	spriteType = {
+		name = "GFX_ALB_abel_remno_general"
+		texturefile = "gfx/leaders/ALB/ALB_abel_remno_general.png"
+	}
+	spriteType = {
+		name = "GFX_ALB_abel_remno_deputy"
+		texturefile = "gfx/leaders/ALB/ALB_abel_remno.png"
+	}
+	spriteType = {
+		name = "GFX_ALB_franz_remno"
+		texturefile = "gfx/leaders/ALB/ALB_franz_remno.png"
+	}
+	spriteType = {
+		name = "GFX_ALB_griel"
+		texturefile = "gfx/leaders/ALB/ALB_griel.png"
+	}
+}

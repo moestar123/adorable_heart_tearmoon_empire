@@ -1,0 +1,1684 @@
+# ==================== 迪阿姆帝国 米娅回溯帝国·一阶段国策树（热身 + 四大改革 + 终章 + 战时应急） ====================
+focus_tree = {
+	id = BUL_tearmoon_rewind_stage1_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = BUL
+			has_country_flag = BUL_tearmoon_rewind_stage1_loaded
+		}
+	}
+	default = no
+	continuous_focus_position = {
+		x = 50
+		y = 1600
+	}
+
+	# ==================== 一、一阶段热身树（5个国策） ====================
+
+	#1. 皇女的重启人生（7天）
+	focus = {
+		id = BUL_rewind_restart_life
+		icon = GFX_BUL_rewind_restart_life
+		x = 14
+		y = 0
+		cost = 1
+		available = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_rewind_restart_life_tt
+			hidden_effect = {
+				country_event = {
+					id = BUL_tearmoon.18
+					hours = 1
+				}
+			}
+		}
+	}
+
+	#2. 我的第二次机会...（7天）
+	focus = {
+		id = BUL_rewind_second_chance
+		icon = GFX_BUL_rewind_second_chance
+		x = -2
+		y = 1
+		relative_position_id = BUL_rewind_restart_life
+		cost = 1
+		prerequisite = {
+			focus = BUL_rewind_restart_life
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_rewind_second_chance_tt
+			hidden_effect = {
+				country_event = {
+					id = BUL_tearmoon.19
+					hours = 1
+				}
+			}
+		}
+	}
+
+	#3. 绝对不容许失败！（7天，必须先完成「我的第二次机会...」）
+	focus = {
+		id = BUL_rewind_no_failure
+		icon = GFX_BUL_rewind_no_failure
+		x = 2
+		y = 1
+		relative_position_id = BUL_rewind_restart_life
+		cost = 1
+		prerequisite = {
+			focus = BUL_rewind_restart_life
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_rewind_need_ludwig_first_tt
+				has_completed_focus = BUL_rewind_second_chance
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_rewind_no_failure_tt
+			hidden_effect = {
+				country_event = {
+					id = BUL_tearmoon.20
+					hours = 1
+				}
+			}
+		}
+	}
+
+	#4. 学习吧，皇女殿下！（14天，解锁米娅的圣诺艾尔学院进修GUI与决议组）
+	focus = {
+		id = BUL_rewind_study_princess
+		icon = GFX_BUL_rewind_study_princess
+		x = 0
+		y = 2
+		relative_position_id = BUL_rewind_restart_life
+		cost = 2
+		prerequisite = {
+			focus = BUL_rewind_second_chance
+		}
+		prerequisite = {
+			focus = BUL_rewind_no_failure
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_rewind_study_princess_tt
+			add_country_leader_trait = BUL_studying_princess_trait
+			BUL_academy_init_effect = yes
+			hidden_effect = {
+				country_event = {
+					id = BUL_tearmoon.21
+					hours = 1
+				}
+			}
+		}
+	}
+
+	#5. 迪阿姆帝国，堂堂重启！（7天，展开四大改革分支 + 换米娅立绘 + 切子意识形态为开明专制 + 建巴尔干小同盟 + 触发杂音）
+	focus = {
+		id = BUL_rewind_empire_reborn
+		icon = GFX_BUL_rewind_empire_reborn
+		x = 0
+		y = 3
+		relative_position_id = BUL_rewind_restart_life
+		cost = 1
+		prerequisite = {
+			focus = BUL_rewind_study_princess
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_rewind_empire_reborn_tt
+			hidden_effect = {
+				set_country_flag = BUL_reform_branches_unlocked
+				set_portraits = {
+					character = BUL_mia_luna_tearmoon
+					civilian = {
+						large = GFX_BUL_mia_luna_tearmoon_restart
+					}
+				}
+				remove_country_leader_role = {
+					character = BUL_mia_luna_tearmoon
+					ideology = tearmoon_absolutism
+				}
+				add_country_leader_role = {
+					character = BUL_mia_luna_tearmoon
+					promote_leader = yes
+					country_leader = {
+						desc = BUL_mia_luna_tearmoon_rewind_desc
+						ideology = enlightened_despotism
+						traits = {
+							BUL_second_chance_princess_trait
+							BUL_clever_politician_trait
+							BUL_studying_princess_trait
+						}
+						expire = "1965.1.1.1"
+					}
+				}
+				if = {
+					limit = { is_in_faction = no }
+					create_faction = BUL_balkan_mini_entente
+				}
+				if = {
+					limit = {
+						MAC = {
+							exists = yes
+							is_in_faction = no
+							is_subject = no
+						}
+					}
+					add_to_faction = MAC
+				}
+				if = {
+					limit = {
+						ALB = {
+							exists = yes
+							is_in_faction = no
+							is_subject = no
+						}
+					}
+					add_to_faction = ALB
+				}
+				country_event = {
+					id = BUL_tearmoon.22
+					hours = 1
+				}
+			}
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+
+	# ==================== 二、政治改革分支（x = 2..6） ====================
+
+	# 政治1：帝国行政大扫除（21天，行政+1）
+	focus = {
+		id = BUL_pol_admin_sweep
+		icon = GFX_BUL_pol_admin_sweep
+		x = -10
+		y = 4
+		relative_position_id = BUL_rewind_restart_life
+		cost = 3
+		prerequisite = {
+			focus = BUL_rewind_empire_reborn
+		}
+		allow_branch = {
+			has_country_flag = BUL_reform_branches_unlocked
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			BUL_upgrade_admin_tier_effect = yes
+			add_political_power = 75
+			add_stability = -0.03
+		}
+	}
+
+	# 政治2左：全面改组摄政议会（21天，行政+1 + 永久精神「新帝国金月省」）
+	focus = {
+		id = BUL_pol_reorg_regency
+		icon = GFX_BUL_pol_reorg_regency
+		x = -2
+		y = 1
+		relative_position_id = BUL_pol_admin_sweep
+		cost = 3
+		prerequisite = {
+			focus = BUL_pol_admin_sweep
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			BUL_upgrade_admin_tier_effect = yes
+			add_stability = -0.05
+			add_ideas = BUL_new_goldmoon_ministry_idea
+		}
+	}
+
+	# 政治2右：削减皇室支出（28天，跨界民生+1 + 365天节俭新风 + 减债 + 首都基建）
+	focus = {
+		id = BUL_pol_cut_royal_spend
+		icon = GFX_BUL_pol_cut_royal_spend
+		x = 2
+		y = 1
+		relative_position_id = BUL_pol_admin_sweep
+		cost = 4
+		prerequisite = {
+			focus = BUL_pol_admin_sweep
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 60 }
+		completion_reward = {
+			BUL_upgrade_famine_tier_effect = yes
+			add_political_power = -25
+			subtract_from_variable = { ubs_load = 100 }
+			custom_effect_tooltip = BUL_debt_reduce_100_tt
+			add_timed_idea = {
+				idea = BUL_royal_austerity_timed_idea
+				days = 365
+			}
+			48 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# 政治3左：整顿军队内部腐败（28天，跨界军事+1 + 军工+2 + 追缴军械库存）
+	focus = {
+		id = BUL_pol_purge_army_corrupt
+		icon = GFX_BUL_pol_purge_army_corrupt
+		x = -2
+		y = 2
+		relative_position_id = BUL_pol_admin_sweep
+		cost = 4
+		prerequisite = {
+			focus = BUL_pol_reorg_regency
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 60 }
+		completion_reward = {
+			BUL_upgrade_army_tier_effect = yes
+			add_stability = -0.05
+			add_political_power = -25
+			army_experience = 40
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 2000
+				producer = BUL
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 300
+				producer = BUL
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = BUL }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# 政治3右：有限放开舆论限制（21天，永久精神「帝国维新舆论」+ 政治点数）
+	focus = {
+		id = BUL_pol_open_press
+		icon = GFX_BUL_pol_open_press
+		x = 2
+		y = 2
+		relative_position_id = BUL_pol_admin_sweep
+		cost = 3
+		prerequisite = {
+			focus = BUL_pol_cut_royal_spend
+		}
+		prerequisite = {
+			focus = BUL_pol_reorg_regency
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 50 }
+		completion_reward = {
+			add_stability = -0.03
+			add_political_power = 80
+			add_ideas = BUL_reform_press_idea
+		}
+	}
+
+	# 政治终章：终结行政瘫痪（35天，行政+1 冲刺至5级「机构精简」）
+	focus = {
+		id = BUL_pol_end_paralysis
+		icon = GFX_BUL_pol_end_paralysis
+		x = 0
+		y = 3
+		relative_position_id = BUL_pol_admin_sweep
+		cost = 5
+		prerequisite = {
+			focus = BUL_pol_purge_army_corrupt
+		}
+		prerequisite = {
+			focus = BUL_pol_open_press
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 55 }
+		completion_reward = {
+			BUL_upgrade_admin_tier_effect = yes
+			add_political_power = 120
+			add_stability = 0.10
+		}
+	}
+
+	# ==================== 三、经济改革分支（x = 9..13） ====================
+
+	# 经济1：填补空空国库（21天，经济+1 + 减债200 + 民工+2）
+	focus = {
+		id = BUL_eco_fill_treasury
+		icon = GFX_BUL_eco_fill_treasury
+		x = -3
+		y = 4
+		relative_position_id = BUL_rewind_restart_life
+		cost = 3
+		prerequisite = {
+			focus = BUL_rewind_empire_reborn
+		}
+		allow_branch = {
+			has_country_flag = BUL_reform_branches_unlocked
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			BUL_upgrade_economy_tier_effect = yes
+			add_stability = -0.03
+			subtract_from_variable = { ubs_load = 200 }
+			custom_effect_tooltip = BUL_debt_reduce_200_tt
+			random_owned_controlled_state = {
+				limit = { is_core_of = BUL }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# 经济2左：重建帝国工业体系（28天，经济+1 + 永久精神「新帝国工业体系」+ 民工+2 + 工业加成）
+	focus = {
+		id = BUL_eco_rebuild_industry
+		icon = GFX_BUL_eco_rebuild_industry
+		x = -2
+		y = 1
+		relative_position_id = BUL_eco_fill_treasury
+		cost = 4
+		prerequisite = {
+			focus = BUL_eco_fill_treasury
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 70 }
+		completion_reward = {
+			BUL_upgrade_economy_tier_effect = yes
+			add_political_power = -30
+			add_ideas = BUL_new_imperial_industry_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = BUL }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = BUL_eco_rebuild_industry
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	# 经济2右：废除地方贵族特权（21天，跨界行政+1 + 减债150 + 民工+2 + 全国建筑位+1）
+	focus = {
+		id = BUL_eco_abolish_noble_priv
+		icon = GFX_BUL_eco_abolish_noble_priv
+		x = 2
+		y = 1
+		relative_position_id = BUL_eco_fill_treasury
+		cost = 3
+		prerequisite = {
+			focus = BUL_eco_fill_treasury
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			BUL_upgrade_admin_tier_effect = yes
+			add_stability = -0.08
+			add_political_power = 60
+			subtract_from_variable = { ubs_load = 150 }
+			custom_effect_tooltip = BUL_debt_reduce_150_tt
+			every_owned_state = {
+				limit = { is_core_of = BUL }
+				add_extra_state_shared_building_slots = 1
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = BUL }
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# 经济3左：恢复商业秩序（28天，永久精神「巴尔干商道枢纽」+ 减债200 + 民工+2 + 钢铝资源）
+	focus = {
+		id = BUL_eco_restore_commerce
+		icon = GFX_BUL_eco_restore_commerce
+		x = -2
+		y = 2
+		relative_position_id = BUL_eco_fill_treasury
+		cost = 4
+		prerequisite = {
+			focus = BUL_eco_rebuild_industry
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 55 }
+		completion_reward = {
+			add_ideas = BUL_balkan_commerce_idea
+			subtract_from_variable = { ubs_load = 200 }
+			custom_effect_tooltip = BUL_debt_reduce_200_tt
+			48 = {
+				add_resource = {
+					type = steel
+					amount = 12
+				}
+			}
+			771 = {
+				add_resource = {
+					type = aluminium
+					amount = 12
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = BUL }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# 经济3右：科技引领发展（21天，科研槽+1 + 永久精神「帝国科技振兴院」+ 电子与工业加成）
+	focus = {
+		id = BUL_eco_tech_driven
+		icon = GFX_BUL_eco_tech_driven
+		x = 2
+		y = 2
+		relative_position_id = BUL_eco_fill_treasury
+		cost = 3
+		prerequisite = {
+			focus = BUL_eco_abolish_noble_priv
+		}
+		prerequisite = {
+			focus = BUL_eco_rebuild_industry
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 60 }
+		completion_reward = {
+			add_political_power = -35
+			add_research_slot = 1
+			add_ideas = BUL_imperial_tech_academy_idea
+			add_tech_bonus = {
+				name = BUL_eco_tech_driven
+				bonus = 1.0
+				uses = 1
+				category = electronics
+			}
+			add_tech_bonus = {
+				name = BUL_eco_tech_driven_ind
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	# 经济终章：重振帝国经济（35天，经济+1 冲刺至5级「蓬勃发展」+ 减债250 + 3民2军）
+	focus = {
+		id = BUL_eco_revive_economy
+		icon = GFX_BUL_eco_revive_economy
+		x = 0
+		y = 3
+		relative_position_id = BUL_eco_fill_treasury
+		cost = 5
+		prerequisite = {
+			focus = BUL_eco_restore_commerce
+		}
+		prerequisite = {
+			focus = BUL_eco_tech_driven
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 55 }
+		completion_reward = {
+			BUL_upgrade_economy_tier_effect = yes
+			subtract_from_variable = { ubs_load = 250 }
+			custom_effect_tooltip = BUL_debt_reduce_250_tt
+			random_owned_controlled_state = {
+				limit = { is_core_of = BUL }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = BUL }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# ==================== 四、民生改革分支（x = 16..20） ====================
+
+	# 民生1：遏制瘟疫蔓延（21天，民生+1 + 稳定+8% + 人力+25000 + 医疗支援研究加成）
+	focus = {
+		id = BUL_liv_contain_plague
+		icon = GFX_BUL_liv_contain_plague
+		x = 4
+		y = 4
+		relative_position_id = BUL_rewind_restart_life
+		cost = 3
+		prerequisite = {
+			focus = BUL_rewind_empire_reborn
+		}
+		allow_branch = {
+			has_country_flag = BUL_reform_branches_unlocked
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 65 }
+		completion_reward = {
+			BUL_upgrade_famine_tier_effect = yes
+			add_political_power = -35
+			add_stability = 0.08
+			add_manpower = 25000
+			add_tech_bonus = {
+				name = BUL_liv_contain_plague
+				bonus = 1.0
+				uses = 1
+				category = hospital_tech
+			}
+		}
+	}
+
+	# 民生2左：游说贵族捐赠（28天，民生+1 + 减债150 + 民工+2 + 建筑位+4）
+	focus = {
+		id = BUL_liv_lobby_nobles
+		icon = GFX_BUL_liv_lobby_nobles
+		x = -2
+		y = 1
+		relative_position_id = BUL_liv_contain_plague
+		cost = 4
+		prerequisite = {
+			focus = BUL_liv_contain_plague
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 65 }
+		completion_reward = {
+			BUL_upgrade_famine_tier_effect = yes
+			add_political_power = -40
+			subtract_from_variable = { ubs_load = 150 }
+			custom_effect_tooltip = BUL_debt_reduce_150_tt
+			48 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			771 = {
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+	}
+
+	# 民生2右：学习以工代赈（28天，跨界经济+1 + 民工+2 + 军工+1 + 多省基建）
+	focus = {
+		id = BUL_liv_work_relief
+		icon = GFX_BUL_liv_work_relief
+		x = 2
+		y = 1
+		relative_position_id = BUL_liv_contain_plague
+		cost = 4
+		prerequisite = {
+			focus = BUL_liv_contain_plague
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			BUL_upgrade_economy_tier_effect = yes
+			add_political_power = -35
+			random_owned_controlled_state = {
+				limit = { is_core_of = BUL }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# 民生3左：助力乡村振兴（28天，全国核心基础设施+1 + 永久精神「帝国新农村」）
+	focus = {
+		id = BUL_liv_rural_revival
+		icon = GFX_BUL_liv_rural_revival
+		x = -2
+		y = 2
+		relative_position_id = BUL_liv_contain_plague
+		cost = 4
+		prerequisite = {
+			focus = BUL_liv_lobby_nobles
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 55 }
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_core_of = BUL }
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_ideas = BUL_imperial_new_countryside_idea
+		}
+	}
+
+	# 民生3右：建立社保体系（28天，永久精神「迪阿姆福利体系」）
+	focus = {
+		id = BUL_liv_social_security
+		icon = GFX_BUL_liv_social_security
+		x = 2
+		y = 2
+		relative_position_id = BUL_liv_contain_plague
+		cost = 4
+		prerequisite = {
+			focus = BUL_liv_work_relief
+		}
+		prerequisite = {
+			focus = BUL_liv_lobby_nobles
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 50 }
+		completion_reward = {
+			add_political_power = -50
+			add_stability = 0.08
+			add_ideas = BUL_tearmoon_welfare_system_idea
+		}
+	}
+
+	# 民生终章：感恩帝国人民（35天，民生+1 冲刺至5级「全面小康」+ 精神「万众一心」）
+	focus = {
+		id = BUL_liv_grateful_people
+		icon = GFX_BUL_liv_grateful_people
+		x = 0
+		y = 3
+		relative_position_id = BUL_liv_contain_plague
+		cost = 5
+		prerequisite = {
+			focus = BUL_liv_rural_revival
+		}
+		prerequisite = {
+			focus = BUL_liv_social_security
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 55 }
+		completion_reward = {
+			BUL_upgrade_famine_tier_effect = yes
+			add_manpower = 60000
+			add_stability = 0.10
+			add_war_support = 0.10
+			add_ideas = BUL_grateful_people_idea
+		}
+	}
+
+	# ==================== 五、军事改革分支（x = 23..27，全面强化至萌心中上水准） ====================
+
+	# 军事1：重组帝国军队（21天，军事+1 + 陆军经验50 + 2军工 + 大批基础军备补给）
+	focus = {
+		id = BUL_mil_reorg_army
+		icon = GFX_BUL_mil_reorg_army
+		x = 11
+		y = 4
+		relative_position_id = BUL_rewind_restart_life
+		cost = 3
+		prerequisite = {
+			focus = BUL_rewind_empire_reborn
+		}
+		allow_branch = {
+			has_country_flag = BUL_reform_branches_unlocked
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 60 }
+		completion_reward = {
+			BUL_upgrade_army_tier_effect = yes
+			army_experience = 50
+			add_war_support = 0.10
+			add_command_power = 30
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 2500
+				producer = BUL
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 300
+				producer = BUL
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 500
+				producer = BUL
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = BUL }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# 军事2左：整肃帝国情报系统（21天，组建间谍机构「渡鸦」+ 永久精神「渡鸦体系」）
+	focus = {
+		id = BUL_mil_cleanse_intel
+		icon = GFX_BUL_mil_cleanse_intel
+		x = -2
+		y = 1
+		relative_position_id = BUL_mil_reorg_army
+		cost = 3
+		prerequisite = {
+			focus = BUL_mil_reorg_army
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 50 }
+		completion_reward = {
+			add_political_power = -25
+			add_stability = 0.05
+			if = {
+				limit = {
+					has_dlc = "La Resistance"
+					has_intelligence_agency = no
+				}
+				create_intelligence_agency = {
+					name = "渡鸦"
+					icon = "GFX_intelligence_agency_logo_generic_5"
+				}
+			}
+			add_ideas = BUL_raven_intel_system_idea
+		}
+	}
+
+	# 军事2右：革新贵族军衔制（28天，永久精神「新帝国军衔制」+ 军工+2 + 装备库存）
+	focus = {
+		id = BUL_mil_reform_noble_ranks
+		icon = GFX_BUL_mil_reform_noble_ranks
+		x = 2
+		y = 1
+		relative_position_id = BUL_mil_reorg_army
+		cost = 4
+		prerequisite = {
+			focus = BUL_mil_reorg_army
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 60 }
+		completion_reward = {
+			add_stability = -0.06
+			add_ideas = BUL_new_imperial_rank_system_idea
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 2000
+				producer = BUL
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 300
+				producer = BUL
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = BUL }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# 军事3左：重视魔法兵装（28天，强化精神「帝国灵装兵团」+ 军工+3 + 武器科研加成）
+	focus = {
+		id = BUL_mil_magic_weapons
+		icon = GFX_BUL_mil_magic_weapons
+		x = -2
+		y = 2
+		relative_position_id = BUL_mil_reorg_army
+		cost = 4
+		prerequisite = {
+			focus = BUL_mil_cleanse_intel
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 55 }
+		completion_reward = {
+			add_political_power = -30
+			random_owned_controlled_state = {
+				limit = { is_core_of = BUL }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = BUL_mil_magic_weapons
+				bonus = 1.0
+				uses = 2
+				category = infantry_weapons
+			}
+			add_ideas = BUL_magic_armaments_corps_idea
+		}
+	}
+
+	# 军事3右：学习现代战术（28天，军事+1 + 永久精神「帝国步兵战术」+ 学说减费 + 刷3精锐九步三炮师）
+	focus = {
+		id = BUL_mil_modern_tactics
+		icon = GFX_BUL_mil_modern_tactics
+		x = 2
+		y = 2
+		relative_position_id = BUL_mil_reorg_army
+		cost = 4
+		prerequisite = {
+			focus = BUL_mil_reform_noble_ranks
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			BUL_upgrade_army_tier_effect = yes
+			army_experience = 50
+			add_ideas = BUL_imperial_infantry_tactics_idea
+			add_doctrine_cost_reduction = {
+				name = BUL_mil_modern_tactics
+				cost_reduction = 0.5
+				uses = 2
+				category = land_doctrine
+			}
+			custom_effect_tooltip = BUL_mil_spawn_elite_divs_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_template = "帝国禁卫步兵师" } }
+					division_template = {
+						name = "帝国禁卫步兵师"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+							artillery_brigade = { x = 3 y = 0 }
+							artillery_brigade = { x = 3 y = 1 }
+							artillery_brigade = { x = 3 y = 2 }
+						}
+						support = {
+							artillery = { x = 0 y = 0 }
+						}
+					}
+				}
+				if = {
+					limit = { 48 = { is_controlled_by = BUL } }
+					48 = {
+						create_unit = { division = "name = \"第一帝国禁卫步兵师\" division_template = \"帝国禁卫步兵师\" start_experience_factor = 0.45" owner = BUL count = 3 }
+					}
+				}
+			}
+		}
+	}
+
+	# 军事终章：再铸帝国利剑（35天，军事+1 冲刺至5级「全面革新」+ 永久精神「巴尔干小普鲁士」+ 军工+3）
+	focus = {
+		id = BUL_mil_reforge_sword
+		icon = GFX_BUL_mil_reforge_sword
+		x = 0
+		y = 3
+		relative_position_id = BUL_mil_reorg_army
+		cost = 5
+		prerequisite = {
+			focus = BUL_mil_magic_weapons
+		}
+		prerequisite = {
+			focus = BUL_mil_modern_tactics
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 60 }
+		completion_reward = {
+			BUL_upgrade_army_tier_effect = yes
+			army_experience = 60
+			add_war_support = 0.10
+			add_ideas = BUL_little_prussia_idea
+			random_owned_controlled_state = {
+				limit = { is_core_of = BUL }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# ==================== 六、四线大交汇终章（2个国策） ====================
+
+	# 终章1：迪阿姆，前进吧！（28天，四线全完 + 学院进度条满格）
+	focus = {
+		id = BUL_rewind_tearmoon_forward
+		icon = GFX_BUL_rewind_tearmoon_forward
+		x = 0
+		y = 8
+		relative_position_id = BUL_rewind_restart_life
+		cost = 4
+		prerequisite = {
+			focus = BUL_pol_end_paralysis
+		}
+		prerequisite = {
+			focus = BUL_eco_revive_economy
+		}
+		prerequisite = {
+			focus = BUL_liv_grateful_people
+		}
+		prerequisite = {
+			focus = BUL_mil_reforge_sword
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_thought_must_be_full_tt
+				has_country_flag = BUL_academy_thought_locked
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.10
+			add_war_support = 0.10
+		}
+	}
+
+	# 终章2：我所期待的明天（14天，解除时空迷雾 + 切换意识形态 + 进入二阶段预告）
+	focus = {
+		id = BUL_rewind_expected_tomorrow
+		icon = GFX_BUL_rewind_expected_tomorrow
+		x = 0
+		y = 9
+		relative_position_id = BUL_rewind_restart_life
+		cost = 2
+		prerequisite = {
+			focus = BUL_rewind_tearmoon_forward
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_rewind_expected_tomorrow_tt
+			remove_ideas = BUL_time_fog_idea
+			MAC = { remove_ideas = BUL_time_fog_idea }
+			ALB = { remove_ideas = BUL_time_fog_idea }
+			hidden_effect = {
+				if = {
+					limit = { has_country_flag = BUL_academy_path_monarchical_socialism }
+					add_country_leader_role = {
+						character = BUL_mia_luna_tearmoon
+						promote_leader = yes
+						country_leader = {
+							desc = BUL_mia_luna_tearmoon_rewind_desc
+							ideology = Monarchical_socialism
+							traits = {
+								BUL_second_chance_princess_trait
+								BUL_clever_politician_trait
+								BUL_studying_princess_trait
+							}
+							expire = "1965.1.1.1"
+						}
+					}
+					set_politics = {
+						ruling_party = communism
+						elections_allowed = no
+					}
+					add_popularity = {
+						ideology = communism
+						popularity = 0.45
+					}
+				}
+				else_if = {
+					limit = { has_country_flag = BUL_academy_path_constitutional_monarchy }
+					add_country_leader_role = {
+						character = BUL_mia_luna_tearmoon
+						promote_leader = yes
+						country_leader = {
+							desc = BUL_mia_luna_tearmoon_rewind_desc
+							ideology = tearmoon_constitutional_monarchy
+							traits = {
+								BUL_second_chance_princess_trait
+								BUL_clever_politician_trait
+								BUL_studying_princess_trait
+							}
+							expire = "1965.1.1.1"
+						}
+					}
+					set_politics = {
+						ruling_party = democratic
+						elections_allowed = no
+					}
+					add_popularity = {
+						ideology = democratic
+						popularity = 0.45
+					}
+				}
+				country_event = {
+					id = BUL_tearmoon.31
+					hours = 1
+				}
+			}
+		}
+	}
+
+	# ==================== 七、一阶段独立战时国策树（8个国策，x = 32..36，互不卡前置，支持重复完成） ====================
+
+	# 战时1：战火已临（处于战争状态时由 on_daily_BUL 自动完成）
+	focus = {
+		id = BUL_war_flames_arrived
+		icon = GFX_BUL_war_flames_arrived
+		x = 34
+		y = 0
+		cost = 1
+		available = {
+			OR = {
+				has_war = yes
+				any_allied_country = { has_war = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			add_war_support = 0.10
+			custom_effect_tooltip = BUL_war_flames_arrived_tt
+			hidden_effect = {
+				set_country_flag = BUL_war_faith_unlocked
+				BUL_sync_war_faith_dm_effect = yes
+			}
+		}
+	}
+
+	# 战时2左：紧急军需征调（14天，可重复完成5次）
+	focus = {
+		id = BUL_war_emergency_req
+		icon = GFX_BUL_war_emergency_req
+		x = -2
+		y = 1
+		relative_position_id = BUL_war_flames_arrived
+		cost = 2
+		prerequisite = {
+			focus = BUL_war_flames_arrived
+		}
+		available = {
+			OR = {
+				has_war = yes
+				any_allied_country = { has_war = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = BUL_war_req_limit_tt
+				check_variable = { BUL_war_req_count < 5 }
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			add_war_support = 0.05
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 1500
+				producer = BUL
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 1000
+				producer = BUL
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 500
+				producer = BUL
+			}
+			hidden_effect = {
+				add_to_variable = { BUL_war_req_count = 1 }
+				if = {
+					limit = { check_variable = { BUL_war_req_count < 5 } }
+					uncomplete_national_focus = {
+						focus = BUL_war_emergency_req
+						uncomplete_children = no
+						refund_political_power = no
+					}
+				}
+			}
+		}
+	}
+
+	# 战时2右：利用巴尔干天堑（14天，一次性在三国边境修建2~3级堡垒）
+	focus = {
+		id = BUL_war_balkan_fortress
+		icon = GFX_BUL_war_balkan_fortress
+		x = 2
+		y = 1
+		relative_position_id = BUL_war_flames_arrived
+		cost = 2
+		prerequisite = {
+			focus = BUL_war_flames_arrived
+		}
+		available = {
+			OR = {
+				has_war = yes
+				any_allied_country = { has_war = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_war_balkan_fortress_tt
+			hidden_effect = {
+				every_owned_state = {
+					limit = { is_controlled_by = BUL }
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_border = yes
+						}
+					}
+				}
+				if = {
+					limit = { 48 = { is_controlled_by = BUL } }
+					48 = {
+						add_building_construction = {
+							type = bunker
+							level = 1
+							instant_build = yes
+							province = 949
+						}
+					}
+				}
+				if = {
+					limit = { MAC = { is_in_faction_with = BUL } }
+					MAC = {
+						every_owned_state = {
+							limit = { is_controlled_by = MAC }
+							add_building_construction = {
+								type = bunker
+								level = 3
+								instant_build = yes
+								province = {
+									all_provinces = yes
+									limit_to_border = yes
+								}
+							}
+						}
+					}
+				}
+				if = {
+					limit = { ALB = { is_in_faction_with = BUL } }
+					ALB = {
+						every_owned_state = {
+							limit = { is_controlled_by = ALB }
+							add_building_construction = {
+								type = bunker
+								level = 3
+								instant_build = yes
+								province = {
+									all_provinces = yes
+									limit_to_border = yes
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# 战时3左：动员帝国人民（14天，可重复完成3次：三国各刷4个七非正规步兵四炮师 + 追加抵抗与步兵防御）
+	focus = {
+		id = BUL_war_mobilize_people
+		icon = GFX_BUL_war_mobilize_people
+		x = -2
+		y = 2
+		relative_position_id = BUL_war_flames_arrived
+		cost = 2
+		prerequisite = {
+			focus = BUL_war_flames_arrived
+		}
+		available = {
+			OR = {
+				has_war = yes
+				any_allied_country = { has_war = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = BUL_war_mob_limit_tt
+				check_variable = { BUL_war_mob_count < 3 }
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			add_manpower = 100000
+			custom_effect_tooltip = BUL_war_mobilize_people_tt
+			hidden_effect = {
+				add_to_variable = { BUL_war_resist_var = 0.10 }
+				add_to_variable = { BUL_war_inf_def_var = 0.05 }
+				BUL_sync_war_faith_dm_effect = yes
+
+				if = {
+					limit = { NOT = { has_template = "迪阿姆国民守备师" } }
+					division_template = {
+						name = "迪阿姆国民守备师"
+						regiments = {
+							irregular_infantry = { x = 0 y = 0 }
+							irregular_infantry = { x = 0 y = 1 }
+							irregular_infantry = { x = 0 y = 2 }
+							irregular_infantry = { x = 0 y = 3 }
+							irregular_infantry = { x = 1 y = 0 }
+							irregular_infantry = { x = 1 y = 1 }
+							irregular_infantry = { x = 1 y = 2 }
+							artillery_brigade = { x = 2 y = 0 }
+							artillery_brigade = { x = 2 y = 1 }
+							artillery_brigade = { x = 2 y = 2 }
+							artillery_brigade = { x = 2 y = 3 }
+						}
+					}
+				}
+				if = {
+					limit = { 48 = { is_controlled_by = BUL } }
+					48 = {
+						create_unit = { division = "name = \"帝国守备民兵师\" division_template = \"迪阿姆国民守备师\" start_experience_factor = 0.2" owner = BUL count = 4 }
+					}
+				}
+				if = {
+					limit = {
+						MAC = {
+							is_in_faction_with = BUL
+							controls_state = 106
+						}
+					}
+					MAC = {
+						if = {
+							limit = { NOT = { has_template = "桑克兰德守备师" } }
+							division_template = {
+								name = "桑克兰德守备师"
+								regiments = {
+									irregular_infantry = { x = 0 y = 0 }
+									irregular_infantry = { x = 0 y = 1 }
+									irregular_infantry = { x = 0 y = 2 }
+									irregular_infantry = { x = 0 y = 3 }
+									irregular_infantry = { x = 1 y = 0 }
+									irregular_infantry = { x = 1 y = 1 }
+									irregular_infantry = { x = 1 y = 2 }
+									artillery_brigade = { x = 2 y = 0 }
+									artillery_brigade = { x = 2 y = 1 }
+									artillery_brigade = { x = 2 y = 2 }
+									artillery_brigade = { x = 2 y = 3 }
+								}
+							}
+						}
+						106 = {
+							create_unit = { division = "name = \"桑克兰德国民守备师\" division_template = \"桑克兰德守备师\" start_experience_factor = 0.2" owner = MAC count = 4 }
+						}
+					}
+				}
+				if = {
+					limit = {
+						ALB = {
+							is_in_faction_with = BUL
+							controls_state = 44
+						}
+					}
+					ALB = {
+						if = {
+							limit = { NOT = { has_template = "莱姆诺守备师" } }
+							division_template = {
+								name = "莱姆诺守备师"
+								regiments = {
+									irregular_infantry = { x = 0 y = 0 }
+									irregular_infantry = { x = 0 y = 1 }
+									irregular_infantry = { x = 0 y = 2 }
+									irregular_infantry = { x = 0 y = 3 }
+									irregular_infantry = { x = 1 y = 0 }
+									irregular_infantry = { x = 1 y = 1 }
+									irregular_infantry = { x = 1 y = 2 }
+									artillery_brigade = { x = 2 y = 0 }
+									artillery_brigade = { x = 2 y = 1 }
+									artillery_brigade = { x = 2 y = 2 }
+									artillery_brigade = { x = 2 y = 3 }
+								}
+							}
+						}
+						44 = {
+							create_unit = { division = "name = \"莱姆诺国民守备师\" division_template = \"莱姆诺守备师\" start_experience_factor = 0.2" owner = ALB count = 4 }
+						}
+					}
+				}
+
+				add_to_variable = { BUL_war_mob_count = 1 }
+				if = {
+					limit = { check_variable = { BUL_war_mob_count < 3 } }
+					uncomplete_national_focus = {
+						focus = BUL_war_mobilize_people
+						uncomplete_children = no
+						refund_political_power = no
+					}
+				}
+			}
+		}
+	}
+
+	# 战时3右：协调帝国盟友（14天，可重复完成3次：陆军协同性+5%、增援率+5%）
+	focus = {
+		id = BUL_war_coord_allies
+		icon = GFX_BUL_war_coord_allies
+		x = 2
+		y = 2
+		relative_position_id = BUL_war_flames_arrived
+		cost = 2
+		prerequisite = {
+			focus = BUL_war_flames_arrived
+		}
+		available = {
+			OR = {
+				has_war = yes
+				any_allied_country = { has_war = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = BUL_war_coord_limit_tt
+				check_variable = { BUL_war_coord_count < 3 }
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_war_coord_allies_tt
+			hidden_effect = {
+				add_to_variable = { BUL_war_coord_var = 0.05 }
+				add_to_variable = { BUL_war_reinforce_var = 0.05 }
+				BUL_sync_war_faith_dm_effect = yes
+				add_to_variable = { BUL_war_coord_count = 1 }
+				if = {
+					limit = { check_variable = { BUL_war_coord_count < 3 } }
+					uncomplete_national_focus = {
+						focus = BUL_war_coord_allies
+						uncomplete_children = no
+						refund_political_power = no
+					}
+				}
+			}
+		}
+	}
+
+	# 战时4左：绝不后退（14天，可重复完成3次：核心防御+10%）
+	focus = {
+		id = BUL_war_no_step_back
+		icon = GFX_BUL_war_no_step_back
+		x = -2
+		y = 3
+		relative_position_id = BUL_war_flames_arrived
+		cost = 2
+		prerequisite = {
+			focus = BUL_war_flames_arrived
+		}
+		available = {
+			OR = {
+				has_war = yes
+				any_allied_country = { has_war = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = BUL_war_nostep_limit_tt
+				check_variable = { BUL_war_nostep_count < 3 }
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_war_no_step_back_tt
+			hidden_effect = {
+				add_to_variable = { BUL_war_core_def_var = 0.10 }
+				BUL_sync_war_faith_dm_effect = yes
+				add_to_variable = { BUL_war_nostep_count = 1 }
+				if = {
+					limit = { check_variable = { BUL_war_nostep_count < 3 } }
+					uncomplete_national_focus = {
+						focus = BUL_war_no_step_back
+						uncomplete_children = no
+						refund_political_power = no
+					}
+				}
+			}
+		}
+	}
+
+	# 战时4右：誓死守护（14天，可重复完成3次：组织度+5%、组织度恢复+10%）
+	focus = {
+		id = BUL_war_defend_to_death
+		icon = GFX_BUL_war_defend_to_death
+		x = 2
+		y = 3
+		relative_position_id = BUL_war_flames_arrived
+		cost = 2
+		prerequisite = {
+			focus = BUL_war_flames_arrived
+		}
+		available = {
+			OR = {
+				has_war = yes
+				any_allied_country = { has_war = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = BUL_war_defend_limit_tt
+				check_variable = { BUL_war_defend_count < 3 }
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_war_defend_to_death_tt
+			hidden_effect = {
+				add_to_variable = { BUL_war_org_var = 0.05 }
+				add_to_variable = { BUL_war_org_regain_var = 0.10 }
+				BUL_sync_war_faith_dm_effect = yes
+				add_to_variable = { BUL_war_defend_count = 1 }
+				if = {
+					limit = { check_variable = { BUL_war_defend_count < 3 } }
+					uncomplete_national_focus = {
+						focus = BUL_war_defend_to_death
+						uncomplete_children = no
+						refund_political_power = no
+					}
+				}
+			}
+		}
+	}
+
+	# 战时终章：为了祖国，前进（7天，交战90天以上且控制索菲亚 → 无条件和平，完成后自动重置以备新战事！）
+	focus = {
+		id = BUL_war_for_the_motherland
+		icon = GFX_BUL_war_for_the_motherland
+		x = 0
+		y = 4
+		relative_position_id = BUL_war_flames_arrived
+		cost = 1
+		prerequisite = {
+			focus = BUL_war_flames_arrived
+		}
+		available = {
+			OR = {
+				has_war = yes
+				any_allied_country = { has_war = yes }
+			}
+			controls_province = 949
+			custom_trigger_tooltip = {
+				tooltip = BUL_war_90_days_tt
+				check_variable = { BUL_days_at_war > 89 }
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_war_for_the_motherland_tt
+			hidden_effect = {
+				every_enemy_country = {
+					limit = { has_war_with = ROOT }
+					white_peace = ROOT
+					if = {
+						limit = { has_war_with = MAC  MAC = { is_in_faction_with = ROOT } }
+						white_peace = MAC
+					}
+					if = {
+						limit = { has_war_with = ALB  ALB = { is_in_faction_with = ROOT } }
+						white_peace = ALB
+					}
+				}
+				set_variable = { BUL_days_at_war = 0 }
+				BUL_sync_war_faith_dm_effect = yes
+				uncomplete_national_focus = {
+					focus = BUL_war_for_the_motherland
+					uncomplete_children = no
+					refund_political_power = no
+				}
+			}
+		}
+	}
+}
+
+# ==================== 失败之国空国策树（改革倒计时超时 Bad End 专用） ====================
+focus_tree = {
+	id = BUL_tearmoon_failed_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = BUL
+			has_country_flag = BUL_tearmoon_bad_end_collapsed
+		}
+	}
+	default = no
+	continuous_focus_position = {
+		x = 50
+		y = 1500
+	}
+}

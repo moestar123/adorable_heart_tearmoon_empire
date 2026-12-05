@@ -1,0 +1,17 @@
+﻿l_simp_chinese:
+#政党
+ ALB_remno_neutrality_party: "莱姆诺王室"
+ ALB_remno_neutrality_party_long: "莱姆诺王室"
+
+#领袖与副领袖
+ ALB_abel_remno: "阿贝尔·莱姆诺"
+ ALB_abel_remno_desc: "阿贝尔·莱姆诺常常被外人指斥为德不配位的王国继承者，若不是他的哥哥死于一场打猎事故，他根本不可能成为新的国王，甚至就连阿贝尔自己也是这么认为的——阿贝尔从小就活在他的兄长的嘲讽与压制之下，长期以来的自卑性格让他在处理王国事务时犹豫不决，立场不定，保守派与革命者都对他的政策十分不满，革命的风暴已经在帝国的上空酝酿了。"
+ ALB_timid_royal_trait: "怯懦自卑的王族"
+ ALB_franz_remno: "弗朗茨·莱姆诺"
+ ALB_franz_remno_desc: "弗朗茨·莱姆诺，莱姆诺王国的现任领导人，这位正处中年的国王本该有一番作为，却因为常年的遗传疾病而无力整饬王国，不得不将希望寄托在自己两个孩子的身上。可是王国一旦发生大规模内乱，那么他的一切安排便会在顷刻间崩塌。"
+ ALB_griel: "格里埃尔"
+ ALB_abel_remno_deputy: "阿贝尔·莱姆诺"
+ ALB_abel_remno_deputy_name: "阿贝尔·莱姆诺"
+ ALB_abel_remno_deputy_political_desc: "§Y阿贝尔·莱姆诺§!\n@ALB§Y莱姆诺王国§!的§O二王子§!\n\n§Y怯懦自卑的王族§!\n  - $MODIFIER_POLITICAL_POWER_GAIN$：§R-0.50§!\n  - $MODIFIER_POLITICAL_POWER_FACTOR$：§R-10.00%§!\n  - $MODIFIERS_ARMY_CORE_ATTACK_FACTOR$：§R-15.00%§!\n  - $MODIFIERS_ARMY_CORE_DEFENCE_FACTOR$：§R-15.00%§!"
+ ALB_abel_remno_deputy_diplomacy_desc: "$ALB_abel_remno_deputy_political_desc$"
+ ALB_abel_remno_deputy_deputy_leader_desc: "§L阿贝尔·莱姆诺的童年是在哥哥的欺辱与父亲的严厉中度过的，这位年纪轻轻的王国王子其实拥有着不俗的天资与不凡的志向，可是这一切能力却都受限于他的自卑感。阿贝尔即将和他的哥哥一起前往圣诺艾尔学院进修，他能否在这里完成人生的逆袭呢？§!"

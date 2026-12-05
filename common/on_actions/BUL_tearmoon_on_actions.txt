@@ -1,0 +1,131 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			BUL = {
+				set_variable = { welcome_ui_var = 1 }
+				set_variable = { Country_History_Page_Var = 1 }
+				set_variable = { deputy_country_leader_var = token:BUL_regency_council_deputy }
+				clr_country_flag = Not_recommended_country
+				country_lock_all_division_template = yes
+				BUL_tearmoon_calendar_init_effect = yes
+				country_event = {
+					id = BUL_tearmoon.7
+					days = 3
+				}
+			}
+			MAC = {
+				set_variable = { deputy_country_leader_var = token:MAC_tiona_rudolvon_deputy }
+			}
+		}
+	}
+
+	on_daily_BUL = {
+		effect = {
+			# 1. 迪阿姆帝国专属纪年：每日推进
+			if = {
+				limit = {
+					has_country_flag = BUL_use_tearmoon_calendar
+					exists = yes
+				}
+				BUL_tearmoon_calendar_daily_effect = yes
+			}
+
+			# 2. 大萧条触发后自动完成「万策尽矣」
+			if = {
+				limit = {
+					NOT = { has_country_flag = BUL_tearmoon_exhausted_fired }
+					has_global_flag = THE_BIG_DEPRESSION_has_come
+					has_completed_focus = BUL_tearmoon_last_gasp
+					NOT = { has_completed_focus = BUL_tearmoon_all_options_exhausted }
+				}
+				set_country_flag = BUL_tearmoon_exhausted_fired
+				complete_national_focus = BUL_tearmoon_all_options_exhausted
+			}
+
+			# 3. 回溯一阶段战时国策树：累计战争天数 + 自动完成「战火已临」 + 同步三国战时动态修正
+			if = {
+				limit = {
+					has_country_flag = BUL_tearmoon_rewind_stage1_loaded
+					exists = yes
+				}
+				if = {
+					limit = {
+						OR = {
+							has_war = yes
+							any_allied_country = { has_war = yes }
+						}
+					}
+					add_to_variable = { BUL_days_at_war = 1 }
+					if = {
+						limit = {
+							NOT = { has_completed_focus = BUL_war_flames_arrived }
+						}
+						complete_national_focus = BUL_war_flames_arrived
+					}
+				}
+				else = {
+					set_variable = { BUL_days_at_war = 0 }
+				}
+				BUL_sync_war_faith_dm_effect = yes
+			}
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = BUL_tearmoon_sofia_fallen }
+					ROOT = {
+						tag = MAC
+						has_war_with = BUL
+						controls_province = 949
+					}
+					FROM = { tag = BUL }
+					FROM.FROM = { state = 48 }
+				}
+				set_global_flag = BUL_tearmoon_sofia_fallen
+				MAC = {
+					country_event = {
+						id = BUL_tearmoon.9
+					}
+				}
+			}
+		}
+	}
+
+	on_daily_MAC = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = BUL_tearmoon_sofia_fallen }
+					has_war_with = BUL
+					controls_province = 949
+				}
+				set_global_flag = BUL_tearmoon_sofia_fallen
+				country_event = {
+					id = BUL_tearmoon.9
+				}
+			}
+		}
+	}
+
+	on_capitulation_immediate = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = BUL_tearmoon_sofia_fallen }
+					ROOT = { tag = BUL }
+					FROM = { tag = MAC }
+				}
+				set_global_flag = BUL_tearmoon_sofia_fallen
+				MAC = {
+					white_peace = BUL
+					country_event = {
+						id = BUL_tearmoon.9
+					}
+				}
+			}
+		}
+	}
+}

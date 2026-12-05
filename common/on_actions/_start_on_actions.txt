@@ -1,0 +1,606 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            if = {
+                limit = { country_exists = AHM }
+                AHM = {
+                    add_ideas = AHM_dev_tag_protection
+                    set_Rule = {
+                        can_not_declare_war = yes
+                        can_join_factions = no
+                    }
+                }
+                every_country = {
+                    limit = { NOT = { tag = AHM } }
+                    #让AI无视制作组
+                    add_ai_strategy = {
+                        type = ignore
+                        id = "AHM"
+                        value = 9999
+                    }
+                    add_ai_strategy = {
+                        type = declare_war
+                        id = "AHM"
+                        value = -9999
+                    }
+                    add_ai_strategy = {
+                        type = conquer
+                        id = "AHM"
+                        value = -9999
+                    }
+                    add_ai_strategy = {
+                        type = antagonize
+                        id = "AHM"
+                        value = -9999
+                    }
+                }
+            }
+            clear_array = global.superevents_note_array
+            clear_array = global.superevents_note_date_array
+            ###  country相关  ###
+            every_possible_country = {
+                set_variable = { ubs_save = 0 }
+                set_variable = { ubs_load = 0 }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = AH_lw_war_ai_behavior_SELECTION
+                        option = lw_war_GAME_RULE_4
+                    }
+                }
+                PAU = {add_ideas = PAU_game_rule_win_lhs}
+            }
+            PAO = { country_event = {id = magicunion.1281 days = 5} }
+            PAM = { country_event = {id = magicunion.1281 days = 5} }
+			every_country = {
+				limit = {
+					check_variable = { modifier@difficulty_setting_mastery = 0.1 }
+				}
+				add_ideas = difficulty_setting_mastery_idea1
+			}
+			every_country = {
+				limit = {
+					check_variable = { modifier@difficulty_setting_mastery = 0.2 }
+				}
+				add_ideas = difficulty_setting_mastery_idea2
+			}
+			every_country = {
+				limit = {
+					check_variable = { modifier@difficulty_setting_mastery = 0.3 }
+				}
+				add_ideas = difficulty_setting_mastery_idea3
+			}
+			every_country = {
+				limit = {
+					check_variable = { modifier@difficulty_setting_mastery = 0.4 }
+				}
+				add_ideas = difficulty_setting_mastery_idea4
+			}
+			every_country = {
+				limit = {
+					check_variable = { modifier@difficulty_setting_mastery = 0.6 }
+				}
+				add_ideas = difficulty_setting_mastery_idea5
+			}
+			every_country = {
+				limit = {
+					check_variable = { modifier@difficulty_setting_mastery = 0.8 }
+				}
+				add_ideas = difficulty_setting_mastery_idea6
+			}
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = AH_lw_war_ai_behavior_SELECTION
+                        option = lw_war_GAME_RULE_1
+                    }
+                }
+                LHS = { add_ideas = PAO_lhsshengli}
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = AH_lw_war_ai_behavior_SELECTION
+                        option = lw_war_GAME_RULE_2
+                    }
+                }
+                PAO = { add_ideas = PAO_paoshengli}
+            }
+            if = {
+                limit = {
+                    PAM = {is_ai = no}
+                }
+                PAM = {
+                    random_owned_controlled_state = {
+                        create_unit = {
+                            division = "name = \"血肉傀儡\" division_template = \"血肉傀儡\" start_experience_factor = 0.7"
+                            count = 2
+                            owner = PAM
+                        }
+                    }
+                    random_owned_controlled_state = {
+                        create_unit = {
+                            division = "name = \"血肉傀儡\" division_template = \"血肉傀儡\" start_experience_factor = 0.5"
+                            count = 2
+                            owner = PAM
+                        }
+                    }
+                    random_owned_controlled_state = {
+                        create_unit = {
+                            division = "name = \"血肉傀儡\" division_template = \"血肉傀儡\" start_experience_factor = 0.3"
+                            count = 2
+                            owner = PAM
+                        }
+                    }
+                    random_owned_controlled_state = {
+                        create_unit = {
+                            division = "name = \"血肉傀儡\" division_template = \"血肉傀儡\" start_experience_factor = 0.1"
+                            count = 2
+                            owner = PAM
+                        }
+                    }
+                    random_owned_controlled_state = {
+                        create_unit = {
+                            division = "name = \"贵族护卫队\" division_template = \"护卫队\" start_experience_factor = 0.1"
+                            count = 8
+                            owner = PAM
+                        }
+                    }
+                    random_owned_controlled_state = {
+                        create_unit = {
+                            division = "name = \"贵族护卫队\" division_template = \"护卫队\" start_experience_factor = 0.3"
+                            count = 2
+                            owner = PAM
+                        }
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = AH_lw_war_ai_behavior_SELECTION
+                        option = lw_war_GAME_RULE_3
+                    }
+                }
+                PAM = { add_ideas = PAM_pamshengli}
+                PAU = { add_ideas = PAM_pamshengli1}
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = AH_LHS_ai_behavior_SELECTION
+                        option = LHS_GAME_RULE_1
+                    }
+                }
+                PAU = { add_ideas = LHS_xiaofengxian}
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = AH_PAM_ai_behavior_SELECTION
+                        option = PAM_GAME_RULE_2
+                    }
+                }
+                every_country = {
+                    limit = {
+                        is_ai = no
+                    }
+                    country_event = {
+                        id = PAM.163
+                        days = 1
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = AH_LHS_ai_behavior_SELECTION
+                        option = LHS_GAME_RULE_3
+                    }
+                }
+                PAU = { add_ideas = LHS_xiaoguoxian}
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = AH_LHS_ai_behavior_SELECTION
+                        option = LHS_GAME_RULE_4
+                    }
+                }
+                PAU = { add_ideas = LHS_mumianxian}
+            }
+            PAQ = {
+                if = {
+                    limit = {
+                        has_game_rule = {
+                            rule = AH_PAQ_5th_war_ai_behavior_SELECTION
+                            option = PAQ_5th_war_GAME_RULE_1
+                        }
+                        paq_5th_war_all_three_sides_are_ai = yes
+                    }
+                    add_ideas = PAQ_5th_war_rule_paq_win_idea
+                }
+                else_if = {
+                    limit = {
+                        has_game_rule = {
+                            rule = AH_PAQ_5th_war_ai_behavior_SELECTION
+                            option = PAQ_5th_war_GAME_RULE_2
+                        }
+                        paq_5th_war_all_three_sides_are_ai = yes
+                    }
+                    PA1 = { add_ideas = PAQ_5th_war_rule_defenders_win_idea }
+                    every_country = {
+                        limit = {
+                            OR = {
+                                is_elf_tag = yes
+                                is_in_faction_with = ELF
+                            }
+                        }
+                        add_ideas = PAQ_5th_war_rule_defenders_win_idea
+                    }
+                }
+                else_if = {
+                    limit = {
+                        has_game_rule = {
+                            rule = AH_PAQ_5th_war_ai_behavior_SELECTION
+                            option = DEFAULT
+                        }
+                        is_ai = yes
+                        paq_5th_war_all_three_sides_are_ai = yes
+                    }
+                    country_event = paq.127
+                }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = ENG_army_reduction
+                        option = yes
+                    }
+                }
+                ENG = { add_ideas = AI_intensity_reduction_army }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = ENG_navy_reduction
+                        option = yes
+                    }
+                }
+                ENG = { add_ideas = AI_intensity_reduction_navy }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = ENG_air_reduction
+                        option = yes
+                    }
+                }
+                ENG = { add_ideas = AI_intensity_reduction_air }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = ENG_indu_reduction
+                        option = yes
+                    }
+                }
+                ENG = { add_ideas = AI_intensity_reduction_indu }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = DVL_army_reduction
+                        option = yes
+                    }
+                }
+                DVL = { add_ideas = AI_intensity_reduction_army }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = DVL_navy_reduction
+                        option = yes
+                    }
+                }
+                DVL = { add_ideas = AI_intensity_reduction_navy }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = DVL_air_reduction
+                        option = yes
+                    }
+                }
+                DVL = { add_ideas = AI_intensity_reduction_air }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = DVL_indu_reduction
+                        option = yes
+                    }
+                }
+                DVL = { add_ideas = AI_intensity_reduction_indu }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = SOV_army_reduction
+                        option = yes
+                    }
+                }
+                SOV = { add_ideas = AI_intensity_reduction_army }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = SOV_navy_reduction
+                        option = yes
+                    }
+                }
+                SOV = { add_ideas = AI_intensity_reduction_navy }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = SOV_air_reduction
+                        option = yes
+                    }
+                }
+                SOV = { add_ideas = AI_intensity_reduction_air }
+            }
+            if = {
+                limit = {
+                    has_game_rule = {
+                        rule = SOV_indu_reduction
+                        option = yes
+                    }
+                }
+                SOV = { add_ideas = AI_intensity_reduction_indu }
+            }
+            every_country = {
+                if = {
+                    limit = { is_ai = no }
+                    add_to_array = { array = global.players }
+                }
+                if = {
+                    limit = { is_chinese_country = yes }
+                    set_variable = { Chinese_Secondary_News_button_var = 2 }
+                }
+            }
+            SOV = {
+                add_ideas = faction_leader_third_international
+            }
+            GER = {
+                add_ideas = faction_leader_axis
+            }
+            ENG = {
+                add_ideas = faction_leader_ally
+                news_event = {
+                    id = generic.2018
+                    days = 21
+                }
+                news_event = {
+                    id = generic.2019
+                    days = 386
+                }
+            }
+            DVL = {
+                add_ideas = faction_leader_Imperial_Front
+            }
+            AHM = {
+                country_event = {
+                    id = china_ai.04
+                    days = 365
+                }
+            }
+            AFG = {
+                country_event = {
+                    id = Frieren_Travels.1
+                    days = 7
+                }
+                country_event = {
+                    id = Frieren_Travels.12
+                    days = 270
+                }
+            }
+            EGY = {
+                country_event = {
+                    id = Frieren_Travels.2
+                    days = 14
+                }
+            }
+            SOV = {
+                country_event = {
+                    id = Frieren_Travels.3
+                    days = 27
+                }
+            }
+            GER = {
+                country_event = {
+                    id = Frieren_Travels.4
+                    days = 37
+                }
+            }
+            FRA = {
+                country_event = {
+                    id = Frieren_Travels.5
+                    days = 50
+                }
+            }
+            ENG = {
+                country_event = {
+                    id = Frieren_Travels.6
+                    days = 62
+                }
+            }
+            NPT = {
+                country_event = {
+                    id = Frieren_Travels.7
+                    days = 80
+                }
+            }
+            USA = {
+                country_event = {
+                    id = Frieren_Travels.8
+                    days = 110
+                }
+            }
+            NGD = {
+                country_event = {
+                    id = Frieren_Travels.9
+                    days = 145
+                }
+            }
+            CHI = {
+                country_event = {
+                    id = Frieren_Travels.10
+                    days = 180
+                }
+            }
+            SHH = {
+                country_event = {
+                    id = Frieren_Travels.10
+                    days = 180
+                }
+            }
+            RAJ = {
+                country_event = {
+                    id = Frieren_Travels.11
+                    days = 230
+                }
+            }
+            SAU = {
+                give_resource_rights = {
+                    receiver = YEM
+                    state = 788
+                }
+                give_resource_rights = {
+                    receiver = YEM
+                    state = 292
+                }
+                give_resource_rights = {
+                    receiver = YEM
+                    state = 790
+                }
+                give_resource_rights = {
+                    receiver = YEM
+                    state = 678
+                }
+            }
+            YEM = {
+                add_opinion_modifier = {
+                    target = ENG
+                    modifier = ENG_imperial_trade
+                }
+            }
+            every_country = {
+                limit = {
+                    NOT = {
+                        is_in_faction_with = ENG
+                    }
+                }
+                YEM = {
+                    add_opinion_modifier = {
+                        target = PREV
+                        modifier = embargo
+                    }
+                    add_opinion_modifier = {
+                        target = PREV
+                        modifier = embargo2
+                    }
+                }
+            }
+            every_country = {
+                if = {
+                    limit = {
+                        tag = ENG
+                    }
+                    add_to_variable = {
+                        var = ubs_save
+                        value = 1100
+                    }
+                }
+                else_if = {
+                    limit = {
+                        tag = USA
+                    }
+                    add_to_variable = {
+                        var = ubs_save
+                        value = 0
+                    }
+                }
+                else_if = {
+                    limit = {
+                        num_of_factories > 70
+                    }
+                    add_to_variable = {
+                        var = ubs_save
+                        value = 500
+                    }
+                }
+                else_if = {
+                    limit = {
+                        num_of_factories > 50
+                    }
+                    add_to_variable = {
+                        var = ubs_save
+                        value = 300
+                    }
+                }
+                else_if = {
+                    limit = {
+                        num_of_factories > 20
+                    }
+                    add_to_variable = {
+                        var = ubs_save
+                        value = 100
+                    }
+                }
+            }
+            every_country = {
+                limit = {
+                    or = {
+                        #tag = BUL  # 迪阿姆帝国物语 Submod 已制作内容
+                        #tag = GRE
+                        tag = MST
+                        tag = CAN
+                        tag = KOR
+                        tag = EGY
+                        tag = SYR
+                        tag = IRQ
+                        tag = RHI
+                        #					tag = BAY
+                        tag = ETH
+                        tag = AOI
+                        tag = BRA
+                        tag = TUR
+                        tag = ROV
+                        tag = AFG
+                        tag = PER
+                        tag = LIB
+                        tag = COG
+                        tag = YSS
+                        tag = ELT
+                        tag = GRE
+                        tag = NOR
+                        tag = LFC
+                    }
+                }
+                set_country_flag = Not_recommended_country
+                country_event = {
+                    id = generic.2020
+                    days = 2
+                }
+            }
+            ###  state相关  ###
+            every_state = {
+                add_to_array = {
+                    global.ah_formables_states_array = THIS.id
+                }
+            }
+        }
+    }
+}

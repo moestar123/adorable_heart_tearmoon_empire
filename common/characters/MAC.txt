@@ -1,0 +1,126 @@
+characters = {
+	MAC_sion_sol_sunkland = {
+		name = MAC_sion_sol_sunkland
+		portraits = {
+			civilian = {
+				large = GFX_MAC_sion_sol_sunkland
+			}
+			army = {
+				large = GFX_MAC_sion_sol_sunkland
+			}
+		}
+		country_leader = {
+			desc = MAC_sion_sol_sunkland_desc
+			ideology = enlightened_despotism
+			traits = {
+				MAC_enlightened_idealist_trait
+			}
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		field_marshal = {
+			traits = {
+				brilliant_strategist
+				armor_officer
+				urban_assault_specialist
+				politically_connected
+			}
+			skill = 4
+			attack_skill = 5
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+
+	MAC_tiona_rudolvon = {
+		name = MAC_tiona_rudolvon
+		portraits = {
+			army = {
+				large = GFX_MAC_tiona_rudolvon_deputy
+				small = GFX_MAC_tiona_rudolvon_small
+			}
+			civilian = {
+				large = GFX_MAC_tiona_rudolvon_deputy
+				small = GFX_MAC_tiona_rudolvon_small
+			}
+		}
+		field_marshal = {
+			traits = {
+				brilliant_strategist
+				commando
+				trickster
+				offensive_doctrine
+				fortress_buster
+			}
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BUL_tiona_rudolvon_advisor
+			allowed = {
+				OR = {
+					original_tag = BUL
+					original_tag = MAC
+				}
+			}
+			visible = {
+				original_tag = BUL
+				has_country_flag = BUL_unlock_advisor_tiona
+			}
+			traits = {
+				BUL_ambitious_doer_trait
+			}
+			ai_will_do = {
+				factor = 6
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = BUL_tiona_rudolvon_navy_chief
+			allowed = {
+				OR = {
+					original_tag = BUL
+					original_tag = MAC
+				}
+			}
+			visible = {
+				original_tag = BUL
+				has_country_flag = BUL_unlock_chief_tiona
+			}
+			cost = 100
+			traits = {
+				navy_chief_decisive_battle_2
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+
+	MAC_keithwood = {
+		name = MAC_keithwood
+		portraits = {
+			army = {
+				large = GFX_MAC_keithwood
+			}
+		}
+		corps_commander = {
+			traits = {
+				career_officer
+				infantry_officer
+				organizer
+				organisational_leader
+			}
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 4
+		}
+	}
+}

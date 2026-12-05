@@ -1,0 +1,893 @@
+add_namespace = BUL_tearmoon
+
+# ==================== 迪阿姆帝国 序章事件 ====================
+country_event = {
+	#失意
+	id = BUL_tearmoon.1
+	title = BUL_tearmoon.1.t
+	desc = BUL_tearmoon.1.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.1.a
+		ai_chance = {
+			base = 100
+		}
+		hidden_effect = {
+			country_event = {
+				id = BUL_tearmoon.3
+				days = 4
+			}
+		}
+	}
+}
+
+country_event = {
+	#怒火
+	id = BUL_tearmoon.2
+	title = BUL_tearmoon.2.t
+	desc = BUL_tearmoon.2.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.2.a
+		ai_chance = {
+			base = 100
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					is_ai = no
+				}
+				MAC = {
+					change_tag_from = BUL
+				}
+			}
+			MAC = {
+				load_oob = "MAC_tearmoon_revolution"
+				declare_war_on = {
+					target = BUL
+					type = annex_everything
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	#帝国
+	id = BUL_tearmoon.3
+	title = BUL_tearmoon.3.t
+	desc = BUL_tearmoon.3.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.3.a
+		ai_chance = {
+			base = 100
+		}
+		add_stability = -0.10
+		hidden_effect = {
+			country_event = {
+				id = BUL_tearmoon.4
+				days = 6
+			}
+		}
+	}
+}
+
+country_event = {
+	#皇女
+	id = BUL_tearmoon.4
+	title = BUL_tearmoon.4.t
+	desc = BUL_tearmoon.4.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.4.a
+		ai_chance = {
+			base = 100
+		}
+		add_manpower = -1
+		hidden_effect = {
+			country_event = {
+				id = BUL_tearmoon.5
+				days = 6
+			}
+		}
+	}
+}
+
+country_event = {
+	#官僚
+	id = BUL_tearmoon.5
+	title = BUL_tearmoon.5.t
+	desc = BUL_tearmoon.5.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.5.a
+		ai_chance = {
+			base = 100
+		}
+		add_political_power = -50
+		hidden_effect = {
+			country_event = {
+				id = BUL_tearmoon.6
+				days = 6
+			}
+		}
+	}
+}
+
+country_event = {
+	#平民与革命者
+	id = BUL_tearmoon.6
+	title = BUL_tearmoon.6.t
+	desc = BUL_tearmoon.6.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.6.a
+		ai_chance = {
+			base = 100
+		}
+		add_war_support = -0.05
+	}
+}
+
+country_event = {
+	#不祥的预兆
+	id = BUL_tearmoon.7
+	title = BUL_tearmoon.7.t
+	desc = BUL_tearmoon.7.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.7.a
+		ai_chance = {
+			base = 100
+		}
+		hidden_effect = {
+			country_event = {
+				id = BUL_tearmoon.8
+				days = 5
+			}
+		}
+	}
+}
+
+country_event = {
+	#帝国的利剑
+	id = BUL_tearmoon.8
+	title = BUL_tearmoon.8.t
+	desc = BUL_tearmoon.8.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.8.a
+		ai_chance = {
+			base = 100
+		}
+		add_field_marshal_role = {
+			character = BUL_dion_alaia
+			traits = {
+				brilliant_strategist
+				harsh_leader
+				career_officer
+				skilled_staffer
+				adaptable
+			}
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			planning_skill = 4
+			logistics_skill = 3
+		}
+		add_corps_commander_role = {
+			character = BUL_bell
+			traits = {
+				infantry_officer
+				career_officer
+				trait_reckless
+				skilled_staffer
+				organizer
+			}
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 4
+		}
+		add_corps_commander_role = {
+			character = BUL_lin_malong
+			traits = {
+				cavalry_officer
+				career_officer
+				skilled_staffer
+				fast_planner
+				trickster
+			}
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+}
+
+country_event = {
+	#空洞的胜利
+	id = BUL_tearmoon.9
+	title = BUL_tearmoon.9.t
+	desc = BUL_tearmoon.9.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					has_war_with = BUL
+				}
+				white_peace = BUL
+			}
+		}
+	}
+
+	option = {
+		name = BUL_tearmoon.9.a
+		ai_chance = {
+			base = 100
+		}
+		effect_tooltip = {
+			white_peace = BUL
+		}
+		BUL = {
+			set_portraits = {
+				character = BUL_mia_luna_tearmoon
+				civilian = {
+					large = GFX_BUL_mia_luna_tearmoon_imprisoned
+				}
+			}
+			add_country_leader_role = {
+				character = BUL_mia_luna_tearmoon
+				promote_leader = yes
+				country_leader = {
+					desc = BUL_mia_luna_tearmoon_imprisoned_desc
+					ideology = interim_government_subtype_d
+					traits = {
+						BUL_awaiting_fate_princess_trait
+					}
+					expire = "1965.1.1.1"
+				}
+			}
+			set_party_name = {
+				ideology = democratic
+				long_name = BUL_tearmoon_democratic_party_long
+				name = BUL_tearmoon_democratic_party
+			}
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = no
+			}
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.40
+			}
+			hidden_effect = {
+				load_oob = "BUL_tearmoon_transition_army"
+				remove_ideas = BUL_regency_council_deputy
+				add_ideas = BUL_republic_reorg_committee_deputy
+				set_variable = { deputy_country_leader_var = token:BUL_republic_reorg_committee_deputy }
+				set_country_flag = BUL_mia_diary_unlocked
+				set_variable = { BUL_mia_diary_page = 0 }
+				set_variable = { BUL_mia_diary_unlocked_count = 0 }
+				set_variable = { BUL_mia_diary_ch1_choice = 0 }
+				set_variable = { BUL_mia_diary_ch2_choice = 0 }
+				set_variable = { BUL_mia_diary_ch3_choice = 0 }
+				set_variable = { BUL_mia_diary_ch4_choice = 0 }
+				set_variable = { BUL_mia_diary_reflect_count = 0 }
+				set_country_flag = BUL_tearmoon_transition_loaded
+				load_focus_tree = {
+					tree = BUL_tearmoon_transition_tree
+					keep_completed = no
+				}
+			}
+			custom_effect_tooltip = BUL_unlock_mia_diary_tt
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					is_ai = no
+				}
+				BUL = {
+					change_tag_from = MAC
+				}
+			}
+			news_event = {
+				id = BUL_tearmoon_news.1
+				hours = 1
+			}
+		}
+	}
+}
+
+# ==================== 迪阿姆帝国 过渡政府阶段事件 ====================
+country_event = {
+	#千头万绪
+	id = BUL_tearmoon.10
+	title = BUL_tearmoon.10.t
+	desc = BUL_tearmoon.10.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.10.a
+		ai_chance = {
+			base = 100
+		}
+		custom_effect_tooltip = BUL_mia_diary_add_chapter_tt
+		hidden_effect = {
+			set_country_flag = BUL_mia_diary_ch1_unlocked
+			if = {
+				limit = { check_variable = { BUL_mia_diary_unlocked_count < 1 } }
+				set_variable = { BUL_mia_diary_unlocked_count = 1 }
+			}
+			# AI 自动选择反省选项①，确保后续顺利进入回溯帝国路线
+			if = {
+				limit = {
+					is_ai = yes
+					check_variable = { BUL_mia_diary_ch1_choice = 0 }
+				}
+				set_variable = { BUL_mia_diary_ch1_choice = 1 }
+				add_to_variable = { BUL_mia_diary_reflect_count = 1 }
+			}
+		}
+	}
+}
+
+country_event = {
+	#不忍卒睹的报告
+	id = BUL_tearmoon.11
+	title = BUL_tearmoon.11.t
+	desc = BUL_tearmoon.11.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.11.a
+		ai_chance = {
+			base = 100
+		}
+		custom_effect_tooltip = BUL_mia_diary_add_chapter_tt
+		hidden_effect = {
+			set_country_flag = BUL_mia_diary_ch2_unlocked
+			if = {
+				limit = { check_variable = { BUL_mia_diary_unlocked_count < 2 } }
+				set_variable = { BUL_mia_diary_unlocked_count = 2 }
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					check_variable = { BUL_mia_diary_ch2_choice = 0 }
+				}
+				set_variable = { BUL_mia_diary_ch2_choice = 1 }
+				add_to_variable = { BUL_mia_diary_reflect_count = 1 }
+			}
+		}
+	}
+}
+
+country_event = {
+	#一场持续二十年的惨剧
+	id = BUL_tearmoon.12
+	title = BUL_tearmoon.12.t
+	desc = BUL_tearmoon.12.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.12.a
+		ai_chance = {
+			base = 100
+		}
+		custom_effect_tooltip = BUL_mia_diary_add_chapter_tt
+		hidden_effect = {
+			set_country_flag = BUL_mia_diary_ch3_unlocked
+			if = {
+				limit = { check_variable = { BUL_mia_diary_unlocked_count < 3 } }
+				set_variable = { BUL_mia_diary_unlocked_count = 3 }
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					check_variable = { BUL_mia_diary_ch3_choice = 0 }
+				}
+				set_variable = { BUL_mia_diary_ch3_choice = 1 }
+				add_to_variable = { BUL_mia_diary_reflect_count = 1 }
+			}
+		}
+	}
+}
+
+country_event = {
+	#锈迹斑斑的帝国利剑
+	id = BUL_tearmoon.13
+	title = BUL_tearmoon.13.t
+	desc = BUL_tearmoon.13.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.13.a
+		ai_chance = {
+			base = 100
+		}
+		custom_effect_tooltip = BUL_mia_diary_add_chapter_tt
+		hidden_effect = {
+			set_country_flag = BUL_mia_diary_ch4_unlocked
+			if = {
+				limit = { check_variable = { BUL_mia_diary_unlocked_count < 4 } }
+				set_variable = { BUL_mia_diary_unlocked_count = 4 }
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					check_variable = { BUL_mia_diary_ch4_choice = 0 }
+				}
+				set_variable = { BUL_mia_diary_ch4_choice = 1 }
+				add_to_variable = { BUL_mia_diary_reflect_count = 1 }
+			}
+		}
+	}
+}
+
+country_event = {
+	#最后一位访客
+	id = BUL_tearmoon.14
+	title = BUL_tearmoon.14.t
+	desc = BUL_tearmoon.14.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.14.a
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	#命定的那一天
+	id = BUL_tearmoon.15
+	title = BUL_tearmoon.15.t
+	desc = BUL_tearmoon.15.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.15.a
+		ai_chance = {
+			base = 100
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					check_variable = { BUL_mia_diary_ch1_choice = 1 }
+					check_variable = { BUL_mia_diary_ch2_choice = 1 }
+					check_variable = { BUL_mia_diary_ch3_choice = 1 }
+					check_variable = { BUL_mia_diary_ch4_choice = 1 }
+				}
+				country_event = {
+					id = BUL_tearmoon.16
+				}
+			}
+			else = {
+				country_event = {
+					id = BUL_tearmoon.17
+				}
+			}
+		}
+	}
+}
+
+# ==================== 迪阿姆帝国 路线分歧事件 ====================
+country_event = {
+	#从断头台开始的逆转人生（米娅回溯帝国路线）
+	id = BUL_tearmoon.16
+	title = BUL_tearmoon.16.t
+	desc = BUL_tearmoon.16.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.16.a
+		ai_chance = {
+			base = 100
+		}
+		custom_effect_tooltip = BUL_tearmoon_rewind_fate_tt
+		hidden_effect = {
+			# 1. 帝国历年份回溯至帝国历二十年（月、日不变）
+			set_variable = { BUL_era_year = 20 }
+			set_country_flag = BUL_tearmoon_rewind_route
+
+			# 2. 迪阿姆帝国恢复中立主义与「迪阿姆式专制主义」，更新米娅立绘、描述、特质与副领袖（保留四个动态修正）
+			set_portraits = {
+				character = BUL_mia_luna_tearmoon
+				civilian = {
+					large = GFX_BUL_mia_luna_tearmoon_rewind
+				}
+			}
+			remove_country_leader_role = {
+				character = BUL_mia_luna_tearmoon
+				ideology = tearmoon_absolutism
+			}
+			add_country_leader_role = {
+				character = BUL_mia_luna_tearmoon
+				promote_leader = yes
+				country_leader = {
+					desc = BUL_mia_luna_tearmoon_rewind_desc
+					ideology = tearmoon_absolutism
+					traits = {
+						BUL_second_chance_princess_trait
+						BUL_clever_politician_trait
+					}
+					expire = "1965.1.1.1"
+				}
+			}
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = no
+			}
+			set_popularities = {
+				neutrality = 65
+				democratic = 15
+				communism = 15
+				fascism = 5
+			}
+			remove_ideas = BUL_republic_reorg_committee_deputy
+			add_ideas = BUL_regency_council_deputy
+			set_variable = { deputy_country_leader_var = token:BUL_regency_council_deputy }
+
+			# 3. 桑克兰德王国：清空副领袖、子意识形态变为专制主义、锡安简介变更、蒂奥娜以将领身份加入迪阿姆帝国
+			MAC = {
+				remove_ideas = MAC_tiona_rudolvon_deputy
+				clear_variable = deputy_country_leader_var
+				MAC_tiona_rudolvon = {
+					set_nationality = BUL
+				}
+				remove_country_leader_role = {
+					character = MAC_sion_sol_sunkland
+					ideology = enlightened_despotism
+				}
+				add_country_leader_role = {
+					character = MAC_sion_sol_sunkland
+					promote_leader = yes
+					country_leader = {
+						desc = MAC_sion_sol_sunkland_rewind_desc
+						ideology = despotism
+						traits = {
+							MAC_enlightened_idealist_trait
+						}
+						expire = "1965.1.1.1"
+					}
+				}
+			}
+
+			# 4. 莱姆诺王国：领导人变更为弗朗茨·莱姆诺，阿贝尔变更为副领袖并保留元帅身份
+			ALB = {
+				remove_country_leader_role = {
+					character = ALB_abel_remno
+					ideology = despotism
+				}
+				add_country_leader_role = {
+					character = ALB_franz_remno
+					promote_leader = yes
+					country_leader = {
+						desc = ALB_franz_remno_desc
+						ideology = despotism
+						expire = "1965.1.1.1"
+					}
+				}
+				add_ideas = ALB_abel_remno_deputy
+				set_variable = { deputy_country_leader_var = token:ALB_abel_remno_deputy }
+			}
+
+			# 5. 为三国添加「时空迷雾之中」设定民族精神，并预先保护盟友不被剧本吞并
+			add_ideas = BUL_time_fog_idea
+			MAC = { add_ideas = BUL_time_fog_idea }
+			ALB = { add_ideas = BUL_time_fog_idea }
+			give_guarantee = MAC
+			give_guarantee = ALB
+
+			# 6. 加载米娅回溯帝国一阶段国策树
+			set_country_flag = BUL_tearmoon_rewind_stage1_loaded
+			load_focus_tree = {
+				tree = BUL_tearmoon_rewind_stage1_tree
+				keep_completed = no
+			}
+
+			# 7. 三小时后触发新闻事件「迪阿姆—马其顿地区陷入无线电静默状态」
+			news_event = {
+				id = BUL_tearmoon_news.2
+				hours = 3
+			}
+		}
+	}
+}
+
+country_event = {
+	#迪阿姆新生（共和国路线预告）
+	id = BUL_tearmoon.17
+	title = BUL_tearmoon.17.t
+	desc = BUL_tearmoon.17.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.17.a
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+# ==================== 米娅回溯帝国一阶段 剧情与机制事件 ====================
+country_event = {
+	#早餐
+	id = BUL_tearmoon.18
+	title = BUL_tearmoon.18.t
+	desc = BUL_tearmoon.18.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.18.a
+		ai_chance = { base = 100 }
+		add_political_power = 50
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	#金月省
+	id = BUL_tearmoon.19
+	title = BUL_tearmoon.19.t
+	desc = BUL_tearmoon.19.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.19.a
+		ai_chance = { base = 100 }
+		custom_effect_tooltip = BUL_tearmoon_19_tt
+		remove_ideas = BUL_regency_council_deputy
+		add_ideas = BUL_orderly_regency_council_deputy
+		set_variable = { deputy_country_leader_var = token:BUL_orderly_regency_council_deputy }
+		set_country_flag = BUL_unlock_advisor_ludwig
+		activate_advisor = BUL_ludwig_hewitt_advisor
+	}
+}
+
+country_event = {
+	#蛋糕
+	id = BUL_tearmoon.20
+	title = BUL_tearmoon.20.t
+	desc = BUL_tearmoon.20.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.20.a
+		ai_chance = { base = 100 }
+		custom_effect_tooltip = BUL_tearmoon_20_tt
+		set_country_flag = BUL_unlock_advisor_anne
+		activate_advisor = BUL_anne_littstein_advisor
+	}
+}
+
+country_event = {
+	#批阅公文
+	id = BUL_tearmoon.21
+	title = BUL_tearmoon.21.t
+	desc = BUL_tearmoon.21.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.21.a
+		ai_chance = { base = 100 }
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	#杂音（激活「最后期限」四条限时危机倒计时）
+	id = BUL_tearmoon.22
+	title = BUL_tearmoon.22.t
+	desc = BUL_tearmoon.22.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.22.a
+		ai_chance = { base = 100 }
+		custom_effect_tooltip = BUL_tearmoon_22_tt
+		hidden_effect = {
+			set_country_flag = BUL_deadline_missions_active
+			activate_mission = BUL_deadline_noble_coup
+			activate_mission = BUL_deadline_econ_collapse
+			activate_mission = BUL_deadline_people_uprising
+			activate_mission = BUL_deadline_army_mutiny
+		}
+	}
+}
+
+# --- 改革限时失败 Bad End 事件（占位文案，后续由企划补完） ---
+country_event = {
+	#贵族逼宫
+	id = BUL_tearmoon.23
+	title = BUL_tearmoon.23.t
+	desc = BUL_tearmoon.23.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.23.a
+		ai_chance = { base = 100 }
+		BUL_bad_end_collapse_effect = yes
+	}
+}
+
+country_event = {
+	#彻底崩溃
+	id = BUL_tearmoon.24
+	title = BUL_tearmoon.24.t
+	desc = BUL_tearmoon.24.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.24.a
+		ai_chance = { base = 100 }
+		BUL_bad_end_collapse_effect = yes
+	}
+}
+
+country_event = {
+	#共和起义
+	id = BUL_tearmoon.25
+	title = BUL_tearmoon.25.t
+	desc = BUL_tearmoon.25.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.25.a
+		ai_chance = { base = 100 }
+		BUL_bad_end_collapse_effect = yes
+	}
+}
+
+country_event = {
+	#军队反叛
+	id = BUL_tearmoon.26
+	title = BUL_tearmoon.26.t
+	desc = BUL_tearmoon.26.d
+	picture = GFX_report_event_generic_funeral
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.26.a
+		ai_chance = { base = 100 }
+		BUL_bad_end_collapse_effect = yes
+	}
+}
+
+# --- 米娅的圣诺艾尔奇妙冒险 & 毕业事件 ---
+country_event = {
+	#开场截击（学院冒险第1章，解锁顾问锡安）
+	id = BUL_tearmoon.27
+	title = BUL_tearmoon.27.t
+	desc = BUL_tearmoon.27.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.27.a
+		ai_chance = { base = 100 }
+		add_political_power = 25
+		set_country_flag = BUL_unlock_advisor_sion
+		custom_effect_tooltip = BUL_unlock_advisor_sion_tt
+	}
+}
+
+country_event = {
+	#澡堂奇遇（学院冒险第2章，解锁拉菲娜政治顾问与空军部长）
+	id = BUL_tearmoon.28
+	title = BUL_tearmoon.28.t
+	desc = BUL_tearmoon.28.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.28.a
+		ai_chance = { base = 100 }
+		add_stability = 0.05
+		set_country_flag = BUL_unlock_advisor_rafina
+		set_country_flag = BUL_unlock_chief_rafina
+		custom_effect_tooltip = BUL_unlock_advisor_rafina_tt
+	}
+}
+
+country_event = {
+	#毕业（十学期结束后定型）
+	id = BUL_tearmoon.30
+	title = BUL_tearmoon.30.t
+	desc = BUL_tearmoon.30.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.30.a
+		ai_chance = { base = 100 }
+		add_political_power = 100
+		add_stability = 0.05
+	}
+}
+
+country_event = {
+	#我所期待的明天（一阶段大改革完美收官）
+	id = BUL_tearmoon.31
+	title = BUL_tearmoon.31.t
+	desc = BUL_tearmoon.31.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.31.a
+		ai_chance = { base = 100 }
+		add_political_power = 100
+	}
+}

@@ -1,0 +1,361 @@
+characters = {
+	# ==================== 国家领袖 ====================
+	BUL_mia_luna_tearmoon = {
+		name = BUL_mia_luna_tearmoon
+		portraits = {
+			civilian = {
+				large = GFX_BUL_mia_luna_tearmoon
+			}
+		}
+		country_leader = {
+			desc = BUL_mia_luna_tearmoon_desc
+			ideology = tearmoon_absolutism
+			traits = {
+				BUL_hopeless_princess_trait
+				BUL_clever_politician_trait
+			}
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	# ==================== 将领与军方顾问 ====================
+	BUL_dion_alaia = {
+		name = BUL_dion_alaia
+		portraits = {
+			army = {
+				large = GFX_BUL_dion_alaia
+				small = GFX_BUL_dion_alaia_small
+			}
+			civilian = {
+				large = GFX_BUL_dion_alaia
+				small = GFX_BUL_dion_alaia_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BUL_dion_alaia_political_advisor
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_advisor_dion
+			}
+			traits = {
+				BUL_trained_army_commander_trait
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = BUL_dion_alaia_army_chief
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_chief_dion
+			}
+			cost = 150
+			traits = {
+				army_chief_offensive_3
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = BUL_dion_alaia_theorist
+			ledger = army
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_theorist_dion
+			}
+			cost = 150
+			traits = {
+				BUL_battle_hardened_theorist_trait
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+
+	BUL_bell = {
+		name = BUL_bell
+		portraits = {
+			army = {
+				large = GFX_BUL_bell
+			}
+		}
+	}
+
+	BUL_lin_malong = {
+		name = BUL_lin_malong
+		portraits = {
+			army = {
+				large = GFX_BUL_lin_malong
+			}
+		}
+	}
+
+	# ==================== 政治顾问与三军部长（方案A：开局预注册，国策/事件打旗标后可见） ====================
+	BUL_ludwig_hewitt = {
+		name = BUL_ludwig_hewitt
+		portraits = {
+			civilian = {
+				large = GFX_BUL_ludwig_hewitt
+				small = GFX_BUL_ludwig_hewitt_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BUL_ludwig_hewitt_advisor
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_advisor_ludwig
+			}
+			traits = {
+				BUL_all_round_organizer_trait
+			}
+			ai_will_do = {
+				factor = 8
+			}
+		}
+	}
+
+	BUL_sion_sol_sunkland = {
+		name = BUL_sion_sol_sunkland
+		portraits = {
+			civilian = {
+				large = GFX_MAC_sion_sol_sunkland
+				small = GFX_BUL_sion_sol_sunkland_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BUL_sion_sol_sunkland_advisor
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_advisor_sion
+			}
+			traits = {
+				BUL_idealistic_reformer_trait
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+
+	BUL_anne_littstein = {
+		name = BUL_anne_littstein
+		portraits = {
+			civilian = {
+				large = GFX_BUL_anne_littstein
+				small = GFX_BUL_anne_littstein_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BUL_anne_littstein_advisor
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_advisor_anne
+			}
+			traits = {
+				BUL_caring_companion_trait
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+
+	BUL_liora_lulu = {
+		name = BUL_liora_lulu
+		portraits = {
+			civilian = {
+				large = GFX_BUL_liora_lulu
+				small = GFX_BUL_liora_lulu_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BUL_liora_lulu_advisor
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_advisor_liora
+			}
+			traits = {
+				BUL_outgoing_partner_trait
+			}
+			ai_will_do = {
+				factor = 3
+			}
+		}
+	}
+
+	BUL_celo_rudolvon = {
+		name = BUL_celo_rudolvon
+		portraits = {
+			civilian = {
+				large = GFX_BUL_celo_rudolvon
+				small = GFX_BUL_celo_rudolvon_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BUL_celo_rudolvon_advisor
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_advisor_celo
+			}
+			traits = {
+				BUL_capable_prodigy_trait
+			}
+			ai_will_do = {
+				factor = 6
+			}
+		}
+	}
+
+	BUL_elise_littstein = {
+		name = BUL_elise_littstein
+		portraits = {
+			civilian = {
+				large = GFX_BUL_elise_littstein
+				small = GFX_BUL_elise_littstein_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BUL_elise_littstein_advisor
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_advisor_elise
+			}
+			traits = {
+				BUL_promising_novelist_trait
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+
+	BUL_rafina_orca_belluga = {
+		name = BUL_rafina_orca_belluga
+		portraits = {
+			civilian = {
+				large = GFX_BUL_rafina_orca_belluga
+				small = GFX_BUL_rafina_orca_belluga_small
+			}
+			army = {
+				large = GFX_BUL_rafina_orca_belluga
+				small = GFX_BUL_rafina_orca_belluga_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BUL_rafina_orca_belluga_advisor
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_advisor_rafina
+			}
+			traits = {
+				BUL_st_noel_dean_trait
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = BUL_rafina_orca_belluga_air_chief
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_chief_rafina
+			}
+			cost = 150
+			traits = {
+				air_chief_ground_support_3
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+
+	BUL_chloe_forkroad = {
+		name = BUL_chloe_forkroad
+		portraits = {
+			civilian = {
+				large = GFX_BUL_chloe_forkroad
+				small = GFX_BUL_chloe_forkroad_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BUL_chloe_forkroad_advisor
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_advisor_chloe
+			}
+			traits = {
+				BUL_merchant_guild_rep_trait
+			}
+			ai_will_do = {
+				factor = 4
+			}
+		}
+	}
+
+	BUL_graham = {
+		name = BUL_graham
+		portraits = {
+			civilian = {
+				large = GFX_BUL_graham
+				small = GFX_BUL_graham_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BUL_graham_advisor
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_advisor_graham
+			}
+			traits = {
+				BUL_master_of_ravens_trait
+			}
+			ai_will_do = {
+				factor = 3
+			}
+		}
+	}
+}

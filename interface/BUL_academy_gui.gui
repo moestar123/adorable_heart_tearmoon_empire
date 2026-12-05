@@ -1,0 +1,129 @@
+guiTypes = {
+	containerWindowType = {
+		name = "BUL_academy_ui_window"
+		position = { x = 0 y = 0 }
+		size = { width = 500 height = 328 }
+
+		# 圣诺艾尔学院全景横幅
+		iconType = {
+			name = "BUL_academy_banner_img"
+			spriteType = "GFX_BUL_academy_banner"
+			position = { x = 10 y = 4 }
+		}
+
+		# 标题与当前学期信息
+		instantTextboxType = {
+			name = "BUL_academy_header_title"
+			position = { x = 22 y = 84 }
+			font = "hoi_24header"
+			text = "BUL_academy_gui_title"
+			maxWidth = 456
+			maxHeight = 28
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "BUL_academy_semester_info"
+			position = { x = 22 y = 112 }
+			font = "hoi_16mbs"
+			text = "BUL_academy_gui_semester_line"
+			maxWidth = 456
+			maxHeight = 24
+			format = left
+		}
+
+		# 四大进修科目状态栏（2x2 清晰网格）
+		instantTextboxType = {
+			name = "BUL_academy_stat_pol"
+			position = { x = 18 y = 148 }
+			font = "hoi_18mbs"
+			text = "BUL_academy_stat_pol_txt"
+			maxWidth = 230
+			maxHeight = 42
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "BUL_academy_stat_tech"
+			position = { x = 256 y = 148 }
+			font = "hoi_18mbs"
+			text = "BUL_academy_stat_tech_txt"
+			maxWidth = 230
+			maxHeight = 42
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "BUL_academy_stat_prod"
+			position = { x = 18 y = 192 }
+			font = "hoi_18mbs"
+			text = "BUL_academy_stat_prod_txt"
+			maxWidth = 230
+			maxHeight = 42
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "BUL_academy_stat_mil"
+			position = { x = 256 y = 192 }
+			font = "hoi_18mbs"
+			text = "BUL_academy_stat_mil_txt"
+			maxWidth = 230
+			maxHeight = 42
+			format = left
+		}
+
+		# 米娅对帝国未来的思考（双向意识形态偏移条）
+		instantTextboxType = {
+			name = "BUL_academy_thought_header"
+			position = { x = 20 y = 242 }
+			font = "hoi_18mbs"
+			text = "BUL_academy_thought_title"
+			maxWidth = 460
+			maxHeight = 24
+			format = center
+		}
+
+		iconType = {
+			name = "BUL_academy_thought_bar"
+			spriteType = "GFX_BUL_academy_thought_bar"
+			position = { x = 30 y = 268 }
+		}
+
+		iconType = {
+			name = "BUL_academy_thought_bar_frame"
+			spriteType = "GFX_BUL_academy_bar_frame"
+			position = { x = 27 y = 265 }
+		}
+
+		instantTextboxType = {
+			name = "BUL_academy_thought_left_lbl"
+			position = { x = 26 y = 294 }
+			font = "hoi_16mbs"
+			text = "BUL_academy_thought_left_txt"
+			maxWidth = 150
+			maxHeight = 24
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "BUL_academy_thought_mid_lbl"
+			position = { x = 150 y = 294 }
+			font = "hoi_16mbs"
+			text = "[Get_BUL_academy_thought_status]"
+			maxWidth = 200
+			maxHeight = 24
+			format = center
+		}
+
+		instantTextboxType = {
+			name = "BUL_academy_thought_right_lbl"
+			position = { x = 324 y = 294 }
+			font = "hoi_16mbs"
+			text = "BUL_academy_thought_right_txt"
+			maxWidth = 150
+			maxHeight = 24
+			format = right
+		}
+	}
+}
