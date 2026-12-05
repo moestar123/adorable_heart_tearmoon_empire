@@ -96,62 +96,69 @@ BUL_deadline_category = {
 }
 
 BUL_academy_category = {
-	# ==================== 学期末检定考核（10个学期，每学期180天） ====================
+	# ==================== 学期末检定考核（10个学期，每学期满180天结束时统一检定） ====================
 	BUL_academy_semester_exam = {
 		icon = generic_research
 		allowed = { always = no }
 		available = {
-			OR = {
-				AND = { check_variable = { BUL_academy_semester = 1 }  check_variable = { BUL_study_pol_lv > 0 } }
-				AND = { check_variable = { BUL_academy_semester = 2 }  check_variable = { BUL_study_tech_lv > 0 } }
-				AND = { check_variable = { BUL_academy_semester = 3 }  check_variable = { BUL_study_prod_lv > 0 } }
-				AND = { check_variable = { BUL_academy_semester = 4 }  check_variable = { BUL_study_mil_lv > 0 } }
-				AND = { check_variable = { BUL_academy_semester = 5 }  check_variable = { BUL_study_pol_lv > 1 } }
-				AND = { check_variable = { BUL_academy_semester = 6 }  check_variable = { BUL_study_tech_lv > 1 } }
-				AND = { check_variable = { BUL_academy_semester = 7 }  check_variable = { BUL_study_prod_lv > 1 } }
-				AND = { check_variable = { BUL_academy_semester = 8 }  check_variable = { BUL_study_mil_lv > 1 } }
-				AND = { check_variable = { BUL_academy_semester = 9 }  check_variable = { BUL_study_pol_lv > 2 } }
-				AND = { check_variable = { BUL_academy_semester = 10 } check_variable = { BUL_study_tech_lv > 2 } }
-			}
+			always = no
 		}
 		activation = { always = no }
-		is_good = no
+		is_good = yes
 		selectable_mission = no
 		days_mission_timeout = 180
-		complete_effect = {
-			add_political_power = 50
-			add_stability = 0.05
-			add_war_support = 0.05
-			random_list = {
-				50 = {
-					add_tech_bonus = {
-						name = BUL_academy_semester_exam
-						ahead_reduction = 0.1
-						bonus = 0.10
-						uses = 1
-						category = industry
-						category = electronics
-						category = infantry_weapons
-					}
-				}
-				50 = {
-					add_doctrine_cost_reduction = {
-						name = BUL_academy_semester_exam
-						cost_reduction = 0.10
-						uses = 1
-						category = land_doctrine
-						category = naval_doctrine
-						category = air_doctrine
-					}
-				}
-			}
-			BUL_academy_advance_semester_effect = yes
-		}
 		timeout_effect = {
-			add_political_power = -50
-			add_stability = -0.05
-			add_war_support = -0.05
-			BUL_academy_advance_semester_effect = yes
+			custom_effect_tooltip = BUL_academy_exam_timeout_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						OR = {
+							AND = { check_variable = { BUL_academy_semester = 1 }  check_variable = { BUL_study_pol_lv > 0 } }
+							AND = { check_variable = { BUL_academy_semester = 2 }  check_variable = { BUL_study_tech_lv > 0 } }
+							AND = { check_variable = { BUL_academy_semester = 3 }  check_variable = { BUL_study_prod_lv > 0 } }
+							AND = { check_variable = { BUL_academy_semester = 4 }  check_variable = { BUL_study_mil_lv > 0 } }
+							AND = { check_variable = { BUL_academy_semester = 5 }  check_variable = { BUL_study_pol_lv > 1 } }
+							AND = { check_variable = { BUL_academy_semester = 6 }  check_variable = { BUL_study_tech_lv > 1 } }
+							AND = { check_variable = { BUL_academy_semester = 7 }  check_variable = { BUL_study_prod_lv > 1 } }
+							AND = { check_variable = { BUL_academy_semester = 8 }  check_variable = { BUL_study_mil_lv > 1 } }
+							AND = { check_variable = { BUL_academy_semester = 9 }  check_variable = { BUL_study_pol_lv > 2 } }
+							AND = { check_variable = { BUL_academy_semester = 10 } check_variable = { BUL_study_tech_lv > 2 } }
+						}
+					}
+					add_political_power = 50
+					add_stability = 0.05
+					add_war_support = 0.05
+					random_list = {
+						50 = {
+							add_tech_bonus = {
+								name = BUL_academy_semester_exam
+								ahead_reduction = 0.1
+								bonus = 0.10
+								uses = 1
+								category = industry
+								category = electronics
+								category = infantry_weapons
+							}
+						}
+						50 = {
+							add_doctrine_cost_reduction = {
+								name = BUL_academy_semester_exam
+								cost_reduction = 0.10
+								uses = 1
+								category = land_doctrine
+								category = naval_doctrine
+								category = air_doctrine
+							}
+						}
+					}
+				}
+				else = {
+					add_political_power = -50
+					add_stability = -0.05
+					add_war_support = -0.05
+				}
+				BUL_academy_advance_semester_effect = yes
+			}
 		}
 	}
 

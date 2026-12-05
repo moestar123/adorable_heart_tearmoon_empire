@@ -118,10 +118,10 @@ guiTypes = {
 
 		instantTextboxType = {
 			name = "BUL_academy_thought_right_lbl"
-			position = { x = 324 y = 294 }
+			position = { x = 312 y = 294 }
 			font = "hoi_16mbs"
 			text = "BUL_academy_thought_right_txt"
-			maxWidth = 150
+			maxWidth = 162
 			maxHeight = 24
 			format = right
 		}

@@ -396,7 +396,7 @@
  BUL_balkan_mini_entente: "巴尔干小同盟"
  BUL_orderly_regency_council_deputy: "秩序井然的摄政议会"
  BUL_orderly_regency_council_deputy_name: "秩序井然的摄政议会"
- BUL_orderly_regency_council_deputy_political_desc: "§Y秩序井然的摄政议会§!\n@BUL§Y迪阿姆帝国§!的§O摄政议会§!\n\n§Y秩序井然的摄政议会§!\n  - $MODIFIER_STABILITY_FACTOR$：§G+10.0%§!\n  - $MODIFIER_POLITICAL_ADVISOR_COST_FACTOR$：§G-10.0%§!\n  - $MODIFIER_POLITICAL_POWER_FACTOR$：§G+5.0%§!\n  - $MODIFIER_INDUSTRIAL_CAPACITY$：§G+5.0%§!"
+ BUL_orderly_regency_council_deputy_political_desc: "§Y秩序井然的摄政议会§!\n@BUL§Y迪阿姆帝国§!的§O摄政议会§!\n\n§Y秩序井然的摄政议会§!\n  - $MODIFIER_STABILITY_FACTOR$：§G+10.00%§!\n  - $political_advisor_cost_factor$：§G-10.00%§!\n  - $MODIFIER_POLITICAL_POWER_FACTOR$：§G+5.00%§!\n  - $MODIFIER_INDUSTRIAL_CAPACITY_FACTOR$：§G+5.00%§!"
  BUL_orderly_regency_council_deputy_diplomacy_desc: "$BUL_orderly_regency_council_deputy_political_desc$"
  BUL_orderly_regency_council_deputy_deputy_leader_desc: "§L曾经那混乱不堪、无人在意的摄政议会已经在路德维希的全面改革下恢复了应有的职能，那些曾经好吃懒做的老贵族官员被更有理想与行动力的年轻官员所取代，而这一切都有赖于米娅皇女的授权。§!"
  BUL_studying_princess_trait: "正在学习的皇女殿下"
@@ -597,7 +597,8 @@
  BUL_academy_goal_graduated: "§G已顺利毕业！§!"
 
  BUL_academy_semester_exam: "学期末检定考核（第 [?BUL_academy_semester]/10 学期）"
- BUL_academy_semester_exam_desc: "每学期末学院将对米娅的学业进行一次检定。当前目标：[Get_BUL_academy_semester_goal]。达成目标可获政治点数、稳定度、战争支持度及随机科研/学说加成卡；未达标则受到惩罚。"
+ BUL_academy_semester_exam_desc: "每学期固定持续 180 天，倒计时结束时学院将对米娅的学业进行期末检定。本期考核目标：[Get_BUL_academy_semester_goal]。达成目标可获政治点数、稳定度、战争支持度及随机科研/学说加成卡；未达标则受到惩罚，随后进入下一学期。"
+ BUL_academy_exam_timeout_tt: "180 天学期结束时检定本期目标（[Get_BUL_academy_semester_goal]）：\n§G若已达标§!：政治点数 §G+50§!，稳定度 §G+5%§!，战争支持度 §G+5%§!，并随机获得 1 张 §G10% 科技加速或学说减费加成卡§!。\n§R若未达标§!：政治点数 §R-50§!，稳定度 §R-5%§!，战争支持度 §R-5%§!。\n检定结束后自动进入下一学期（第 10 学期结束后触发 §Y「毕业」§!）。"
  BUL_study_politics: "政治学习：阅读政治学书籍"
  BUL_study_politics_desc: "潜心研读帝王学与近代行政管理典籍，完成后增加 1 点政治学习进度。"
  BUL_study_tech: "科技学习：理科练习册刷题"
