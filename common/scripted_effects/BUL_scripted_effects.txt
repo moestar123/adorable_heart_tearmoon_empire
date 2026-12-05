@@ -469,7 +469,7 @@ BUL_academy_init_effect = {
 
 BUL_academy_sync_modifiers_effect = {
 	set_variable = { BUL_mia_study_pp_gain = BUL_study_pol_lv }
-	multiply_variable = { BUL_mia_study_pp_gain = 0.50 }
+	multiply_variable = { BUL_mia_study_pp_gain = 0.10 }
 
 	set_variable = { BUL_mia_study_research = BUL_study_tech_lv }
 	multiply_variable = { BUL_mia_study_research = 0.02 }
