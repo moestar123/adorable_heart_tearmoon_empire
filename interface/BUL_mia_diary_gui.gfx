@@ -5,6 +5,10 @@ spriteTypes = {
 		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_btn.png"
 	}
 	spriteType = {
+		name = "GFX_BUL_mia_diary_drag_bar"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_drag_bar.png"
+	}
+	spriteType = {
 		name = "GFX_BUL_mia_diary_alert"
 		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_alert.png"
 	}

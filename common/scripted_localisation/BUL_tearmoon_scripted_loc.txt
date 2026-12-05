@@ -501,3 +501,80 @@ defined_text = {
 		localization_key = BUL_mia_diary_prev_page_label
 	}
 }
+
+# --- 动态修正升级具体数值变化提示（随当前等级动态显示下一级增益） ---
+defined_text = {
+	name = Get_BUL_upgrade_admin_delta
+	text = {
+		trigger = { check_variable = { BUL_admin_tier < 4 } }
+		localization_key = BUL_upgrade_admin_delta_1_3
+	}
+	text = {
+		trigger = { check_variable = { BUL_admin_tier = 4 } }
+		localization_key = BUL_upgrade_admin_delta_4
+	}
+	text = {
+		trigger = { check_variable = { BUL_admin_tier < 7 } }
+		localization_key = BUL_upgrade_admin_delta_5_6
+	}
+	text = {
+		localization_key = BUL_upgrade_tier_delta_max
+	}
+}
+
+defined_text = {
+	name = Get_BUL_upgrade_economy_delta
+	text = {
+		trigger = { check_variable = { BUL_economy_tier < 4 } }
+		localization_key = BUL_upgrade_economy_delta_1_3
+	}
+	text = {
+		trigger = { check_variable = { BUL_economy_tier = 4 } }
+		localization_key = BUL_upgrade_economy_delta_4
+	}
+	text = {
+		trigger = { check_variable = { BUL_economy_tier < 7 } }
+		localization_key = BUL_upgrade_economy_delta_5_6
+	}
+	text = {
+		localization_key = BUL_upgrade_tier_delta_max
+	}
+}
+
+defined_text = {
+	name = Get_BUL_upgrade_famine_delta
+	text = {
+		trigger = { check_variable = { BUL_famine_tier < 4 } }
+		localization_key = BUL_upgrade_famine_delta_1_3
+	}
+	text = {
+		trigger = { check_variable = { BUL_famine_tier = 4 } }
+		localization_key = BUL_upgrade_famine_delta_4
+	}
+	text = {
+		trigger = { check_variable = { BUL_famine_tier < 7 } }
+		localization_key = BUL_upgrade_famine_delta_5_6
+	}
+	text = {
+		localization_key = BUL_upgrade_tier_delta_max
+	}
+}
+
+defined_text = {
+	name = Get_BUL_upgrade_army_delta
+	text = {
+		trigger = { check_variable = { BUL_army_tier < 4 } }
+		localization_key = BUL_upgrade_army_delta_1_3
+	}
+	text = {
+		trigger = { check_variable = { BUL_army_tier = 4 } }
+		localization_key = BUL_upgrade_army_delta_4
+	}
+	text = {
+		trigger = { check_variable = { BUL_army_tier < 7 } }
+		localization_key = BUL_upgrade_army_delta_5_6
+	}
+	text = {
+		localization_key = BUL_upgrade_tier_delta_max
+	}
+}

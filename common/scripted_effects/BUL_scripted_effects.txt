@@ -53,12 +53,21 @@ BUL_tearmoon_calendar_daily_effect = {
 
 # ==================== 1. 帝国行政体系（七级：1~3负面，4正常，5~7正面） ====================
 BUL_apply_admin_tier_values_effect = {
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_admin_dm } } remove_dynamic_modifier = { modifier = BUL_imperial_admin_dm } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_admin_dm_1 } } remove_dynamic_modifier = { modifier = BUL_imperial_admin_dm_1 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_admin_dm_2 } } remove_dynamic_modifier = { modifier = BUL_imperial_admin_dm_2 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_admin_dm_3 } } remove_dynamic_modifier = { modifier = BUL_imperial_admin_dm_3 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_admin_dm_4 } } remove_dynamic_modifier = { modifier = BUL_imperial_admin_dm_4 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_admin_dm_5 } } remove_dynamic_modifier = { modifier = BUL_imperial_admin_dm_5 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_admin_dm_6 } } remove_dynamic_modifier = { modifier = BUL_imperial_admin_dm_6 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_admin_dm_7 } } remove_dynamic_modifier = { modifier = BUL_imperial_admin_dm_7 } }
 	if = {
 		limit = { check_variable = { BUL_admin_tier = 1 } }
 		set_variable = { BUL_admin_pp_factor = -0.15 }
 		set_variable = { BUL_admin_pp_cost = 0.30 }
 		set_variable = { BUL_admin_stab_factor = -0.30 }
 		set_variable = { BUL_admin_drift_defence = -0.30 }
+		add_dynamic_modifier = { modifier = BUL_imperial_admin_dm_1 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_admin_tier = 2 } }
@@ -66,6 +75,7 @@ BUL_apply_admin_tier_values_effect = {
 		set_variable = { BUL_admin_pp_cost = 0.20 }
 		set_variable = { BUL_admin_stab_factor = -0.20 }
 		set_variable = { BUL_admin_drift_defence = -0.20 }
+		add_dynamic_modifier = { modifier = BUL_imperial_admin_dm_2 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_admin_tier = 3 } }
@@ -73,6 +83,7 @@ BUL_apply_admin_tier_values_effect = {
 		set_variable = { BUL_admin_pp_cost = 0.10 }
 		set_variable = { BUL_admin_stab_factor = -0.10 }
 		set_variable = { BUL_admin_drift_defence = -0.10 }
+		add_dynamic_modifier = { modifier = BUL_imperial_admin_dm_3 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_admin_tier = 4 } }
@@ -80,6 +91,7 @@ BUL_apply_admin_tier_values_effect = {
 		set_variable = { BUL_admin_pp_cost = 0 }
 		set_variable = { BUL_admin_stab_factor = 0 }
 		set_variable = { BUL_admin_drift_defence = 0 }
+		add_dynamic_modifier = { modifier = BUL_imperial_admin_dm_4 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_admin_tier = 5 } }
@@ -87,6 +99,7 @@ BUL_apply_admin_tier_values_effect = {
 		set_variable = { BUL_admin_pp_cost = -0.20 }
 		set_variable = { BUL_admin_stab_factor = 0.05 }
 		set_variable = { BUL_admin_drift_defence = 0.10 }
+		add_dynamic_modifier = { modifier = BUL_imperial_admin_dm_5 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_admin_tier = 6 } }
@@ -94,12 +107,14 @@ BUL_apply_admin_tier_values_effect = {
 		set_variable = { BUL_admin_pp_cost = -0.35 }
 		set_variable = { BUL_admin_stab_factor = 0.10 }
 		set_variable = { BUL_admin_drift_defence = 0.20 }
+		add_dynamic_modifier = { modifier = BUL_imperial_admin_dm_6 }
 	}
 	else = {
 		set_variable = { BUL_admin_pp_factor = 0.15 }
 		set_variable = { BUL_admin_pp_cost = -0.50 }
 		set_variable = { BUL_admin_stab_factor = 0.15 }
 		set_variable = { BUL_admin_drift_defence = 0.30 }
+		add_dynamic_modifier = { modifier = BUL_imperial_admin_dm_7 }
 	}
 	force_update_dynamic_modifier = yes
 }
@@ -117,6 +132,14 @@ BUL_upgrade_admin_tier_effect = {
 
 # ==================== 2. 帝国经济情况（七级：1~3负面，4正常，5~7正面） ====================
 BUL_apply_economy_tier_values_effect = {
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_economy_dm } } remove_dynamic_modifier = { modifier = BUL_imperial_economy_dm } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_economy_dm_1 } } remove_dynamic_modifier = { modifier = BUL_imperial_economy_dm_1 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_economy_dm_2 } } remove_dynamic_modifier = { modifier = BUL_imperial_economy_dm_2 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_economy_dm_3 } } remove_dynamic_modifier = { modifier = BUL_imperial_economy_dm_3 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_economy_dm_4 } } remove_dynamic_modifier = { modifier = BUL_imperial_economy_dm_4 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_economy_dm_5 } } remove_dynamic_modifier = { modifier = BUL_imperial_economy_dm_5 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_economy_dm_6 } } remove_dynamic_modifier = { modifier = BUL_imperial_economy_dm_6 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_economy_dm_7 } } remove_dynamic_modifier = { modifier = BUL_imperial_economy_dm_7 } }
 	if = {
 		limit = { check_variable = { BUL_economy_tier = 1 } }
 		set_variable = { BUL_econ_cg_factor = 0.60 }
@@ -124,6 +147,7 @@ BUL_apply_economy_tier_values_effect = {
 		set_variable = { BUL_econ_civ_speed = -0.30 }
 		set_variable = { BUL_econ_mil_speed = -0.30 }
 		set_variable = { BUL_econ_hcp_income = -0.30 }
+		add_dynamic_modifier = { modifier = BUL_imperial_economy_dm_1 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_economy_tier = 2 } }
@@ -132,6 +156,7 @@ BUL_apply_economy_tier_values_effect = {
 		set_variable = { BUL_econ_civ_speed = -0.20 }
 		set_variable = { BUL_econ_mil_speed = -0.20 }
 		set_variable = { BUL_econ_hcp_income = -0.20 }
+		add_dynamic_modifier = { modifier = BUL_imperial_economy_dm_2 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_economy_tier = 3 } }
@@ -140,6 +165,7 @@ BUL_apply_economy_tier_values_effect = {
 		set_variable = { BUL_econ_civ_speed = -0.10 }
 		set_variable = { BUL_econ_mil_speed = -0.10 }
 		set_variable = { BUL_econ_hcp_income = -0.10 }
+		add_dynamic_modifier = { modifier = BUL_imperial_economy_dm_3 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_economy_tier = 4 } }
@@ -148,6 +174,7 @@ BUL_apply_economy_tier_values_effect = {
 		set_variable = { BUL_econ_civ_speed = 0 }
 		set_variable = { BUL_econ_mil_speed = 0 }
 		set_variable = { BUL_econ_hcp_income = 0 }
+		add_dynamic_modifier = { modifier = BUL_imperial_economy_dm_4 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_economy_tier = 5 } }
@@ -156,6 +183,7 @@ BUL_apply_economy_tier_values_effect = {
 		set_variable = { BUL_econ_civ_speed = 0.10 }
 		set_variable = { BUL_econ_mil_speed = 0.10 }
 		set_variable = { BUL_econ_hcp_income = 0.10 }
+		add_dynamic_modifier = { modifier = BUL_imperial_economy_dm_5 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_economy_tier = 6 } }
@@ -164,6 +192,7 @@ BUL_apply_economy_tier_values_effect = {
 		set_variable = { BUL_econ_civ_speed = 0.15 }
 		set_variable = { BUL_econ_mil_speed = 0.15 }
 		set_variable = { BUL_econ_hcp_income = 0.15 }
+		add_dynamic_modifier = { modifier = BUL_imperial_economy_dm_6 }
 	}
 	else = {
 		set_variable = { BUL_econ_cg_factor = -0.20 }
@@ -171,6 +200,7 @@ BUL_apply_economy_tier_values_effect = {
 		set_variable = { BUL_econ_civ_speed = 0.20 }
 		set_variable = { BUL_econ_mil_speed = 0.20 }
 		set_variable = { BUL_econ_hcp_income = 0.20 }
+		add_dynamic_modifier = { modifier = BUL_imperial_economy_dm_7 }
 	}
 	force_update_dynamic_modifier = yes
 }
@@ -188,12 +218,21 @@ BUL_upgrade_economy_tier_effect = {
 
 # ==================== 3. 帝国人民现状（七级：1~3负面，4正常，5~7正面） ====================
 BUL_apply_famine_tier_values_effect = {
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_famine_dm } } remove_dynamic_modifier = { modifier = BUL_imperial_famine_dm } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_famine_dm_1 } } remove_dynamic_modifier = { modifier = BUL_imperial_famine_dm_1 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_famine_dm_2 } } remove_dynamic_modifier = { modifier = BUL_imperial_famine_dm_2 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_famine_dm_3 } } remove_dynamic_modifier = { modifier = BUL_imperial_famine_dm_3 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_famine_dm_4 } } remove_dynamic_modifier = { modifier = BUL_imperial_famine_dm_4 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_famine_dm_5 } } remove_dynamic_modifier = { modifier = BUL_imperial_famine_dm_5 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_famine_dm_6 } } remove_dynamic_modifier = { modifier = BUL_imperial_famine_dm_6 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_famine_dm_7 } } remove_dynamic_modifier = { modifier = BUL_imperial_famine_dm_7 } }
 	if = {
 		limit = { check_variable = { BUL_famine_tier = 1 } }
 		set_variable = { BUL_famine_monthly_pop = -0.30 }
 		set_variable = { BUL_famine_eff_gain = -0.15 }
 		set_variable = { BUL_famine_max_eff = -0.15 }
 		set_variable = { BUL_famine_factory_output = -0.30 }
+		add_dynamic_modifier = { modifier = BUL_imperial_famine_dm_1 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_famine_tier = 2 } }
@@ -201,6 +240,7 @@ BUL_apply_famine_tier_values_effect = {
 		set_variable = { BUL_famine_eff_gain = -0.10 }
 		set_variable = { BUL_famine_max_eff = -0.10 }
 		set_variable = { BUL_famine_factory_output = -0.20 }
+		add_dynamic_modifier = { modifier = BUL_imperial_famine_dm_2 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_famine_tier = 3 } }
@@ -208,6 +248,7 @@ BUL_apply_famine_tier_values_effect = {
 		set_variable = { BUL_famine_eff_gain = -0.05 }
 		set_variable = { BUL_famine_max_eff = -0.05 }
 		set_variable = { BUL_famine_factory_output = -0.10 }
+		add_dynamic_modifier = { modifier = BUL_imperial_famine_dm_3 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_famine_tier = 4 } }
@@ -215,6 +256,7 @@ BUL_apply_famine_tier_values_effect = {
 		set_variable = { BUL_famine_eff_gain = 0 }
 		set_variable = { BUL_famine_max_eff = 0 }
 		set_variable = { BUL_famine_factory_output = 0 }
+		add_dynamic_modifier = { modifier = BUL_imperial_famine_dm_4 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_famine_tier = 5 } }
@@ -222,6 +264,7 @@ BUL_apply_famine_tier_values_effect = {
 		set_variable = { BUL_famine_eff_gain = 0.10 }
 		set_variable = { BUL_famine_max_eff = 0.05 }
 		set_variable = { BUL_famine_factory_output = 0.10 }
+		add_dynamic_modifier = { modifier = BUL_imperial_famine_dm_5 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_famine_tier = 6 } }
@@ -229,12 +272,14 @@ BUL_apply_famine_tier_values_effect = {
 		set_variable = { BUL_famine_eff_gain = 0.15 }
 		set_variable = { BUL_famine_max_eff = 0.10 }
 		set_variable = { BUL_famine_factory_output = 0.15 }
+		add_dynamic_modifier = { modifier = BUL_imperial_famine_dm_6 }
 	}
 	else = {
 		set_variable = { BUL_famine_monthly_pop = 0.30 }
 		set_variable = { BUL_famine_eff_gain = 0.20 }
 		set_variable = { BUL_famine_max_eff = 0.15 }
 		set_variable = { BUL_famine_factory_output = 0.20 }
+		add_dynamic_modifier = { modifier = BUL_imperial_famine_dm_7 }
 	}
 	force_update_dynamic_modifier = yes
 }
@@ -252,6 +297,14 @@ BUL_upgrade_famine_tier_effect = {
 
 # ==================== 4. 帝国军队现状（七级：1~3负面，4正常，5~7正面） ====================
 BUL_apply_army_tier_values_effect = {
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_army_dm } } remove_dynamic_modifier = { modifier = BUL_imperial_army_dm } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_army_dm_1 } } remove_dynamic_modifier = { modifier = BUL_imperial_army_dm_1 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_army_dm_2 } } remove_dynamic_modifier = { modifier = BUL_imperial_army_dm_2 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_army_dm_3 } } remove_dynamic_modifier = { modifier = BUL_imperial_army_dm_3 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_army_dm_4 } } remove_dynamic_modifier = { modifier = BUL_imperial_army_dm_4 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_army_dm_5 } } remove_dynamic_modifier = { modifier = BUL_imperial_army_dm_5 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_army_dm_6 } } remove_dynamic_modifier = { modifier = BUL_imperial_army_dm_6 } }
+	if = { limit = { has_dynamic_modifier = { modifier = BUL_imperial_army_dm_7 } } remove_dynamic_modifier = { modifier = BUL_imperial_army_dm_7 } }
 	if = {
 		limit = { check_variable = { BUL_army_tier = 1 } }
 		set_variable = { BUL_army_war_support = -0.15 }
@@ -259,6 +312,7 @@ BUL_apply_army_tier_values_effect = {
 		set_variable = { BUL_army_attack = -0.15 }
 		set_variable = { BUL_army_defence = -0.15 }
 		set_variable = { BUL_army_xp_gain = -0.30 }
+		add_dynamic_modifier = { modifier = BUL_imperial_army_dm_1 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_army_tier = 2 } }
@@ -267,6 +321,7 @@ BUL_apply_army_tier_values_effect = {
 		set_variable = { BUL_army_attack = -0.10 }
 		set_variable = { BUL_army_defence = -0.10 }
 		set_variable = { BUL_army_xp_gain = -0.20 }
+		add_dynamic_modifier = { modifier = BUL_imperial_army_dm_2 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_army_tier = 3 } }
@@ -275,6 +330,7 @@ BUL_apply_army_tier_values_effect = {
 		set_variable = { BUL_army_attack = -0.05 }
 		set_variable = { BUL_army_defence = -0.05 }
 		set_variable = { BUL_army_xp_gain = -0.10 }
+		add_dynamic_modifier = { modifier = BUL_imperial_army_dm_3 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_army_tier = 4 } }
@@ -283,6 +339,7 @@ BUL_apply_army_tier_values_effect = {
 		set_variable = { BUL_army_attack = 0 }
 		set_variable = { BUL_army_defence = 0 }
 		set_variable = { BUL_army_xp_gain = 0 }
+		add_dynamic_modifier = { modifier = BUL_imperial_army_dm_4 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_army_tier = 5 } }
@@ -291,6 +348,7 @@ BUL_apply_army_tier_values_effect = {
 		set_variable = { BUL_army_attack = 0.05 }
 		set_variable = { BUL_army_defence = 0.05 }
 		set_variable = { BUL_army_xp_gain = 0.10 }
+		add_dynamic_modifier = { modifier = BUL_imperial_army_dm_5 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_army_tier = 6 } }
@@ -299,6 +357,7 @@ BUL_apply_army_tier_values_effect = {
 		set_variable = { BUL_army_attack = 0.10 }
 		set_variable = { BUL_army_defence = 0.10 }
 		set_variable = { BUL_army_xp_gain = 0.20 }
+		add_dynamic_modifier = { modifier = BUL_imperial_army_dm_6 }
 	}
 	else = {
 		set_variable = { BUL_army_war_support = 0.20 }
@@ -306,6 +365,7 @@ BUL_apply_army_tier_values_effect = {
 		set_variable = { BUL_army_attack = 0.15 }
 		set_variable = { BUL_army_defence = 0.15 }
 		set_variable = { BUL_army_xp_gain = 0.30 }
+		add_dynamic_modifier = { modifier = BUL_imperial_army_dm_7 }
 	}
 	force_update_dynamic_modifier = yes
 }

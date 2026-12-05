@@ -2,15 +2,27 @@ guiTypes = {
 	# ==================== 右下角浮动入口按钮：米娅的日记（位于袭击行动上方） ====================
 	containerWindowType = {
 		name = "BUL_mia_diary_btn_window"
-		position = { x = -196 y = -348 }
-		size = { width = 184 height = 64 }
+		position = { x = -196 y = -362 }
+		size = { width = 184 height = 78 }
 		Orientation = LOWER_RIGHT
 		moveable = yes
 		click_to_front = yes
 
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_transparent"
+		}
+
+		iconType = {
+			name = "mia_diary_drag_bar"
+			spriteType = "GFX_BUL_mia_diary_drag_bar"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+
 		buttonType = {
 			name = "btn_toggle_mia_diary"
-			position = { x = 0 y = 0 }
+			position = { x = 0 y = 14 }
 			quadTextureSprite = "GFX_BUL_mia_diary_btn"
 			pdx_tooltip = "BUL_mia_diary_btn_tt"
 			clicksound = click_default
@@ -18,7 +30,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "mia_diary_btn_title"
-			position = { x = 58 y = 12 }
+			position = { x = 58 y = 26 }
 			font = "hoi_18mbs"
 			text = "BUL_mia_diary_title"
 			maxWidth = 116
@@ -29,7 +41,7 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "mia_diary_btn_sub"
-			position = { x = 58 y = 36 }
+			position = { x = 58 y = 50 }
 			font = "hoi_16mbs"
 			text = "BUL_mia_diary_btn_sub_loc"
 			maxWidth = 116
@@ -41,7 +53,7 @@ guiTypes = {
 		iconType = {
 			name = "mia_diary_alert_badge"
 			spriteType = "GFX_BUL_mia_diary_alert"
-			position = { x = 162 y = -4 }
+			position = { x = 162 y = 10 }
 			alwaystransparent = yes
 		}
 	}
@@ -57,6 +69,11 @@ guiTypes = {
 		click_to_front = yes
 		fade_time = 180
 		fade_type = linear
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_transparent"
+		}
 
 		# ---------- 第 0 页：封面与右侧简介 ----------
 		iconType = {

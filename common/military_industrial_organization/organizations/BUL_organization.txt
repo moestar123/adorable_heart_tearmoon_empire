@@ -1,0 +1,2 @@
+# Overridden by Tearmoon Empire submod: disable vanilla Bulgaria focus-locked MIOs.
+# Tearmoon uses Adorable Heart generic & special equipment MIOs instead.

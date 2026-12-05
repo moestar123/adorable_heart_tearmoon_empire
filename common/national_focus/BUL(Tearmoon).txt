@@ -160,7 +160,7 @@ focus_tree = {
 				}
 			}
 			add_dynamic_modifier = {
-				modifier = BUL_imperial_admin_dm
+				modifier = BUL_imperial_admin_dm_1
 			}
 		}
 	}
@@ -202,7 +202,7 @@ focus_tree = {
 				}
 			}
 			add_dynamic_modifier = {
-				modifier = BUL_imperial_economy_dm
+				modifier = BUL_imperial_economy_dm_1
 			}
 		}
 	}
@@ -242,7 +242,7 @@ focus_tree = {
 				}
 			}
 			add_dynamic_modifier = {
-				modifier = BUL_imperial_famine_dm
+				modifier = BUL_imperial_famine_dm_1
 			}
 		}
 	}
@@ -283,7 +283,7 @@ focus_tree = {
 				}
 			}
 			add_dynamic_modifier = {
-				modifier = BUL_imperial_army_dm
+				modifier = BUL_imperial_army_dm_1
 			}
 		}
 	}

@@ -824,6 +824,7 @@ focus_tree = {
 		ai_will_do = { factor = 60 }
 		completion_reward = {
 			BUL_upgrade_army_tier_effect = yes
+			add_manpower = 30000
 			army_experience = 50
 			add_war_support = 0.10
 			add_command_power = 30
