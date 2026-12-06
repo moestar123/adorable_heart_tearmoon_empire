@@ -136,6 +136,11 @@ recruit_character = BUL_elise_littstein
 recruit_character = BUL_rafina_orca_belluga
 recruit_character = BUL_chloe_forkroad
 recruit_character = BUL_graham
+recruit_character = BUL_abel_remno
+recruit_character = BUL_celo_scientist_land
+recruit_character = BUL_celo_scientist_air
+recruit_character = BUL_celo_scientist_naval
+recruit_character = BUL_celo_scientist_nuclear
 
 if = {
 	limit = { has_dlc = "Man the Guns" }

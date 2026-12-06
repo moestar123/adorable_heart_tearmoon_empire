@@ -286,6 +286,13 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
+			custom_effect_tooltip = BUL_pol_cut_royal_spend_event_tt
+			hidden_effect = {
+				country_event = {
+					id = BUL_tearmoon.33
+					hours = 1
+				}
+			}
 		}
 	}
 
@@ -548,6 +555,12 @@ focus_tree = {
 		prerequisite = {
 			focus = BUL_eco_rebuild_industry
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_eco_tech_need_adv1_tt
+				has_country_flag = BUL_academy_adv_1_done
+			}
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -567,6 +580,13 @@ focus_tree = {
 				bonus = 1.0
 				uses = 1
 				category = industry
+			}
+			custom_effect_tooltip = BUL_eco_tech_driven_event_tt
+			hidden_effect = {
+				country_event = {
+					id = BUL_tearmoon.34
+					hours = 1
+				}
 			}
 		}
 	}

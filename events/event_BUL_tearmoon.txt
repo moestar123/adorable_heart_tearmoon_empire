@@ -821,9 +821,9 @@ country_event = {
 	}
 }
 
-# --- 米娅的圣诺艾尔奇妙冒险 & 毕业事件 ---
+# --- 米娅的圣诺艾尔奇妙冒险 & 毕业/改革剧情事件 ---
 country_event = {
-	#开场截击（学院冒险第1章，解锁顾问锡安）
+	#开场截击（学院冒险第1章，1小时后触发后续事件「米娅皇女，居然是这样的人！」）
 	id = BUL_tearmoon.27
 	title = BUL_tearmoon.27.t
 	desc = BUL_tearmoon.27.d
@@ -834,9 +834,13 @@ country_event = {
 	option = {
 		name = BUL_tearmoon.27.a
 		ai_chance = { base = 100 }
-		add_political_power = 25
-		set_country_flag = BUL_unlock_advisor_sion
-		custom_effect_tooltip = BUL_unlock_advisor_sion_tt
+		custom_effect_tooltip = BUL_tearmoon_27_tt
+		hidden_effect = {
+			country_event = {
+				id = BUL_tearmoon.32
+				hours = 1
+			}
+		}
 	}
 }
 
@@ -856,6 +860,22 @@ country_event = {
 		set_country_flag = BUL_unlock_advisor_rafina
 		set_country_flag = BUL_unlock_chief_rafina
 		custom_effect_tooltip = BUL_unlock_advisor_rafina_tt
+	}
+}
+
+country_event = {
+	#舞伴大作战（学院冒险第3章占位，后续企划补完）
+	id = BUL_tearmoon.29
+	title = BUL_tearmoon.29.t
+	desc = BUL_tearmoon.29.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.29.a
+		ai_chance = { base = 100 }
+		add_political_power = 25
 	}
 }
 
@@ -889,5 +909,60 @@ country_event = {
 		name = BUL_tearmoon.31.a
 		ai_chance = { base = 100 }
 		add_political_power = 100
+	}
+}
+
+country_event = {
+	#米娅皇女，居然是这样的人！（开场截击后续：解锁蒂奥娜、莉奥拉顾问并立即聘用海军部长蒂奥娜）
+	id = BUL_tearmoon.32
+	title = BUL_tearmoon.32.t
+	desc = BUL_tearmoon.32.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.32.a
+		ai_chance = { base = 100 }
+		set_country_flag = BUL_unlock_advisor_tiona
+		set_country_flag = BUL_unlock_chief_tiona
+		set_country_flag = BUL_unlock_advisor_liora
+		activate_advisor = BUL_tiona_rudolvon_navy_chief
+		custom_effect_tooltip = BUL_tearmoon_32_tt
+	}
+}
+
+country_event = {
+	#辞旧迎新（国策「削减皇室支出/削减贵族开支」1小时后触发：PP+50、国库+100）
+	id = BUL_tearmoon.33
+	title = BUL_tearmoon.33.t
+	desc = BUL_tearmoon.33.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.33.a
+		ai_chance = { base = 100 }
+		add_political_power = 50
+		HCP_add_banknote_100 = yes
+	}
+}
+
+country_event = {
+	#登门拜访（国策「科技引领发展」1小时后触发：解锁政治顾问与四设施科学家赛罗·鲁道冯）
+	id = BUL_tearmoon.34
+	title = BUL_tearmoon.34.t
+	desc = BUL_tearmoon.34.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.34.a
+		ai_chance = { base = 100 }
+		set_country_flag = BUL_unlock_advisor_celo
+		set_country_flag = BUL_unlock_scientist_celo
+		custom_effect_tooltip = BUL_tearmoon_34_tt
 	}
 }

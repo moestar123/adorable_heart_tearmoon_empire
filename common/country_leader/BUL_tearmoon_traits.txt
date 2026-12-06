@@ -148,6 +148,16 @@ leader_traits = {
 		operative_slot = 1
 	}
 
+	# ⑫ 阿贝尔·莱姆诺：重振信心的骑士王族
+	BUL_reborn_knight_prince_trait = {
+		random = no
+		sprite = 13
+		stability_factor = 0.10
+		war_support_factor = 0.10
+		army_core_attack_factor = 0.15
+		army_core_defence_factor = 0.15
+	}
+
 	# ==================== 理论家特质 ====================
 	# 狄翁·阿拉亚：身经百战之人
 	BUL_battle_hardened_theorist_trait = {

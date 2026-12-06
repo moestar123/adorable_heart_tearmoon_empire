@@ -358,4 +358,127 @@ characters = {
 			}
 		}
 	}
+
+	BUL_abel_remno = {
+		name = BUL_abel_remno
+		portraits = {
+			civilian = {
+				large = GFX_ALB_abel_remno_general
+				small = GFX_BUL_abel_remno_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BUL_abel_remno_advisor
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_advisor_abel
+			}
+			traits = {
+				BUL_reborn_knight_prince_trait
+			}
+			ai_will_do = {
+				factor = 5
+			}
+		}
+	}
+
+	# ==================== 特殊工程四设施科学家：赛罗·鲁道冯（事件「登门拜访」解锁） ====================
+	BUL_celo_scientist_land = {
+		name = BUL_celo_rudolvon
+		portraits = {
+			army = {
+				large = GFX_BUL_celo_rudolvon
+				small = GFX_BUL_celo_rudolvon_small
+			}
+		}
+		scientist = {
+			traits = {
+				scientist_trait_armored_specialist
+				scientist_trait_fast_learner
+			}
+			skills = {
+				specialization_land = 2
+			}
+			visible = {
+				owner = {
+					has_country_flag = BUL_unlock_scientist_celo
+				}
+			}
+		}
+	}
+
+	BUL_celo_scientist_air = {
+		name = BUL_celo_rudolvon
+		portraits = {
+			army = {
+				large = GFX_BUL_celo_rudolvon
+				small = GFX_BUL_celo_rudolvon_small
+			}
+		}
+		scientist = {
+			traits = {
+				scientist_trait_electronics_specialist
+				scientist_trait_bright
+			}
+			skills = {
+				specialization_air = 2
+			}
+			visible = {
+				owner = {
+					has_country_flag = BUL_unlock_scientist_celo
+				}
+			}
+		}
+	}
+
+	BUL_celo_scientist_naval = {
+		name = BUL_celo_rudolvon
+		portraits = {
+			army = {
+				large = GFX_BUL_celo_rudolvon
+				small = GFX_BUL_celo_rudolvon_small
+			}
+		}
+		scientist = {
+			traits = {
+				scientist_trait_surface_ship_specialist
+				scientist_trait_gifted_engineer
+			}
+			skills = {
+				specialization_naval = 2
+			}
+			visible = {
+				owner = {
+					has_country_flag = BUL_unlock_scientist_celo
+				}
+			}
+		}
+	}
+
+	BUL_celo_scientist_nuclear = {
+		name = BUL_celo_rudolvon
+		portraits = {
+			army = {
+				large = GFX_BUL_celo_rudolvon
+				small = GFX_BUL_celo_rudolvon_small
+			}
+		}
+		scientist = {
+			traits = {
+				scientist_trait_nuclear_specialist
+				scientist_trait_brilliant_theorist
+			}
+			skills = {
+				specialization_nuclear = 2
+			}
+			visible = {
+				owner = {
+					has_country_flag = BUL_unlock_scientist_celo
+				}
+			}
+		}
+	}
 }

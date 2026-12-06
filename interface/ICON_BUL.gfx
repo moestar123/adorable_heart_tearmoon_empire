@@ -106,6 +106,10 @@ spriteTypes = {
 		name = "GFX_BUL_graham_small"
 		texturefile = "gfx/leaders/BUL/small/BUL_graham_small.png"
 	}
+	spriteType = {
+		name = "GFX_BUL_abel_remno_small"
+		texturefile = "gfx/leaders/BUL/small/BUL_abel_remno_small.png"
+	}
 
 	# ==================== BUL 迪阿姆帝国 开局欢迎界面右侧竖图 ====================
 	spriteType = {
