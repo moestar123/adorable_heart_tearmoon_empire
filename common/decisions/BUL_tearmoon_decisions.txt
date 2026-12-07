@@ -447,6 +447,7 @@ BUL_academy_category = {
 			NOT = { has_country_flag = BUL_academy_adv_cooldown }
 		}
 		remove_effect = {
+			set_country_flag = BUL_academy_adv_2_done
 			country_event = { id = BUL_tearmoon.28 }
 			set_variable = { BUL_academy_adventure_step = 3 }
 			set_country_flag = {
@@ -469,8 +470,32 @@ BUL_academy_category = {
 			NOT = { has_country_flag = BUL_academy_adv_cooldown }
 		}
 		remove_effect = {
+			set_country_flag = BUL_academy_adv_3_done
 			country_event = { id = BUL_tearmoon.29 }
 			set_variable = { BUL_academy_adventure_step = 4 }
+			set_country_flag = {
+				flag = BUL_academy_adv_cooldown
+				days = 30
+				value = 1
+			}
+		}
+		ai_will_do = { base = 40 }
+	}
+
+	BUL_academy_adv_4 = {
+		icon = generic_civil_support
+		days_remove = 7
+		fire_only_once = yes
+		visible = {
+			check_variable = { BUL_academy_adventure_step = 4 }
+		}
+		available = {
+			NOT = { has_country_flag = BUL_academy_adv_cooldown }
+		}
+		remove_effect = {
+			set_country_flag = BUL_academy_adv_4_done
+			country_event = { id = BUL_tearmoon.35 }
+			set_variable = { BUL_academy_adventure_step = 5 }
 			set_country_flag = {
 				flag = BUL_academy_adv_cooldown
 				days = 30

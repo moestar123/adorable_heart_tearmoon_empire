@@ -665,6 +665,13 @@ focus_tree = {
 				uses = 1
 				category = hospital_tech
 			}
+			custom_effect_tooltip = BUL_liv_contain_plague_event_tt
+			hidden_effect = {
+				country_event = {
+					id = BUL_tearmoon.37
+					hours = 1
+				}
+			}
 		}
 	}
 
@@ -792,6 +799,13 @@ focus_tree = {
 			add_political_power = -50
 			add_stability = 0.08
 			add_ideas = BUL_tearmoon_welfare_system_idea
+			custom_effect_tooltip = BUL_liv_social_security_event_tt
+			hidden_effect = {
+				country_event = {
+					id = BUL_tearmoon.38
+					hours = 1
+				}
+			}
 		}
 	}
 
@@ -872,6 +886,13 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
+			custom_effect_tooltip = BUL_mil_reorg_army_event_tt
+			hidden_effect = {
+				country_event = {
+					id = BUL_tearmoon.40
+					hours = 1
+				}
+			}
 		}
 	}
 
@@ -885,6 +906,12 @@ focus_tree = {
 		cost = 3
 		prerequisite = {
 			focus = BUL_mil_reorg_army
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_mil_intel_need_adv3_tt
+				has_country_flag = BUL_academy_adv_3_done
+			}
 		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -904,6 +931,13 @@ focus_tree = {
 				}
 			}
 			add_ideas = BUL_raven_intel_system_idea
+			custom_effect_tooltip = BUL_mil_cleanse_intel_event_tt
+			hidden_effect = {
+				country_event = {
+					id = BUL_tearmoon.41
+					hours = 1
+				}
+			}
 		}
 	}
 

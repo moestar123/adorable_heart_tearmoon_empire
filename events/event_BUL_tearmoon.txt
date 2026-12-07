@@ -845,7 +845,7 @@ country_event = {
 }
 
 country_event = {
-	#澡堂奇遇（学院冒险第2章，解锁拉菲娜政治顾问与空军部长）
+	#澡堂奇遇（学院冒险第2章，1小时后触发后续事件「她怎么在这里？！」）
 	id = BUL_tearmoon.28
 	title = BUL_tearmoon.28.t
 	desc = BUL_tearmoon.28.d
@@ -856,10 +856,13 @@ country_event = {
 	option = {
 		name = BUL_tearmoon.28.a
 		ai_chance = { base = 100 }
-		add_stability = 0.05
-		set_country_flag = BUL_unlock_advisor_rafina
-		set_country_flag = BUL_unlock_chief_rafina
-		custom_effect_tooltip = BUL_unlock_advisor_rafina_tt
+		custom_effect_tooltip = BUL_tearmoon_28_tt
+		hidden_effect = {
+			country_event = {
+				id = BUL_tearmoon.36
+				hours = 1
+			}
+		}
 	}
 }
 
@@ -964,5 +967,132 @@ country_event = {
 		set_country_flag = BUL_unlock_advisor_celo
 		set_country_flag = BUL_unlock_scientist_celo
 		custom_effect_tooltip = BUL_tearmoon_34_tt
+	}
+}
+
+country_event = {
+	#在灯光下起舞（学院冒险第4章占位，后续企划补完）
+	id = BUL_tearmoon.35
+	title = BUL_tearmoon.35.t
+	desc = BUL_tearmoon.35.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.35.a
+		ai_chance = { base = 100 }
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	#她怎么在这里？！（澡堂奇遇后续：解锁拉菲娜政治顾问，解锁并立刻聘用空军部长拉菲娜）
+	id = BUL_tearmoon.36
+	title = BUL_tearmoon.36.t
+	desc = BUL_tearmoon.36.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.36.a
+		ai_chance = { base = 100 }
+		set_country_flag = BUL_unlock_advisor_rafina
+		set_country_flag = BUL_unlock_chief_rafina
+		activate_advisor = BUL_rafina_orca_belluga_air_chief
+		custom_effect_tooltip = BUL_tearmoon_36_tt
+	}
+}
+
+country_event = {
+	#亲临现场（国策「遏制瘟疫蔓延」1小时后触发）
+	id = BUL_tearmoon.37
+	title = BUL_tearmoon.37.t
+	desc = BUL_tearmoon.37.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.37.a
+		ai_chance = { base = 100 }
+	}
+}
+
+country_event = {
+	#那个王子的故事（上）（国策「建立社保体系」触发，选择3小时后触发下篇）
+	id = BUL_tearmoon.38
+	title = BUL_tearmoon.38.t
+	desc = BUL_tearmoon.38.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.38.a
+		ai_chance = { base = 100 }
+		custom_effect_tooltip = BUL_tearmoon_38_tt
+		hidden_effect = {
+			country_event = {
+				id = BUL_tearmoon.39
+				hours = 3
+			}
+		}
+	}
+}
+
+country_event = {
+	#那个王子的故事（下）（PP+50，解锁政治顾问艾莉丝）
+	id = BUL_tearmoon.39
+	title = BUL_tearmoon.39.t
+	desc = BUL_tearmoon.39.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.39.a
+		ai_chance = { base = 100 }
+		add_political_power = 50
+		set_country_flag = BUL_unlock_advisor_elise
+		custom_effect_tooltip = BUL_unlock_advisor_elise_tt
+	}
+}
+
+country_event = {
+	#局促的会面（国策「重组帝国军队」1小时后触发：启用狄翁政治顾问/理论家/陆军部长并立刻聘用陆军部长）
+	id = BUL_tearmoon.40
+	title = BUL_tearmoon.40.t
+	desc = BUL_tearmoon.40.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.40.a
+		ai_chance = { base = 100 }
+		set_country_flag = BUL_unlock_advisor_dion
+		set_country_flag = BUL_unlock_theorist_dion
+		set_country_flag = BUL_unlock_chief_dion
+		activate_advisor = BUL_dion_alaia_army_chief
+		custom_effect_tooltip = BUL_tearmoon_40_tt
+	}
+}
+
+country_event = {
+	#覆灭（国策「整肃帝国情报系统」1小时后触发：解锁政治顾问葛雷亚姆）
+	id = BUL_tearmoon.41
+	title = BUL_tearmoon.41.t
+	desc = BUL_tearmoon.41.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.41.a
+		ai_chance = { base = 100 }
+		set_country_flag = BUL_unlock_advisor_graham
+		custom_effect_tooltip = BUL_unlock_advisor_graham_tt
 	}
 }
