@@ -1,10 +1,10 @@
-# 迪阿姆帝国物语 超事件音乐注册（临时复用萌心内置 Connect.ogg，待替换为迪阿姆 OP 高潮段 BUL_tearmoon_op_chorus.ogg）
+# 迪阿姆帝国物语 超事件音乐注册（上坂すみれ《ハッピーエンドプリンセス》高潮副歌段 35.25s）
 music = {
 	name = "super_event_9601"
-	file = "Connect.ogg"
+	file = "BUL_tearmoon_op_chorus.ogg"
 }
 
 music = {
 	name = "super_event_9602"
-	file = "Connect.ogg"
+	file = "BUL_tearmoon_op_chorus.ogg"
 }
