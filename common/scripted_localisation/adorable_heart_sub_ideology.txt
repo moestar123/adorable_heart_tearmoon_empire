@@ -823,6 +823,13 @@ defined_text = {
         }
         localization_key = tearmoon_constitutional_monarchy
     }
+    text = {
+        #迪阿姆式人民君主制
+        trigger = {
+            has_country_leader_ideology = tearmoon_peoples_monarchy
+        }
+        localization_key = tearmoon_peoples_monarchy
+    }
     #################基沃托斯子意识形态########################
     text = {
         #蓝-夏莱

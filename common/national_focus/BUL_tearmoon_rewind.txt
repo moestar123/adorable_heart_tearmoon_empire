@@ -385,6 +385,10 @@ focus_tree = {
 			BUL_upgrade_admin_tier_effect = yes
 			add_political_power = 120
 			add_stability = 0.10
+			custom_effect_tooltip = BUL_mia_diary_add_chapter_tt
+			hidden_effect = {
+				BUL_mia_diary_unlock_ch5_effect = yes
+			}
 		}
 	}
 
@@ -631,6 +635,10 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
+			custom_effect_tooltip = BUL_mia_diary_add_chapter_tt
+			hidden_effect = {
+				BUL_mia_diary_unlock_ch6_effect = yes
+			}
 		}
 	}
 
@@ -833,6 +841,10 @@ focus_tree = {
 			add_stability = 0.10
 			add_war_support = 0.10
 			add_ideas = BUL_grateful_people_idea
+			custom_effect_tooltip = BUL_mia_diary_add_chapter_tt
+			hidden_effect = {
+				BUL_mia_diary_unlock_ch7_effect = yes
+			}
 		}
 	}
 
@@ -1109,12 +1121,16 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
+			custom_effect_tooltip = BUL_mia_diary_add_chapter_tt
+			hidden_effect = {
+				BUL_mia_diary_unlock_ch8_effect = yes
+			}
 		}
 	}
 
 	# ==================== 六、四线大交汇终章（2个国策） ====================
 
-	# 终章1：迪阿姆，前进吧！（28天，四线全完 + 学院进度条满格）
+	# 终章1：迪阿姆，前进吧！（28天，四线全完，解锁第9篇日记）
 	focus = {
 		id = BUL_rewind_tearmoon_forward
 		icon = GFX_BUL_rewind_tearmoon_forward
@@ -1134,12 +1150,6 @@ focus_tree = {
 		prerequisite = {
 			focus = BUL_mil_reforge_sword
 		}
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = BUL_academy_thought_must_be_full_tt
-				has_country_flag = BUL_academy_thought_locked
-			}
-		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -1148,10 +1158,14 @@ focus_tree = {
 			add_political_power = 100
 			add_stability = 0.10
 			add_war_support = 0.10
+			custom_effect_tooltip = BUL_mia_diary_add_chapter_tt
+			hidden_effect = {
+				BUL_mia_diary_unlock_ch9_effect = yes
+			}
 		}
 	}
 
-	# 终章2：我所期待的明天（14天，解除时空迷雾 + 切换意识形态 + 进入二阶段预告）
+	# 终章2：我所期待的明日（14天，恢复帝国历+8年、解除时空迷雾、切换政体/立绘/特质/副领袖、触发再临新闻与超事件）
 	focus = {
 		id = BUL_rewind_expected_tomorrow
 		icon = GFX_BUL_rewind_expected_tomorrow
@@ -1162,26 +1176,56 @@ focus_tree = {
 		prerequisite = {
 			focus = BUL_rewind_tearmoon_forward
 		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_expected_tomorrow_need_adv_tt
+				has_country_flag = BUL_academy_adv_7_done
+			}
+			custom_trigger_tooltip = {
+				tooltip = BUL_expected_tomorrow_need_thought_tt
+				has_country_flag = BUL_academy_thought_locked
+			}
+			custom_trigger_tooltip = {
+				tooltip = BUL_expected_tomorrow_need_diary_tt
+				check_variable = { BUL_mia_diary_ch5_choice > 0 }
+				check_variable = { BUL_mia_diary_ch6_choice > 0 }
+				check_variable = { BUL_mia_diary_ch7_choice > 0 }
+				check_variable = { BUL_mia_diary_ch8_choice > 0 }
+				check_variable = { BUL_mia_diary_ch9_choice > 0 }
+			}
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
 		ai_will_do = { factor = 100 }
 		completion_reward = {
 			custom_effect_tooltip = BUL_rewind_expected_tomorrow_tt
-			remove_ideas = BUL_time_fog_idea
-			MAC = { remove_ideas = BUL_time_fog_idea }
-			ALB = { remove_ideas = BUL_time_fog_idea }
 			hidden_effect = {
+				set_country_flag = BUL_stage2_unlocked
+				# 1. 帝国历年份恢复正常（+8年）
+				add_to_variable = { BUL_era_year = 8 }
+				# 2. 移除三国「时空迷雾之中」
+				remove_ideas = BUL_time_fog_idea
+				MAC = { remove_ideas = BUL_time_fog_idea }
+				ALB = { remove_ideas = BUL_time_fog_idea }
+				# 3. 统一更换米娅二阶段阳台立绘
+				set_portraits = {
+					character = BUL_mia_luna_tearmoon
+					civilian = {
+						large = GFX_BUL_mia_luna_tearmoon_stage2
+					}
+				}
+				# 4. 按「米娅对帝国未来的思考」进度条切换政体、执政党、领袖特质与副领袖，并1小时后触发对应再临新闻与超事件
 				if = {
 					limit = { has_country_flag = BUL_academy_path_monarchical_socialism }
 					add_country_leader_role = {
 						character = BUL_mia_luna_tearmoon
 						promote_leader = yes
 						country_leader = {
-							desc = BUL_mia_luna_tearmoon_rewind_desc
-							ideology = Monarchical_socialism
+							desc = BUL_mia_luna_tearmoon_peoples_monarchy_desc
+							ideology = tearmoon_peoples_monarchy
 							traits = {
-								BUL_second_chance_princess_trait
+								BUL_peoples_princess_trait
 								BUL_clever_politician_trait
 								BUL_studying_princess_trait
 							}
@@ -1192,21 +1236,35 @@ focus_tree = {
 						ruling_party = communism
 						elections_allowed = no
 					}
+					set_party_name = {
+						ideology = communism
+						long_name = BUL_tearmoon_peoples_party_long
+						name = BUL_tearmoon_peoples_party
+					}
 					add_popularity = {
 						ideology = communism
 						popularity = 0.45
 					}
+					remove_ideas = {
+						BUL_regency_council_deputy
+						BUL_orderly_regency_council_deputy
+					}
+					add_ideas = BUL_renewed_imperial_soviet_deputy
+					set_variable = { deputy_country_leader_var = token:BUL_renewed_imperial_soviet_deputy }
+					news_event = {
+						id = BUL_tearmoon_news.4
+						hours = 1
+					}
 				}
-				else_if = {
-					limit = { has_country_flag = BUL_academy_path_constitutional_monarchy }
+				else = {
 					add_country_leader_role = {
 						character = BUL_mia_luna_tearmoon
 						promote_leader = yes
 						country_leader = {
-							desc = BUL_mia_luna_tearmoon_rewind_desc
+							desc = BUL_mia_luna_tearmoon_constitutional_desc
 							ideology = tearmoon_constitutional_monarchy
 							traits = {
-								BUL_second_chance_princess_trait
+								BUL_free_princess_trait
 								BUL_clever_politician_trait
 								BUL_studying_princess_trait
 							}
@@ -1217,14 +1275,25 @@ focus_tree = {
 						ruling_party = democratic
 						elections_allowed = no
 					}
+					set_party_name = {
+						ideology = democratic
+						long_name = BUL_tearmoon_constitutional_party_long
+						name = BUL_tearmoon_constitutional_party
+					}
 					add_popularity = {
 						ideology = democratic
 						popularity = 0.45
 					}
-				}
-				country_event = {
-					id = BUL_tearmoon.31
-					hours = 1
+					remove_ideas = {
+						BUL_regency_council_deputy
+						BUL_orderly_regency_council_deputy
+					}
+					add_ideas = BUL_renewed_imperial_parliament_deputy
+					set_variable = { deputy_country_leader_var = token:BUL_renewed_imperial_parliament_deputy }
+					news_event = {
+						id = BUL_tearmoon_news.3
+						hours = 1
+					}
 				}
 			}
 		}

@@ -649,3 +649,286 @@ BUL_sync_war_faith_dm_effect = {
 		}
 	}
 }
+
+# ==================== 8. 米娅的日记：九篇章动态解锁顺序映射与页码同步 ====================
+BUL_mia_diary_sync_cur_ch_effect = {
+	if = {
+		limit = { check_variable = { BUL_mia_diary_page = 1 } }
+		if = {
+			limit = { check_variable = { BUL_mia_diary_slot_1 > 0 } }
+			set_variable = { BUL_mia_diary_cur_ch = BUL_mia_diary_slot_1 }
+		}
+		else = {
+			set_variable = { BUL_mia_diary_cur_ch = 1 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_page = 2 } }
+		if = {
+			limit = { check_variable = { BUL_mia_diary_slot_2 > 0 } }
+			set_variable = { BUL_mia_diary_cur_ch = BUL_mia_diary_slot_2 }
+		}
+		else = {
+			set_variable = { BUL_mia_diary_cur_ch = 2 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_page = 3 } }
+		if = {
+			limit = { check_variable = { BUL_mia_diary_slot_3 > 0 } }
+			set_variable = { BUL_mia_diary_cur_ch = BUL_mia_diary_slot_3 }
+		}
+		else = {
+			set_variable = { BUL_mia_diary_cur_ch = 3 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_page = 4 } }
+		if = {
+			limit = { check_variable = { BUL_mia_diary_slot_4 > 0 } }
+			set_variable = { BUL_mia_diary_cur_ch = BUL_mia_diary_slot_4 }
+		}
+		else = {
+			set_variable = { BUL_mia_diary_cur_ch = 4 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_page = 5 } }
+		set_variable = { BUL_mia_diary_cur_ch = BUL_mia_diary_slot_5 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_page = 6 } }
+		set_variable = { BUL_mia_diary_cur_ch = BUL_mia_diary_slot_6 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_page = 7 } }
+		set_variable = { BUL_mia_diary_cur_ch = BUL_mia_diary_slot_7 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_page = 8 } }
+		set_variable = { BUL_mia_diary_cur_ch = BUL_mia_diary_slot_8 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_page = 9 } }
+		set_variable = { BUL_mia_diary_cur_ch = BUL_mia_diary_slot_9 }
+	}
+	else = {
+		set_variable = { BUL_mia_diary_cur_ch = 0 }
+	}
+}
+
+BUL_mia_diary_push_slot_effect = {
+	# 兼容旧存档：若前4篇已解锁但槽位未记录，自动补齐1~4槽位
+	if = {
+		limit = {
+			check_variable = { BUL_mia_diary_unlocked_count = 4 }
+			check_variable = { BUL_mia_diary_slot_1 = 0 }
+		}
+		set_variable = { BUL_mia_diary_slot_1 = 1 }
+		set_variable = { BUL_mia_diary_slot_2 = 2 }
+		set_variable = { BUL_mia_diary_slot_3 = 3 }
+		set_variable = { BUL_mia_diary_slot_4 = 4 }
+	}
+	add_to_variable = { BUL_mia_diary_unlocked_count = 1 }
+	if = {
+		limit = { check_variable = { BUL_mia_diary_unlocked_count = 1 } }
+		set_variable = { BUL_mia_diary_slot_1 = BUL_diary_unlock_id }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_unlocked_count = 2 } }
+		set_variable = { BUL_mia_diary_slot_2 = BUL_diary_unlock_id }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_unlocked_count = 3 } }
+		set_variable = { BUL_mia_diary_slot_3 = BUL_diary_unlock_id }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_unlocked_count = 4 } }
+		set_variable = { BUL_mia_diary_slot_4 = BUL_diary_unlock_id }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_unlocked_count = 5 } }
+		set_variable = { BUL_mia_diary_slot_5 = BUL_diary_unlock_id }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_unlocked_count = 6 } }
+		set_variable = { BUL_mia_diary_slot_6 = BUL_diary_unlock_id }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_unlocked_count = 7 } }
+		set_variable = { BUL_mia_diary_slot_7 = BUL_diary_unlock_id }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_unlocked_count = 8 } }
+		set_variable = { BUL_mia_diary_slot_8 = BUL_diary_unlock_id }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_unlocked_count = 9 } }
+		set_variable = { BUL_mia_diary_slot_9 = BUL_diary_unlock_id }
+	}
+	BUL_mia_diary_sync_cur_ch_effect = yes
+}
+
+BUL_mia_diary_unlock_ch1_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BUL_mia_diary_ch1_unlocked } }
+		set_country_flag = BUL_mia_diary_ch1_unlocked
+		set_variable = { BUL_diary_unlock_id = 1 }
+		BUL_mia_diary_push_slot_effect = yes
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			check_variable = { BUL_mia_diary_ch1_choice = 0 }
+		}
+		set_variable = { BUL_mia_diary_ch1_choice = 1 }
+		add_to_variable = { BUL_mia_diary_reflect_count = 1 }
+	}
+}
+
+BUL_mia_diary_unlock_ch2_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BUL_mia_diary_ch2_unlocked } }
+		set_country_flag = BUL_mia_diary_ch2_unlocked
+		set_variable = { BUL_diary_unlock_id = 2 }
+		BUL_mia_diary_push_slot_effect = yes
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			check_variable = { BUL_mia_diary_ch2_choice = 0 }
+		}
+		set_variable = { BUL_mia_diary_ch2_choice = 1 }
+		add_to_variable = { BUL_mia_diary_reflect_count = 1 }
+	}
+}
+
+BUL_mia_diary_unlock_ch3_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BUL_mia_diary_ch3_unlocked } }
+		set_country_flag = BUL_mia_diary_ch3_unlocked
+		set_variable = { BUL_diary_unlock_id = 3 }
+		BUL_mia_diary_push_slot_effect = yes
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			check_variable = { BUL_mia_diary_ch3_choice = 0 }
+		}
+		set_variable = { BUL_mia_diary_ch3_choice = 1 }
+		add_to_variable = { BUL_mia_diary_reflect_count = 1 }
+	}
+}
+
+BUL_mia_diary_unlock_ch4_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BUL_mia_diary_ch4_unlocked } }
+		set_country_flag = BUL_mia_diary_ch4_unlocked
+		set_variable = { BUL_diary_unlock_id = 4 }
+		BUL_mia_diary_push_slot_effect = yes
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			check_variable = { BUL_mia_diary_ch4_choice = 0 }
+		}
+		set_variable = { BUL_mia_diary_ch4_choice = 1 }
+		add_to_variable = { BUL_mia_diary_reflect_count = 1 }
+	}
+}
+
+BUL_mia_diary_unlock_ch5_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BUL_mia_diary_ch5_unlocked } }
+		set_country_flag = BUL_mia_diary_ch5_unlocked
+		set_variable = { BUL_diary_unlock_id = 5 }
+		BUL_mia_diary_push_slot_effect = yes
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			check_variable = { BUL_mia_diary_ch5_choice = 0 }
+		}
+		set_variable = { BUL_mia_diary_ch5_choice = 1 }
+		add_timed_idea = {
+			idea = BUL_diary_ch5_opt1_idea
+			days = 100
+		}
+	}
+}
+
+BUL_mia_diary_unlock_ch6_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BUL_mia_diary_ch6_unlocked } }
+		set_country_flag = BUL_mia_diary_ch6_unlocked
+		set_variable = { BUL_diary_unlock_id = 6 }
+		BUL_mia_diary_push_slot_effect = yes
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			check_variable = { BUL_mia_diary_ch6_choice = 0 }
+		}
+		set_variable = { BUL_mia_diary_ch6_choice = 1 }
+		add_timed_idea = {
+			idea = BUL_diary_ch6_opt1_idea
+			days = 100
+		}
+	}
+}
+
+BUL_mia_diary_unlock_ch7_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BUL_mia_diary_ch7_unlocked } }
+		set_country_flag = BUL_mia_diary_ch7_unlocked
+		set_variable = { BUL_diary_unlock_id = 7 }
+		BUL_mia_diary_push_slot_effect = yes
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			check_variable = { BUL_mia_diary_ch7_choice = 0 }
+		}
+		set_variable = { BUL_mia_diary_ch7_choice = 1 }
+		add_timed_idea = {
+			idea = BUL_diary_ch7_opt1_idea
+			days = 100
+		}
+	}
+}
+
+BUL_mia_diary_unlock_ch8_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BUL_mia_diary_ch8_unlocked } }
+		set_country_flag = BUL_mia_diary_ch8_unlocked
+		set_variable = { BUL_diary_unlock_id = 8 }
+		BUL_mia_diary_push_slot_effect = yes
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			check_variable = { BUL_mia_diary_ch8_choice = 0 }
+		}
+		set_variable = { BUL_mia_diary_ch8_choice = 1 }
+		add_timed_idea = {
+			idea = BUL_diary_ch8_opt1_idea
+			days = 100
+		}
+	}
+}
+
+BUL_mia_diary_unlock_ch9_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BUL_mia_diary_ch9_unlocked } }
+		set_country_flag = BUL_mia_diary_ch9_unlocked
+		set_variable = { BUL_diary_unlock_id = 9 }
+		BUL_mia_diary_push_slot_effect = yes
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			check_variable = { BUL_mia_diary_ch9_choice = 0 }
+		}
+		set_variable = { BUL_mia_diary_ch9_choice = 1 }
+	}
+}

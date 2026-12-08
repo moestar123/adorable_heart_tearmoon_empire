@@ -504,4 +504,68 @@ BUL_academy_category = {
 		}
 		ai_will_do = { base = 40 }
 	}
+
+	BUL_academy_adv_5 = {
+		icon = generic_civil_support
+		days_remove = 7
+		fire_only_once = yes
+		visible = {
+			check_variable = { BUL_academy_adventure_step = 5 }
+		}
+		available = {
+			NOT = { has_country_flag = BUL_academy_adv_cooldown }
+		}
+		remove_effect = {
+			set_country_flag = BUL_academy_adv_5_done
+			country_event = { id = BUL_tearmoon.43 }
+			set_variable = { BUL_academy_adventure_step = 6 }
+			set_country_flag = {
+				flag = BUL_academy_adv_cooldown
+				days = 30
+				value = 1
+			}
+		}
+		ai_will_do = { base = 40 }
+	}
+
+	BUL_academy_adv_6 = {
+		icon = generic_civil_support
+		days_remove = 7
+		fire_only_once = yes
+		visible = {
+			check_variable = { BUL_academy_adventure_step = 6 }
+		}
+		available = {
+			NOT = { has_country_flag = BUL_academy_adv_cooldown }
+		}
+		remove_effect = {
+			set_country_flag = BUL_academy_adv_6_done
+			country_event = { id = BUL_tearmoon.44 }
+			set_variable = { BUL_academy_adventure_step = 7 }
+			set_country_flag = {
+				flag = BUL_academy_adv_cooldown
+				days = 30
+				value = 1
+			}
+		}
+		ai_will_do = { base = 40 }
+	}
+
+	BUL_academy_adv_7 = {
+		icon = generic_civil_support
+		days_remove = 7
+		fire_only_once = yes
+		visible = {
+			check_variable = { BUL_academy_adventure_step = 7 }
+		}
+		available = {
+			NOT = { has_country_flag = BUL_academy_adv_cooldown }
+		}
+		remove_effect = {
+			set_country_flag = BUL_academy_adv_7_done
+			country_event = { id = BUL_tearmoon.45 }
+			set_variable = { BUL_academy_adventure_step = 8 }
+		}
+		ai_will_do = { base = 40 }
+	}
 }

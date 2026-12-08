@@ -265,28 +265,33 @@ defined_text = {
 	}
 }
 
+# --- 米娅的日记：总篇数上限（序章4篇，回溯一阶段扩展至9篇） ---
+defined_text = {
+	name = Get_BUL_diary_total_cap
+	text = {
+		trigger = { has_country_flag = BUL_tearmoon_rewind_route }
+		localization_key = BUL_mia_diary_cap_9
+	}
+	text = {
+		localization_key = BUL_mia_diary_cap_4
+	}
+}
+
 # --- 米娅的日记：浮动按钮副标题 ---
 defined_text = {
 	name = Get_BUL_diary_btn_sub
 	text = {
 		trigger = {
 			OR = {
-				AND = {
-					has_country_flag = BUL_mia_diary_ch1_unlocked
-					check_variable = { BUL_mia_diary_ch1_choice = 0 }
-				}
-				AND = {
-					has_country_flag = BUL_mia_diary_ch2_unlocked
-					check_variable = { BUL_mia_diary_ch2_choice = 0 }
-				}
-				AND = {
-					has_country_flag = BUL_mia_diary_ch3_unlocked
-					check_variable = { BUL_mia_diary_ch3_choice = 0 }
-				}
-				AND = {
-					has_country_flag = BUL_mia_diary_ch4_unlocked
-					check_variable = { BUL_mia_diary_ch4_choice = 0 }
-				}
+				AND = { has_country_flag = BUL_mia_diary_ch1_unlocked check_variable = { BUL_mia_diary_ch1_choice = 0 } }
+				AND = { has_country_flag = BUL_mia_diary_ch2_unlocked check_variable = { BUL_mia_diary_ch2_choice = 0 } }
+				AND = { has_country_flag = BUL_mia_diary_ch3_unlocked check_variable = { BUL_mia_diary_ch3_choice = 0 } }
+				AND = { has_country_flag = BUL_mia_diary_ch4_unlocked check_variable = { BUL_mia_diary_ch4_choice = 0 } }
+				AND = { has_country_flag = BUL_mia_diary_ch5_unlocked check_variable = { BUL_mia_diary_ch5_choice = 0 } }
+				AND = { has_country_flag = BUL_mia_diary_ch6_unlocked check_variable = { BUL_mia_diary_ch6_choice = 0 } }
+				AND = { has_country_flag = BUL_mia_diary_ch7_unlocked check_variable = { BUL_mia_diary_ch7_choice = 0 } }
+				AND = { has_country_flag = BUL_mia_diary_ch8_unlocked check_variable = { BUL_mia_diary_ch8_choice = 0 } }
+				AND = { has_country_flag = BUL_mia_diary_ch9_unlocked check_variable = { BUL_mia_diary_ch9_choice = 0 } }
 			}
 		}
 		localization_key = BUL_mia_diary_btn_sub_new
@@ -303,49 +308,31 @@ defined_text = {
 # --- 米娅的日记：当前页标题 ---
 defined_text = {
 	name = Get_BUL_diary_chapter_title
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 1 } }
-		localization_key = BUL_mia_diary_ch1_title
-	}
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 2 } }
-		localization_key = BUL_mia_diary_ch2_title
-	}
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 3 } }
-		localization_key = BUL_mia_diary_ch3_title
-	}
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 4 } }
-		localization_key = BUL_mia_diary_ch4_title
-	}
-	text = {
-		localization_key = BUL_mia_diary_title
-	}
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 1 } } localization_key = BUL_mia_diary_ch1_title }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 2 } } localization_key = BUL_mia_diary_ch2_title }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 3 } } localization_key = BUL_mia_diary_ch3_title }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 4 } } localization_key = BUL_mia_diary_ch4_title }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 5 } } localization_key = BUL_mia_diary_ch5_title }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 6 } } localization_key = BUL_mia_diary_ch6_title }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 7 } } localization_key = BUL_mia_diary_ch7_title }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 8 } } localization_key = BUL_mia_diary_ch8_title }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 9 } } localization_key = BUL_mia_diary_ch9_title }
+	text = { localization_key = BUL_mia_diary_title }
 }
 
 # --- 米娅的日记：当前页正文 ---
 defined_text = {
 	name = Get_BUL_diary_chapter_body
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 1 } }
-		localization_key = BUL_mia_diary_ch1_body
-	}
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 2 } }
-		localization_key = BUL_mia_diary_ch2_body
-	}
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 3 } }
-		localization_key = BUL_mia_diary_ch3_body
-	}
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 4 } }
-		localization_key = BUL_mia_diary_ch4_body
-	}
-	text = {
-		localization_key = BUL_empty_text
-	}
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 1 } } localization_key = BUL_mia_diary_ch1_body }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 2 } } localization_key = BUL_mia_diary_ch2_body }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 3 } } localization_key = BUL_mia_diary_ch3_body }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 4 } } localization_key = BUL_mia_diary_ch4_body }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 5 } } localization_key = BUL_mia_diary_ch5_body }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 6 } } localization_key = BUL_mia_diary_ch6_body }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 7 } } localization_key = BUL_mia_diary_ch7_body }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 8 } } localization_key = BUL_mia_diary_ch8_body }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 9 } } localization_key = BUL_mia_diary_ch9_body }
+	text = { localization_key = BUL_empty_text }
 }
 
 # --- 米娅的日记：右侧页状态提示 ---
@@ -354,22 +341,15 @@ defined_text = {
 	text = {
 		trigger = {
 			OR = {
-				AND = {
-					check_variable = { BUL_mia_diary_page = 1 }
-					check_variable = { BUL_mia_diary_ch1_choice > 0 }
-				}
-				AND = {
-					check_variable = { BUL_mia_diary_page = 2 }
-					check_variable = { BUL_mia_diary_ch2_choice > 0 }
-				}
-				AND = {
-					check_variable = { BUL_mia_diary_page = 3 }
-					check_variable = { BUL_mia_diary_ch3_choice > 0 }
-				}
-				AND = {
-					check_variable = { BUL_mia_diary_page = 4 }
-					check_variable = { BUL_mia_diary_ch4_choice > 0 }
-				}
+				AND = { check_variable = { BUL_mia_diary_cur_ch = 1 } check_variable = { BUL_mia_diary_ch1_choice > 0 } }
+				AND = { check_variable = { BUL_mia_diary_cur_ch = 2 } check_variable = { BUL_mia_diary_ch2_choice > 0 } }
+				AND = { check_variable = { BUL_mia_diary_cur_ch = 3 } check_variable = { BUL_mia_diary_ch3_choice > 0 } }
+				AND = { check_variable = { BUL_mia_diary_cur_ch = 4 } check_variable = { BUL_mia_diary_ch4_choice > 0 } }
+				AND = { check_variable = { BUL_mia_diary_cur_ch = 5 } check_variable = { BUL_mia_diary_ch5_choice > 0 } }
+				AND = { check_variable = { BUL_mia_diary_cur_ch = 6 } check_variable = { BUL_mia_diary_ch6_choice > 0 } }
+				AND = { check_variable = { BUL_mia_diary_cur_ch = 7 } check_variable = { BUL_mia_diary_ch7_choice > 0 } }
+				AND = { check_variable = { BUL_mia_diary_cur_ch = 8 } check_variable = { BUL_mia_diary_ch8_choice > 0 } }
+				AND = { check_variable = { BUL_mia_diary_cur_ch = 9 } check_variable = { BUL_mia_diary_ch9_choice > 0 } }
 			}
 		}
 		localization_key = BUL_mia_diary_status_done
@@ -382,112 +362,72 @@ defined_text = {
 # --- 米娅的日记：选项① / 选项② ---
 defined_text = {
 	name = Get_BUL_diary_opt1
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 1 } }
-		localization_key = BUL_mia_diary_ch1_opt1
-	}
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 2 } }
-		localization_key = BUL_mia_diary_ch2_opt1
-	}
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 3 } }
-		localization_key = BUL_mia_diary_ch3_opt1
-	}
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 4 } }
-		localization_key = BUL_mia_diary_ch4_opt1
-	}
-	text = {
-		localization_key = BUL_mia_diary_ch1_opt1
-	}
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 1 } } localization_key = BUL_mia_diary_ch1_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 2 } } localization_key = BUL_mia_diary_ch2_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 3 } } localization_key = BUL_mia_diary_ch3_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 4 } } localization_key = BUL_mia_diary_ch4_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 5 } } localization_key = BUL_mia_diary_ch5_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 6 } } localization_key = BUL_mia_diary_ch6_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 7 } } localization_key = BUL_mia_diary_ch7_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 8 } } localization_key = BUL_mia_diary_ch8_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 9 } } localization_key = BUL_mia_diary_ch9_opt1 }
+	text = { localization_key = BUL_mia_diary_ch1_opt1 }
 }
 
 defined_text = {
 	name = Get_BUL_diary_opt2
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 1 } }
-		localization_key = BUL_mia_diary_ch1_opt2
-	}
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 2 } }
-		localization_key = BUL_mia_diary_ch2_opt2
-	}
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 3 } }
-		localization_key = BUL_mia_diary_ch3_opt2
-	}
-	text = {
-		trigger = { check_variable = { BUL_mia_diary_page = 4 } }
-		localization_key = BUL_mia_diary_ch4_opt2
-	}
-	text = {
-		localization_key = BUL_mia_diary_ch1_opt2
-	}
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 1 } } localization_key = BUL_mia_diary_ch1_opt2 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 2 } } localization_key = BUL_mia_diary_ch2_opt2 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 3 } } localization_key = BUL_mia_diary_ch3_opt2 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 4 } } localization_key = BUL_mia_diary_ch4_opt2 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 5 } } localization_key = BUL_mia_diary_ch5_opt2 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 6 } } localization_key = BUL_mia_diary_ch6_opt2 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 7 } } localization_key = BUL_mia_diary_ch7_opt2 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 8 } } localization_key = BUL_mia_diary_ch8_opt2 }
+	text = { localization_key = BUL_mia_diary_ch1_opt2 }
+}
+
+# --- 米娅的日记：选项① / 选项② 悬停效果提示 ---
+defined_text = {
+	name = Get_BUL_diary_choice1_tt
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 5 } } localization_key = BUL_mia_diary_ch5_opt1_tt }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 6 } } localization_key = BUL_mia_diary_ch6_opt1_tt }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 7 } } localization_key = BUL_mia_diary_ch7_opt1_tt }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 8 } } localization_key = BUL_mia_diary_ch8_opt1_tt }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 9 } } localization_key = BUL_mia_diary_ch9_opt1_tt }
+	text = { localization_key = BUL_mia_diary_choice_warn_tt }
+}
+
+defined_text = {
+	name = Get_BUL_diary_choice2_tt
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 5 } } localization_key = BUL_mia_diary_ch5_opt2_tt }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 6 } } localization_key = BUL_mia_diary_ch6_opt2_tt }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 7 } } localization_key = BUL_mia_diary_ch7_opt2_tt }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 8 } } localization_key = BUL_mia_diary_ch8_opt2_tt }
+	text = { localization_key = BUL_mia_diary_choice_warn_tt }
 }
 
 # --- 米娅的日记：已选锁定文本 ---
 defined_text = {
 	name = Get_BUL_diary_chosen_text
-	text = {
-		trigger = {
-			check_variable = { BUL_mia_diary_page = 1 }
-			check_variable = { BUL_mia_diary_ch1_choice = 1 }
-		}
-		localization_key = BUL_mia_diary_ch1_opt1
-	}
-	text = {
-		trigger = {
-			check_variable = { BUL_mia_diary_page = 1 }
-			check_variable = { BUL_mia_diary_ch1_choice = 2 }
-		}
-		localization_key = BUL_mia_diary_ch1_opt2
-	}
-	text = {
-		trigger = {
-			check_variable = { BUL_mia_diary_page = 2 }
-			check_variable = { BUL_mia_diary_ch2_choice = 1 }
-		}
-		localization_key = BUL_mia_diary_ch2_opt1
-	}
-	text = {
-		trigger = {
-			check_variable = { BUL_mia_diary_page = 2 }
-			check_variable = { BUL_mia_diary_ch2_choice = 2 }
-		}
-		localization_key = BUL_mia_diary_ch2_opt2
-	}
-	text = {
-		trigger = {
-			check_variable = { BUL_mia_diary_page = 3 }
-			check_variable = { BUL_mia_diary_ch3_choice = 1 }
-		}
-		localization_key = BUL_mia_diary_ch3_opt1
-	}
-	text = {
-		trigger = {
-			check_variable = { BUL_mia_diary_page = 3 }
-			check_variable = { BUL_mia_diary_ch3_choice = 2 }
-		}
-		localization_key = BUL_mia_diary_ch3_opt2
-	}
-	text = {
-		trigger = {
-			check_variable = { BUL_mia_diary_page = 4 }
-			check_variable = { BUL_mia_diary_ch4_choice = 1 }
-		}
-		localization_key = BUL_mia_diary_ch4_opt1
-	}
-	text = {
-		trigger = {
-			check_variable = { BUL_mia_diary_page = 4 }
-			check_variable = { BUL_mia_diary_ch4_choice = 2 }
-		}
-		localization_key = BUL_mia_diary_ch4_opt2
-	}
-	text = {
-		localization_key = BUL_mia_diary_status_done
-	}
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 1 } check_variable = { BUL_mia_diary_ch1_choice = 1 } } localization_key = BUL_mia_diary_ch1_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 1 } check_variable = { BUL_mia_diary_ch1_choice = 2 } } localization_key = BUL_mia_diary_ch1_opt2 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 2 } check_variable = { BUL_mia_diary_ch2_choice = 1 } } localization_key = BUL_mia_diary_ch2_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 2 } check_variable = { BUL_mia_diary_ch2_choice = 2 } } localization_key = BUL_mia_diary_ch2_opt2 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 3 } check_variable = { BUL_mia_diary_ch3_choice = 1 } } localization_key = BUL_mia_diary_ch3_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 3 } check_variable = { BUL_mia_diary_ch3_choice = 2 } } localization_key = BUL_mia_diary_ch3_opt2 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 4 } check_variable = { BUL_mia_diary_ch4_choice = 1 } } localization_key = BUL_mia_diary_ch4_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 4 } check_variable = { BUL_mia_diary_ch4_choice = 2 } } localization_key = BUL_mia_diary_ch4_opt2 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 5 } check_variable = { BUL_mia_diary_ch5_choice = 1 } } localization_key = BUL_mia_diary_ch5_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 5 } check_variable = { BUL_mia_diary_ch5_choice = 2 } } localization_key = BUL_mia_diary_ch5_opt2 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 6 } check_variable = { BUL_mia_diary_ch6_choice = 1 } } localization_key = BUL_mia_diary_ch6_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 6 } check_variable = { BUL_mia_diary_ch6_choice = 2 } } localization_key = BUL_mia_diary_ch6_opt2 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 7 } check_variable = { BUL_mia_diary_ch7_choice = 1 } } localization_key = BUL_mia_diary_ch7_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 7 } check_variable = { BUL_mia_diary_ch7_choice = 2 } } localization_key = BUL_mia_diary_ch7_opt2 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 8 } check_variable = { BUL_mia_diary_ch8_choice = 1 } } localization_key = BUL_mia_diary_ch8_opt1 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 8 } check_variable = { BUL_mia_diary_ch8_choice = 2 } } localization_key = BUL_mia_diary_ch8_opt2 }
+	text = { trigger = { check_variable = { BUL_mia_diary_cur_ch = 9 } check_variable = { BUL_mia_diary_ch9_choice = 1 } } localization_key = BUL_mia_diary_ch9_opt1 }
+	text = { localization_key = BUL_mia_diary_status_done }
 }
 
 # --- 上一页 / 返回封面 按钮标签 ---

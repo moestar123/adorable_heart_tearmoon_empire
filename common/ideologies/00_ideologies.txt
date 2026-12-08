@@ -143,6 +143,11 @@ ideologies = {
             Trailblaze_Leftism = {
                 can_be_randomly_selected = no
             }
+            #迪阿姆式人民君主制
+            tearmoon_peoples_monarchy = {
+                can_be_randomly_selected = no
+                color = { 240 120 120 }
+            }
         }
         dynamic_faction_names = {
             "FACTION_NAME_COMMUNIST_1"

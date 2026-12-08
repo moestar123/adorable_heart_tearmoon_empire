@@ -34,3 +34,45 @@ news_event = {
 		}
 	}
 }
+
+news_event = {
+	#迪阿姆帝国再临（君主立宪制路线）
+	id = BUL_tearmoon_news.3
+	title = BUL_tearmoon_news.3.t
+	desc = BUL_tearmoon_news.3.d
+	picture = GFX_news_event_BUL_tearmoon_returns
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = BUL_tearmoon_news.3.a
+		ai_chance = {
+			base = 100
+		}
+		hidden_effect = {
+			set_variable = { adorable_heart_super_event_var = 9601 }
+			adorable_heart_fire_super_event = yes
+		}
+	}
+}
+
+news_event = {
+	#迪阿姆帝国再临（人民君主制路线）
+	id = BUL_tearmoon_news.4
+	title = BUL_tearmoon_news.4.t
+	desc = BUL_tearmoon_news.4.d
+	picture = GFX_news_event_BUL_tearmoon_returns
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = BUL_tearmoon_news.4.a
+		ai_chance = {
+			base = 100
+		}
+		hidden_effect = {
+			set_variable = { adorable_heart_super_event_var = 9602 }
+			adorable_heart_fire_super_event = yes
+		}
+	}
+}

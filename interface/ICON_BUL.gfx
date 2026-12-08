@@ -464,6 +464,78 @@ spriteTypes = {
 		name = "GFX_news_event_BUL_radio_silence"
 		texturefile = "gfx/event_pictures/BUL/BUL_radio_silence_news.png"
 	}
+	spriteType = {
+		name = "GFX_news_event_BUL_tearmoon_returns"
+		texturefile = "gfx/event_pictures/BUL/BUL_tearmoon_returns_news.png"
+	}
+	spriteType = {
+		name = "GFX_super_event_9601"
+		texturefile = "gfx/superevent_pictures/super_event_BUL_tearmoon_return.png"
+	}
+	spriteType = {
+		name = "GFX_super_event_9602"
+		texturefile = "gfx/superevent_pictures/super_event_BUL_tearmoon_return.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_dungeon"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_dungeon.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_blood_diary"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_blood_diary.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_bedroom_wake"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_bedroom_wake.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_anne_palace"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_anne_palace.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_ludwig_office"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_ludwig_office.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_mia_palace"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_mia_palace.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_tiona_cry"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_tiona_cry.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_street_bully"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_street_bully.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_sion_garden"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_sion_garden.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_ball_invite"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_ball_invite.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_abel_closeup"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_abel_closeup.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_rafina_lib"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_rafina_lib.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_chloe_talk"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_chloe_talk.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_sword_duel"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_sword_duel.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_bright_future"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_bright_future.png"
+	}
 
 	# ==================== BUL 迪阿姆帝国 子意识形态图标 ====================
 	spriteType = {
@@ -471,18 +543,34 @@ spriteTypes = {
 		texturefile = "gfx/interface/ideologies/subideologies/Absolute_monarchy.dds"
 	}
 
-	# ==================== 米娅回溯一阶段新增立绘、副领袖与子意识形态 ====================
+	# ==================== 米娅回溯一阶段及二阶段新增立绘、副领袖与子意识形态 ====================
 	spriteType = {
 		name = "GFX_BUL_mia_luna_tearmoon_restart"
 		texturefile = "gfx/leaders/BUL/BUL_mia_luna_tearmoon_restart.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_luna_tearmoon_stage2"
+		texturefile = "gfx/leaders/BUL/BUL_mia_luna_tearmoon_stage2.png"
 	}
 	spriteType = {
 		name = "GFX_BUL_orderly_regency_council_deputy"
 		texturefile = "gfx/leaders/BUL/BUL_regency_council_deputy.png"
 	}
 	spriteType = {
+		name = "GFX_BUL_renewed_imperial_parliament_deputy"
+		texturefile = "gfx/leaders/BUL/BUL_regency_council_deputy.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_renewed_imperial_soviet_deputy"
+		texturefile = "gfx/leaders/BUL/BUL_regency_council_deputy.png"
+	}
+	spriteType = {
 		name = "GFX_ideology_tearmoon_constitutional_monarchy"
 		texturefile = "gfx/interface/ideologies/subideologies/conservatism.dds"
+	}
+	spriteType = {
+		name = "GFX_ideology_tearmoon_peoples_monarchy"
+		texturefile = "gfx/interface/ideologies/subideologies/Monarchical_socialism.dds"
 	}
 	# ==================== 新增民族精神与动态修正图标 ====================
 	spriteType = {

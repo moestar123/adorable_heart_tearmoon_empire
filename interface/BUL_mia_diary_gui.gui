@@ -178,12 +178,12 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 
-		# 两个可选抉择卡片（未抉择时显示）
+		# 两个可选抉择卡片（未抉择时显示；第9篇仅显示选项①）
 		buttonType = {
 			name = "btn_diary_choice_1"
 			position = { x = 522 y = 174 }
 			quadTextureSprite = "GFX_BUL_mia_diary_choice_btn"
-			pdx_tooltip = "BUL_mia_diary_choice_warn_tt"
+			pdx_tooltip = "BUL_mia_diary_choice_1_tt"
 			clicksound = click_default
 		}
 
@@ -202,7 +202,7 @@ guiTypes = {
 			name = "btn_diary_choice_2"
 			position = { x = 522 y = 326 }
 			quadTextureSprite = "GFX_BUL_mia_diary_choice_btn"
-			pdx_tooltip = "BUL_mia_diary_choice_warn_tt"
+			pdx_tooltip = "BUL_mia_diary_choice_2_tt"
 			clicksound = click_default
 		}
 
