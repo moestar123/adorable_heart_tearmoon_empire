@@ -76,7 +76,6 @@ focus_tree = {
 				}
 				country_event = {
 					id = BUL_tearmoon.2
-					hours = 3
 				}
 			}
 		}
@@ -315,7 +314,6 @@ focus_tree = {
 			hidden_effect = {
 				country_event = {
 					id = BUL_tearmoon.14
-					days = 3
 				}
 			}
 		}
@@ -354,7 +352,6 @@ focus_tree = {
 			hidden_effect = {
 				country_event = {
 					id = BUL_tearmoon.15
-					hours = 1
 				}
 			}
 		}

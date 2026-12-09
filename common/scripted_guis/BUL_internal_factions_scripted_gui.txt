@@ -1,0 +1,2 @@
+# Overridden by Tearmoon Empire submod: disable vanilla Bulgaria internal factions GUI.
+scripted_gui = {}

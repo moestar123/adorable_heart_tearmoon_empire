@@ -375,8 +375,10 @@ BUL_academy_category = {
 			NOT = { has_country_flag = BUL_academy_thought_locked }
 		}
 		available = {
-			NOT = { has_country_flag = BUL_academy_thought_busy }
-			NOT = { has_country_flag = BUL_academy_thought_locked }
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_thought_not_busy_tt
+				NOT = { has_country_flag = BUL_academy_thought_busy }
+			}
 		}
 		complete_effect = {
 			set_country_flag = BUL_academy_thought_busy
@@ -400,8 +402,10 @@ BUL_academy_category = {
 			NOT = { has_country_flag = BUL_academy_thought_locked }
 		}
 		available = {
-			NOT = { has_country_flag = BUL_academy_thought_busy }
-			NOT = { has_country_flag = BUL_academy_thought_locked }
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_thought_not_busy_tt
+				NOT = { has_country_flag = BUL_academy_thought_busy }
+			}
 		}
 		complete_effect = {
 			set_country_flag = BUL_academy_thought_busy
@@ -415,7 +419,7 @@ BUL_academy_category = {
 		ai_will_do = { base = 10 }
 	}
 
-	# ==================== 米娅的圣诺艾尔奇妙冒险（每个7天，执行后30天CD开启下一章） ====================
+	# ==================== 米娅的圣诺艾尔奇妙冒险（共8章，每个7天，执行后30天CD开启下一章） ====================
 	BUL_academy_adv_1 = {
 		icon = generic_civil_support
 		days_remove = 7
@@ -444,7 +448,10 @@ BUL_academy_category = {
 			check_variable = { BUL_academy_adventure_step = 2 }
 		}
 		available = {
-			NOT = { has_country_flag = BUL_academy_adv_cooldown }
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_adv_not_cd_tt
+				NOT = { has_country_flag = BUL_academy_adv_cooldown }
+			}
 		}
 		remove_effect = {
 			set_country_flag = BUL_academy_adv_2_done
@@ -467,7 +474,10 @@ BUL_academy_category = {
 			check_variable = { BUL_academy_adventure_step = 3 }
 		}
 		available = {
-			NOT = { has_country_flag = BUL_academy_adv_cooldown }
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_adv_not_cd_tt
+				NOT = { has_country_flag = BUL_academy_adv_cooldown }
+			}
 		}
 		remove_effect = {
 			set_country_flag = BUL_academy_adv_3_done
@@ -490,7 +500,10 @@ BUL_academy_category = {
 			check_variable = { BUL_academy_adventure_step = 4 }
 		}
 		available = {
-			NOT = { has_country_flag = BUL_academy_adv_cooldown }
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_adv_not_cd_tt
+				NOT = { has_country_flag = BUL_academy_adv_cooldown }
+			}
 		}
 		remove_effect = {
 			set_country_flag = BUL_academy_adv_4_done
@@ -513,7 +526,10 @@ BUL_academy_category = {
 			check_variable = { BUL_academy_adventure_step = 5 }
 		}
 		available = {
-			NOT = { has_country_flag = BUL_academy_adv_cooldown }
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_adv_not_cd_tt
+				NOT = { has_country_flag = BUL_academy_adv_cooldown }
+			}
 		}
 		remove_effect = {
 			set_country_flag = BUL_academy_adv_5_done
@@ -536,11 +552,14 @@ BUL_academy_category = {
 			check_variable = { BUL_academy_adventure_step = 6 }
 		}
 		available = {
-			NOT = { has_country_flag = BUL_academy_adv_cooldown }
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_adv_not_cd_tt
+				NOT = { has_country_flag = BUL_academy_adv_cooldown }
+			}
 		}
 		remove_effect = {
 			set_country_flag = BUL_academy_adv_6_done
-			country_event = { id = BUL_tearmoon.44 }
+			country_event = { id = BUL_tearmoon.48 }
 			set_variable = { BUL_academy_adventure_step = 7 }
 			set_country_flag = {
 				flag = BUL_academy_adv_cooldown
@@ -559,12 +578,41 @@ BUL_academy_category = {
 			check_variable = { BUL_academy_adventure_step = 7 }
 		}
 		available = {
-			NOT = { has_country_flag = BUL_academy_adv_cooldown }
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_adv_not_cd_tt
+				NOT = { has_country_flag = BUL_academy_adv_cooldown }
+			}
 		}
 		remove_effect = {
 			set_country_flag = BUL_academy_adv_7_done
-			country_event = { id = BUL_tearmoon.45 }
+			country_event = { id = BUL_tearmoon.44 }
 			set_variable = { BUL_academy_adventure_step = 8 }
+			set_country_flag = {
+				flag = BUL_academy_adv_cooldown
+				days = 30
+				value = 1
+			}
+		}
+		ai_will_do = { base = 40 }
+	}
+
+	BUL_academy_adv_8 = {
+		icon = generic_civil_support
+		days_remove = 7
+		fire_only_once = yes
+		visible = {
+			check_variable = { BUL_academy_adventure_step = 8 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_academy_adv_not_cd_tt
+				NOT = { has_country_flag = BUL_academy_adv_cooldown }
+			}
+		}
+		remove_effect = {
+			set_country_flag = BUL_academy_adv_8_done
+			country_event = { id = BUL_tearmoon.45 }
+			set_variable = { BUL_academy_adventure_step = 9 }
 		}
 		ai_will_do = { base = 40 }
 	}

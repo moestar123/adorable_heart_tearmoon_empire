@@ -1950,4 +1950,122 @@ spriteTypes = {
 		}
 		legacy_lazy_load = no
 	}
+
+	# ==================== 2026-12-09 新增立绘、舞会事件图与 25 枚专属精神/企业/MIO 图标 ====================
+	spriteType = {
+		name = "GFX_BUL_linsha_kleim"
+		texturefile = "gfx/leaders/BUL/BUL_linsha_kleim.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_linsha_kleim_small"
+		texturefile = "gfx/leaders/BUL/small/BUL_linsha_kleim_small.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_ball_abel_mia"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_ball_abel_mia.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_ball_sion_mia"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_ball_sion_mia.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_tearmoon_infantry_mio"
+		texturefile = "gfx/interface/ideas/BUL/BUL_tearmoon_infantry_mio.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_tearmoon_magic_mio"
+		texturefile = "gfx/interface/ideas/BUL/BUL_tearmoon_magic_mio.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_tearmoon_tank_mio"
+		texturefile = "gfx/interface/ideas/BUL/BUL_tearmoon_tank_mio.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_tearmoon_aircraft_mio"
+		texturefile = "gfx/interface/ideas/BUL/BUL_tearmoon_aircraft_mio.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_tearmoon_industry_corp"
+		texturefile = "gfx/interface/ideas/BUL/BUL_tearmoon_industry_corp.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_tearmoon_tech_union"
+		texturefile = "gfx/interface/ideas/BUL/BUL_tearmoon_tech_union.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_failed_state_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_failed_state_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_new_goldmoon_ministry_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_new_goldmoon_ministry_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_royal_austerity_timed_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_royal_austerity_timed_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_reform_press_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_reform_press_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_new_imperial_industry_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_new_imperial_industry_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_balkan_commerce_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_balkan_commerce_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_imperial_tech_academy_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_imperial_tech_academy_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_imperial_new_countryside_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_imperial_new_countryside_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_tearmoon_welfare_system_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_tearmoon_welfare_system_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_grateful_people_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_grateful_people_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_raven_intel_system_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_raven_intel_system_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_new_imperial_rank_system_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_new_imperial_rank_system_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_magic_armaments_corps_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_magic_armaments_corps_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_imperial_infantry_tactics_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_imperial_infantry_tactics_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_little_prussia_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_little_prussia_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_diary_ch5_opt1_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_diary_ch5_opt1_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_diary_ch6_opt1_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_diary_ch6_opt1_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_diary_ch7_opt1_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_diary_ch7_opt1_idea.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_diary_ch8_opt1_idea"
+		texturefile = "gfx/interface/ideas/BUL/BUL_diary_ch8_opt1_idea.png"
+	}
 }

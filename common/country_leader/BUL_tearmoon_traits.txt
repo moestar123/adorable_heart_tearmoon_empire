@@ -175,6 +175,15 @@ leader_traits = {
 		army_core_defence_factor = 0.15
 	}
 
+	# ⑬ 琳夏·克莱姆：社会主义鼓动者
+	BUL_socialist_agitator_trait = {
+		random = no
+		sprite = 13
+		communism_drift = 0.50
+		production_factory_max_efficiency_factor = 0.15
+		stability_factor = 0.10
+	}
+
 	# ==================== 理论家特质 ====================
 	# 狄翁·阿拉亚：身经百战之人
 	BUL_battle_hardened_theorist_trait = {

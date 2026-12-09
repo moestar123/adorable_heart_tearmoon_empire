@@ -1,0 +1,1 @@
+# Overridden by Tearmoon Empire submod: disable inherited BUL BoP.

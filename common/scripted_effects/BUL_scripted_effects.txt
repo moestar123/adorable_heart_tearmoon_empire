@@ -597,7 +597,6 @@ BUL_academy_advance_semester_effect = {
 		set_country_flag = BUL_academy_graduated
 		country_event = {
 			id = BUL_tearmoon.30
-			hours = 2
 		}
 	}
 }

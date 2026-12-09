@@ -325,7 +325,6 @@ country_event = {
 			}
 			news_event = {
 				id = BUL_tearmoon_news.1
-				hours = 1
 			}
 		}
 	}
@@ -588,7 +587,6 @@ country_event = {
 			# 7. 三小时后触发新闻事件「迪阿姆—马其顿地区陷入无线电静默状态」
 			news_event = {
 				id = BUL_tearmoon_news.2
-				hours = 3
 			}
 		}
 	}
@@ -789,7 +787,6 @@ country_event = {
 		hidden_effect = {
 			country_event = {
 				id = BUL_tearmoon.32
-				hours = 1
 			}
 		}
 	}
@@ -811,7 +808,6 @@ country_event = {
 		hidden_effect = {
 			country_event = {
 				id = BUL_tearmoon.36
-				hours = 1
 			}
 		}
 	}
@@ -833,7 +829,6 @@ country_event = {
 		hidden_effect = {
 			country_event = {
 				id = BUL_tearmoon.42
-				hours = 1
 			}
 		}
 	}
@@ -928,19 +923,23 @@ country_event = {
 }
 
 country_event = {
-	#在灯光下起舞（学院冒险第4章占位：解锁政治顾问锡安·索尔·桑克兰德）
+	#在灯光下起舞（学院冒险第4章：立刻触发「意外的重逢」）
 	id = BUL_tearmoon.35
 	title = BUL_tearmoon.35.t
 	desc = BUL_tearmoon.35.d
-	picture = GFX_report_event_BUL_ball_invite
+	picture = GFX_report_event_BUL_ball_abel_mia
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
 		name = BUL_tearmoon.35.a
 		ai_chance = { base = 100 }
-		set_country_flag = BUL_unlock_advisor_sion
-		custom_effect_tooltip = BUL_unlock_advisor_sion_tt
+		custom_effect_tooltip = BUL_tearmoon_35_tt
+		hidden_effect = {
+			country_event = {
+				id = BUL_tearmoon.46
+			}
+		}
 	}
 }
 
@@ -994,7 +993,6 @@ country_event = {
 		hidden_effect = {
 			country_event = {
 				id = BUL_tearmoon.39
-				hours = 3
 			}
 		}
 	}
@@ -1072,24 +1070,28 @@ country_event = {
 }
 
 country_event = {
-	#我要为你努力下去（学院冒险第5章占位：解锁政治顾问克萝耶·福克罗德）
+	#是...心动的感觉？（学院冒险第5章：阿贝尔王子来访，立刻触发「为了你，我一定会努力下去的！」）
 	id = BUL_tearmoon.43
 	title = BUL_tearmoon.43.t
 	desc = BUL_tearmoon.43.d
-	picture = GFX_report_event_BUL_chloe_talk
+	picture = GFX_report_event_BUL_abel_closeup
 	is_triggered_only = yes
 	fire_only_once = yes
 
 	option = {
 		name = BUL_tearmoon.43.a
 		ai_chance = { base = 100 }
-		set_country_flag = BUL_unlock_advisor_chloe
-		custom_effect_tooltip = BUL_unlock_advisor_chloe_tt
+		custom_effect_tooltip = BUL_tearmoon_43_tt
+		hidden_effect = {
+			country_event = {
+				id = BUL_tearmoon.47
+			}
+		}
 	}
 }
 
 country_event = {
-	#我可不会输给你！（学院冒险第6章占位：解锁政治顾问阿贝尔·莱姆诺）
+	#我可不会输给你！（学院冒险第7章：剑术大赛开赛，立刻触发「决意」）
 	id = BUL_tearmoon.44
 	title = BUL_tearmoon.44.t
 	desc = BUL_tearmoon.44.d
@@ -1100,13 +1102,17 @@ country_event = {
 	option = {
 		name = BUL_tearmoon.44.a
 		ai_chance = { base = 100 }
-		set_country_flag = BUL_unlock_advisor_abel
-		custom_effect_tooltip = BUL_unlock_advisor_abel_tt
+		custom_effect_tooltip = BUL_tearmoon_44_tt
+		hidden_effect = {
+			country_event = {
+				id = BUL_tearmoon.49
+			}
+		}
 	}
 }
 
 country_event = {
-	#我们共同书写的故事（学院冒险第7章占位）
+	#我们共同书写的故事（学院冒险第8章：赛后野餐会）
 	id = BUL_tearmoon.45
 	title = BUL_tearmoon.45.t
 	desc = BUL_tearmoon.45.d
@@ -1118,5 +1124,72 @@ country_event = {
 		name = BUL_tearmoon.45.a
 		ai_chance = { base = 100 }
 		add_political_power = 50
+	}
+}
+
+country_event = {
+	#意外的重逢（在灯光下起舞后续：解锁政治顾问锡安·索尔·桑克兰德）
+	id = BUL_tearmoon.46
+	title = BUL_tearmoon.46.t
+	desc = BUL_tearmoon.46.d
+	picture = GFX_report_event_BUL_ball_sion_mia
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.46.a
+		ai_chance = { base = 100 }
+		set_country_flag = BUL_unlock_advisor_sion
+		custom_effect_tooltip = BUL_unlock_advisor_sion_tt
+	}
+}
+
+country_event = {
+	#为了你，我一定会努力下去的！（阿贝尔王子来访后续：PP+100）
+	id = BUL_tearmoon.47
+	title = BUL_tearmoon.47.t
+	desc = BUL_tearmoon.47.d
+	picture = GFX_report_event_BUL_abel_closeup
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.47.a
+		ai_chance = { base = 100 }
+		add_political_power = 100
+	}
+}
+
+country_event = {
+	#米娅的厨房奇妙冒险（学院冒险第6章：为剑术大赛做准备，解锁政治顾问克萝耶·福克罗德）
+	id = BUL_tearmoon.48
+	title = BUL_tearmoon.48.t
+	desc = BUL_tearmoon.48.d
+	picture = GFX_report_event_BUL_chloe_talk
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.48.a
+		ai_chance = { base = 100 }
+		set_country_flag = BUL_unlock_advisor_chloe
+		custom_effect_tooltip = BUL_unlock_advisor_chloe_tt
+	}
+}
+
+country_event = {
+	#决意（剑术大赛开赛后续：解锁政治顾问阿贝尔·莱姆诺）
+	id = BUL_tearmoon.49
+	title = BUL_tearmoon.49.t
+	desc = BUL_tearmoon.49.d
+	picture = GFX_report_event_BUL_sword_duel
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = BUL_tearmoon.49.a
+		ai_chance = { base = 100 }
+		set_country_flag = BUL_unlock_advisor_abel
+		custom_effect_tooltip = BUL_unlock_advisor_abel_tt
 	}
 }

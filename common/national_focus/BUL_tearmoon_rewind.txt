@@ -35,7 +35,6 @@ focus_tree = {
 			hidden_effect = {
 				country_event = {
 					id = BUL_tearmoon.18
-					hours = 1
 				}
 			}
 		}
@@ -61,7 +60,6 @@ focus_tree = {
 			hidden_effect = {
 				country_event = {
 					id = BUL_tearmoon.19
-					hours = 1
 				}
 			}
 		}
@@ -93,7 +91,6 @@ focus_tree = {
 			hidden_effect = {
 				country_event = {
 					id = BUL_tearmoon.20
-					hours = 1
 				}
 			}
 		}
@@ -124,7 +121,6 @@ focus_tree = {
 			hidden_effect = {
 				country_event = {
 					id = BUL_tearmoon.21
-					hours = 1
 				}
 			}
 		}
@@ -199,7 +195,6 @@ focus_tree = {
 				}
 				country_event = {
 					id = BUL_tearmoon.22
-					hours = 1
 				}
 			}
 			mark_focus_tree_layout_dirty = yes
@@ -290,7 +285,6 @@ focus_tree = {
 			hidden_effect = {
 				country_event = {
 					id = BUL_tearmoon.33
-					hours = 1
 				}
 			}
 		}
@@ -589,13 +583,12 @@ focus_tree = {
 			hidden_effect = {
 				country_event = {
 					id = BUL_tearmoon.34
-					hours = 1
 				}
 			}
 		}
 	}
 
-	# 经济终章：重振帝国经济（35天，经济+1 冲刺至5级「蓬勃发展」+ 减债250 + 3民2军）
+	# 经济终章：重振帝国经济（35天，需先完成「终结行政瘫痪」，经济+1 冲刺至5级「蓬勃发展」+ 减债250 + 3民2军）
 	focus = {
 		id = BUL_eco_revive_economy
 		icon = GFX_BUL_eco_revive_economy
@@ -608,6 +601,9 @@ focus_tree = {
 		}
 		prerequisite = {
 			focus = BUL_eco_tech_driven
+		}
+		available = {
+			has_completed_focus = BUL_pol_end_paralysis
 		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -677,7 +673,6 @@ focus_tree = {
 			hidden_effect = {
 				country_event = {
 					id = BUL_tearmoon.37
-					hours = 1
 				}
 			}
 		}
@@ -811,13 +806,12 @@ focus_tree = {
 			hidden_effect = {
 				country_event = {
 					id = BUL_tearmoon.38
-					hours = 1
 				}
 			}
 		}
 	}
 
-	# 民生终章：感恩帝国人民（35天，民生+1 冲刺至5级「全面小康」+ 精神「万众一心」）
+	# 民生终章：感恩帝国人民（35天，需先完成「重振帝国经济」，民生+1 冲刺至5级「全面小康」+ 精神「万众一心」）
 	focus = {
 		id = BUL_liv_grateful_people
 		icon = GFX_BUL_liv_grateful_people
@@ -830,6 +824,9 @@ focus_tree = {
 		}
 		prerequisite = {
 			focus = BUL_liv_social_security
+		}
+		available = {
+			has_completed_focus = BUL_eco_revive_economy
 		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -902,7 +899,6 @@ focus_tree = {
 			hidden_effect = {
 				country_event = {
 					id = BUL_tearmoon.40
-					hours = 1
 				}
 			}
 		}
@@ -947,7 +943,6 @@ focus_tree = {
 			hidden_effect = {
 				country_event = {
 					id = BUL_tearmoon.41
-					hours = 1
 				}
 			}
 		}
@@ -1089,7 +1084,7 @@ focus_tree = {
 		}
 	}
 
-	# 军事终章：再铸帝国利剑（35天，军事+1 冲刺至5级「全面革新」+ 永久精神「巴尔干小普鲁士」+ 军工+3）
+	# 军事终章：再铸帝国利剑（35天，需先完成「感恩帝国人民」，军事+1 冲刺至5级「全面革新」+ 永久精神「巴尔干小普鲁士」+ 军工+3）
 	focus = {
 		id = BUL_mil_reforge_sword
 		icon = GFX_BUL_mil_reforge_sword
@@ -1102,6 +1097,9 @@ focus_tree = {
 		}
 		prerequisite = {
 			focus = BUL_mil_modern_tactics
+		}
+		available = {
+			has_completed_focus = BUL_liv_grateful_people
 		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
@@ -1179,7 +1177,7 @@ focus_tree = {
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = BUL_expected_tomorrow_need_adv_tt
-				has_country_flag = BUL_academy_adv_7_done
+				has_country_flag = BUL_academy_adv_8_done
 			}
 			custom_trigger_tooltip = {
 				tooltip = BUL_expected_tomorrow_need_thought_tt
@@ -1253,7 +1251,6 @@ focus_tree = {
 					set_variable = { deputy_country_leader_var = token:BUL_renewed_imperial_soviet_deputy }
 					news_event = {
 						id = BUL_tearmoon_news.4
-						hours = 1
 					}
 				}
 				else = {
@@ -1292,7 +1289,6 @@ focus_tree = {
 					set_variable = { deputy_country_leader_var = token:BUL_renewed_imperial_parliament_deputy }
 					news_event = {
 						id = BUL_tearmoon_news.3
-						hours = 1
 					}
 				}
 			}

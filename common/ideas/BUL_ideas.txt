@@ -47,7 +47,7 @@ ideas = {
 
 		# 失败之国（改革限时任务失败后的惩罚精神）
 		BUL_failed_state_idea = {
-			picture = BUL_dying_empire_idea
+			picture = BUL_failed_state_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -72,7 +72,7 @@ ideas = {
 		# ==================== 政治改革民族精神 ====================
 		# 新帝国金月省（全面改组摄政议会）
 		BUL_new_goldmoon_ministry_idea = {
-			picture = BUL_imperial_admin_dm
+			picture = BUL_new_goldmoon_ministry_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -86,7 +86,7 @@ ideas = {
 
 		# 皇室节俭新风（削减皇室支出，365天）
 		BUL_royal_austerity_timed_idea = {
-			picture = BUL_imperial_economy_dm
+			picture = BUL_royal_austerity_timed_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -98,7 +98,7 @@ ideas = {
 
 		# 帝国维新舆论（有限放开舆论限制）
 		BUL_reform_press_idea = {
-			picture = BUL_mia_studying_dm
+			picture = BUL_reform_press_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -113,7 +113,7 @@ ideas = {
 		# ==================== 经济改革民族精神 ====================
 		# 新帝国工业体系（重建帝国工业体系）
 		BUL_new_imperial_industry_idea = {
-			picture = BUL_imperial_economy_dm
+			picture = BUL_new_imperial_industry_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -128,7 +128,7 @@ ideas = {
 
 		# 巴尔干商道枢纽（恢复商业秩序）
 		BUL_balkan_commerce_idea = {
-			picture = BUL_imperial_economy_dm
+			picture = BUL_balkan_commerce_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -141,7 +141,7 @@ ideas = {
 
 		# 帝国科技振兴院（科技引领发展）
 		BUL_imperial_tech_academy_idea = {
-			picture = BUL_mia_studying_dm
+			picture = BUL_imperial_tech_academy_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -156,7 +156,7 @@ ideas = {
 		# ==================== 民生改革民族精神 ====================
 		# 帝国新农村（助力乡村振兴）
 		BUL_imperial_new_countryside_idea = {
-			picture = BUL_imperial_famine_dm
+			picture = BUL_imperial_new_countryside_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -169,7 +169,7 @@ ideas = {
 
 		# 迪阿姆福利体系（建立社保体系）
 		BUL_tearmoon_welfare_system_idea = {
-			picture = BUL_imperial_famine_dm
+			picture = BUL_tearmoon_welfare_system_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -183,7 +183,7 @@ ideas = {
 
 		# 万众一心（感恩帝国人民）
 		BUL_grateful_people_idea = {
-			picture = BUL_our_home_our_faith_dm
+			picture = BUL_grateful_people_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -197,7 +197,7 @@ ideas = {
 		# ==================== 军事改革民族精神 ====================
 		# 渡鸦体系（整肃帝国情报系统）
 		BUL_raven_intel_system_idea = {
-			picture = BUL_imperial_army_dm
+			picture = BUL_raven_intel_system_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -210,7 +210,7 @@ ideas = {
 
 		# 新帝国军衔制（革新贵族军衔制）
 		BUL_new_imperial_rank_system_idea = {
-			picture = BUL_imperial_army_dm
+			picture = BUL_new_imperial_rank_system_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -229,7 +229,7 @@ ideas = {
 
 		# 帝国灵装兵团（重视魔法兵装）
 		BUL_magic_armaments_corps_idea = {
-			picture = BUL_imperial_army_dm
+			picture = BUL_magic_armaments_corps_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -252,7 +252,7 @@ ideas = {
 
 		# 帝国步兵战术（学习现代战术）
 		BUL_imperial_infantry_tactics_idea = {
-			picture = BUL_imperial_army_dm
+			picture = BUL_imperial_infantry_tactics_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -268,7 +268,7 @@ ideas = {
 
 		# 巴尔干小普鲁士（再铸帝国利剑）
 		BUL_little_prussia_idea = {
-			picture = BUL_our_home_our_faith_dm
+			picture = BUL_little_prussia_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -286,7 +286,7 @@ ideas = {
 		# ==================== 米娅的日记第5~8篇 限时增益精神（各100天） ====================
 		# 第五篇选项①：行政效率进步
 		BUL_diary_ch5_opt1_idea = {
-			picture = BUL_imperial_admin_dm
+			picture = BUL_diary_ch5_opt1_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -299,7 +299,7 @@ ideas = {
 
 		# 第六篇选项①：蓬勃发展的帝国经济
 		BUL_diary_ch6_opt1_idea = {
-			picture = BUL_imperial_economy_dm
+			picture = BUL_diary_ch6_opt1_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -316,7 +316,7 @@ ideas = {
 
 		# 第七篇选项①：值得期待与奋斗的未来
 		BUL_diary_ch7_opt1_idea = {
-			picture = BUL_imperial_famine_dm
+			picture = BUL_diary_ch7_opt1_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -332,7 +332,7 @@ ideas = {
 
 		# 第八篇选项①：小小的幸福
 		BUL_diary_ch8_opt1_idea = {
-			picture = BUL_imperial_army_dm
+			picture = BUL_diary_ch8_opt1_idea
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
@@ -352,7 +352,7 @@ ideas = {
 	industrial_concern = {
 		# 迪阿姆实业：工业研究速度+15%，民用与军用工厂建设速度+10%
 		BUL_tearmoon_industry_corp = {
-			picture = generic_industrial_concern_1
+			picture = BUL_tearmoon_industry_corp
 			allowed = {
 				original_tag = BUL
 			}
@@ -372,7 +372,7 @@ ideas = {
 
 		# 迪阿姆技术联合：电子研究、合成资源研究和工业研究速度+10%
 		BUL_tearmoon_tech_union = {
-			picture = generic_electronics_concern_1
+			picture = BUL_tearmoon_tech_union
 			allowed = {
 				original_tag = BUL
 			}
