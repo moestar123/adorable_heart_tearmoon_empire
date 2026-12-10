@@ -20,10 +20,19 @@ characters = {
 	}
 
 	BUL_tiona_rudolvon_leader = {
-		name = MAC_tiona_rudolvon
+		name = BUL_tiona_rudolvon_leader
 		portraits = {
 			civilian = {
 				large = GFX_MAC_tiona_rudolvon_deputy
+				small = GFX_MAC_tiona_rudolvon_small
+			}
+			army = {
+				large = GFX_MAC_tiona_rudolvon_deputy
+				small = GFX_MAC_tiona_rudolvon_small
+			}
+			navy = {
+				large = GFX_MAC_tiona_rudolvon_deputy
+				small = GFX_MAC_tiona_rudolvon_small
 			}
 		}
 		country_leader = {
@@ -31,6 +40,45 @@ characters = {
 			ideology = liberalism
 			expire = "1965.1.1.1"
 			id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BUL_tiona_rudolvon_advisor
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_advisor_tiona
+			}
+			available = {
+				has_country_flag = BUL_unlock_advisor_tiona
+			}
+			traits = {
+				BUL_ambitious_doer_trait
+			}
+			ai_will_do = {
+				factor = 6
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = BUL_tiona_rudolvon_navy_chief
+			allowed = {
+				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_chief_tiona
+			}
+			available = {
+				has_country_flag = BUL_unlock_chief_tiona
+			}
+			cost = 100
+			traits = {
+				navy_chief_decisive_battle_2
+			}
+			ai_will_do = {
+				factor = 5
+			}
 		}
 	}
 
@@ -53,6 +101,12 @@ characters = {
 			idea_token = BUL_linsha_kleim_advisor
 			allowed = {
 				original_tag = BUL
+			}
+			visible = {
+				has_country_flag = BUL_unlock_advisor_linsha
+			}
+			available = {
+				has_country_flag = BUL_unlock_advisor_linsha
 			}
 			traits = {
 				BUL_socialist_agitator_trait

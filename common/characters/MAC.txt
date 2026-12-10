@@ -59,47 +59,6 @@ characters = {
 			planning_skill = 3
 			logistics_skill = 3
 		}
-		advisor = {
-			slot = political_advisor
-			idea_token = BUL_tiona_rudolvon_advisor
-			allowed = {
-				OR = {
-					original_tag = BUL
-					original_tag = MAC
-				}
-			}
-			visible = {
-				original_tag = BUL
-				has_country_flag = BUL_unlock_advisor_tiona
-			}
-			traits = {
-				BUL_ambitious_doer_trait
-			}
-			ai_will_do = {
-				factor = 6
-			}
-		}
-		advisor = {
-			slot = navy_chief
-			idea_token = BUL_tiona_rudolvon_navy_chief
-			allowed = {
-				OR = {
-					original_tag = BUL
-					original_tag = MAC
-				}
-			}
-			visible = {
-				original_tag = BUL
-				has_country_flag = BUL_unlock_chief_tiona
-			}
-			cost = 100
-			traits = {
-				navy_chief_decisive_battle_2
-			}
-			ai_will_do = {
-				factor = 5
-			}
-		}
 	}
 
 	MAC_keithwood = {

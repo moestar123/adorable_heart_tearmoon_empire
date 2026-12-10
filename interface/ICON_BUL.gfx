@@ -1961,6 +1961,18 @@ spriteTypes = {
 		texturefile = "gfx/leaders/BUL/small/BUL_linsha_kleim_small.png"
 	}
 	spriteType = {
+		name = "GFX_idea_BUL_tiona_rudolvon_advisor"
+		texturefile = "gfx/leaders/MAC/small/MAC_tiona_rudolvon_small.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_tiona_rudolvon_navy_chief"
+		texturefile = "gfx/leaders/MAC/small/MAC_tiona_rudolvon_small.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_linsha_kleim_advisor"
+		texturefile = "gfx/leaders/BUL/small/BUL_linsha_kleim_small.png"
+	}
+	spriteType = {
 		name = "GFX_report_event_BUL_ball_abel_mia"
 		texturefile = "gfx/event_pictures/BUL/BUL_event_ball_abel_mia.png"
 	}
