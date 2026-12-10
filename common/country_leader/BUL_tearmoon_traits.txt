@@ -135,17 +135,7 @@ leader_traits = {
 		}
 	}
 
-	# ⑨ 狄翁·阿拉亚：训练有素的军队指挥官
-	BUL_trained_army_commander_trait = {
-		random = no
-		sprite = 7
-		army_org_factor = 0.05
-		army_attack_factor = 0.10
-		army_speed_factor = 0.10
-		org_loss_when_moving = -0.05
-	}
-
-	# ⑩ 克萝耶·福克罗德：商会的代表
+	# ⑨ 克萝耶·福克罗德：商会的代表
 	BUL_merchant_guild_rep_trait = {
 		random = no
 		sprite = 10
@@ -155,7 +145,7 @@ leader_traits = {
 		consumer_goods_factor = 0.10
 	}
 
-	# ⑪ 葛雷亚姆：“渡鸦”之主
+	# ⑩ 葛雷亚姆：“渡鸦”之主
 	BUL_master_of_ravens_trait = {
 		random = no
 		sprite = 15
@@ -165,14 +155,15 @@ leader_traits = {
 		operative_slot = 1
 	}
 
-	# ⑫ 阿贝尔·莱姆诺：重振信心的骑士王族
+	# ⑪ 阿贝尔·莱姆诺：重振信心的骑士王族
 	BUL_reborn_knight_prince_trait = {
 		random = no
-		sprite = 13
-		stability_factor = 0.10
-		war_support_factor = 0.10
-		army_core_attack_factor = 0.15
-		army_core_defence_factor = 0.15
+		sprite = 7
+		war_support_factor = 0.05
+		army_org_factor = 0.05
+		army_attack_factor = 0.10
+		army_speed_factor = 0.10
+		org_loss_when_moving = -0.05
 	}
 
 	# ⑬ 琳夏·克莱姆：社会主义鼓动者

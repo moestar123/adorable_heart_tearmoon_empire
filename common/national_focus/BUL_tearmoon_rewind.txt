@@ -579,6 +579,78 @@ focus_tree = {
 				uses = 1
 				category = industry
 			}
+			if = {
+				limit = {
+					48 = {
+						is_fully_controlled_by = ROOT
+						air_facility < 1
+						land_facility < 1
+						naval_facility < 1
+						nuclear_facility < 1
+					}
+				}
+				48 = {
+					add_building_construction = {
+						type = land_facility
+						level = 1
+						instant_build = yes
+						province = { id = 949 }
+					}
+				}
+			}
+			else = {
+				random_core_state = {
+					limit = {
+						is_fully_controlled_by = ROOT
+						air_facility < 1
+						land_facility < 1
+						naval_facility < 1
+						nuclear_facility < 1
+					}
+					add_building_construction = {
+						type = land_facility
+						level = 1
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
+			if = {
+				limit = {
+					212 = {
+						is_fully_controlled_by = ROOT
+						air_facility < 1
+						land_facility < 1
+						naval_facility < 1
+						nuclear_facility < 1
+					}
+				}
+				212 = {
+					add_building_construction = {
+						type = air_facility
+						level = 1
+						instant_build = yes
+						province = { id = 6923 }
+					}
+				}
+			}
+			else = {
+				random_core_state = {
+					limit = {
+						is_fully_controlled_by = ROOT
+						air_facility < 1
+						land_facility < 1
+						naval_facility < 1
+						nuclear_facility < 1
+					}
+					add_building_construction = {
+						type = air_facility
+						level = 1
+						instant_build = yes
+						province = { all_provinces = yes }
+					}
+				}
+			}
 			custom_effect_tooltip = BUL_eco_tech_driven_event_tt
 			hidden_effect = {
 				country_event = {

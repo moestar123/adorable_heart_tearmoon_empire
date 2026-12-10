@@ -905,11 +905,11 @@ country_event = {
 }
 
 country_event = {
-	#登门拜访（国策「科技引领发展」1小时后触发：解锁政治顾问与四设施科学家赛罗·鲁道冯）
+	#登门拜访（国策「科技引领发展」完成后触发：解锁政治顾问与四设施科学家赛罗·鲁道冯）
 	id = BUL_tearmoon.34
 	title = BUL_tearmoon.34.t
 	desc = BUL_tearmoon.34.d
-	picture = GFX_report_event_BUL_chloe_talk
+	picture = GFX_report_event_BUL_mia_sweetmoon_flower
 	is_triggered_only = yes
 	fire_only_once = yes
 
@@ -1017,7 +1017,7 @@ country_event = {
 }
 
 country_event = {
-	#局促的会面（国策「重组帝国军队」1小时后触发：启用狄翁政治顾问/理论家/陆军部长并立刻聘用陆军部长）
+	#局促的会面（国策「重组帝国军队」完成后触发：启用狄翁理论家/陆军部长并立刻聘用陆军部长）
 	id = BUL_tearmoon.40
 	title = BUL_tearmoon.40.t
 	desc = BUL_tearmoon.40.d
@@ -1028,7 +1028,6 @@ country_event = {
 	option = {
 		name = BUL_tearmoon.40.a
 		ai_chance = { base = 100 }
-		set_country_flag = BUL_unlock_advisor_dion
 		set_country_flag = BUL_unlock_theorist_dion
 		set_country_flag = BUL_unlock_chief_dion
 		activate_advisor = BUL_dion_alaia_army_chief
@@ -1165,7 +1164,7 @@ country_event = {
 	id = BUL_tearmoon.48
 	title = BUL_tearmoon.48.t
 	desc = BUL_tearmoon.48.d
-	picture = GFX_report_event_BUL_chloe_talk
+	picture = GFX_report_event_BUL_mia_chloe_classroom
 	is_triggered_only = yes
 	fire_only_once = yes
 

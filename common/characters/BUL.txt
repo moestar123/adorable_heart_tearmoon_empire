@@ -140,22 +140,6 @@ characters = {
 			}
 		}
 		advisor = {
-			slot = political_advisor
-			idea_token = BUL_dion_alaia_political_advisor
-			allowed = {
-				original_tag = BUL
-			}
-			visible = {
-				has_country_flag = BUL_unlock_advisor_dion
-			}
-			traits = {
-				BUL_trained_army_commander_trait
-			}
-			ai_will_do = {
-				factor = 5
-			}
-		}
-		advisor = {
 			slot = army_chief
 			idea_token = BUL_dion_alaia_army_chief
 			allowed = {
