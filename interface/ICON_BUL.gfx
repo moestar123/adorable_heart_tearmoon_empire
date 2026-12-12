@@ -2092,4 +2092,201 @@ spriteTypes = {
 		name = "GFX_idea_BUL_diary_ch8_opt1_idea"
 		texturefile = "gfx/interface/ideas/BUL/BUL_diary_ch8_opt1_idea.png"
 	}
+
+	# ==================== 二阶段国策、民族精神与泛巴尔干经济协定图标 ====================
+	spriteType = {
+		name = "GFX_eco_Pan_Balkan_Economic_Pact_icon"
+		texturefile = "gfx/interface/gui/BUL/eco_Pan_Balkan_Economic_Pact_icon.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_pan_balkan_economic_pact"
+		texturefile = "gfx/interface/ideas/BUL/idea_BUL_pan_balkan_economic_pact.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_guardian_of_balkans"
+		texturefile = "gfx/interface/ideas/BUL/idea_BUL_guardian_of_balkans.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_reconstruction_bureau"
+		texturefile = "gfx/interface/ideas/BUL/idea_BUL_reconstruction_bureau.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_europe_rebuilder"
+		texturefile = "gfx/interface/ideas/BUL/idea_BUL_europe_rebuilder.png"
+	}
+
+	spriteType = {
+		name = "GFX_BUL_s2_peoples_empire"
+		texturefile = "gfx/interface/goals/BUL/BUL_s2_peoples_empire.png"
+	}
+	SpriteType = {
+		name = "GFX_BUL_s2_peoples_empire_shine"
+		texturefile = "gfx/interface/goals/BUL/BUL_s2_peoples_empire.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/BUL/BUL_s2_peoples_empire.png"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/BUL/BUL_s2_peoples_empire.png"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_BUL_s2_free_empire"
+		texturefile = "gfx/interface/goals/BUL/BUL_s2_free_empire.png"
+	}
+	SpriteType = {
+		name = "GFX_BUL_s2_free_empire_shine"
+		texturefile = "gfx/interface/goals/BUL/BUL_s2_free_empire.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/BUL/BUL_s2_free_empire.png"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/BUL/BUL_s2_free_empire.png"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_BUL_s2_guardian_of_balkans"
+		texturefile = "gfx/interface/goals/BUL/BUL_s2_guardian_of_balkans.png"
+	}
+	SpriteType = {
+		name = "GFX_BUL_s2_guardian_of_balkans_shine"
+		texturefile = "gfx/interface/goals/BUL/BUL_s2_guardian_of_balkans.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/BUL/BUL_s2_guardian_of_balkans.png"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/BUL/BUL_s2_guardian_of_balkans.png"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_BUL_s2_world_beyond"
+		texturefile = "gfx/interface/goals/BUL/BUL_s2_world_beyond.png"
+	}
+	SpriteType = {
+		name = "GFX_BUL_s2_world_beyond_shine"
+		texturefile = "gfx/interface/goals/BUL/BUL_s2_world_beyond.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/BUL/BUL_s2_world_beyond.png"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/BUL/BUL_s2_world_beyond.png"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+
+	spriteType = {
+		name = "GFX_BUL_s2_tur_strait"
+		texturefile = "gfx/interface/goals/BUL/BUL_s2_tur_strait.png"
+	}
+	SpriteType = {
+		name = "GFX_BUL_s2_tur_strait_shine"
+		texturefile = "gfx/interface/goals/BUL/BUL_s2_tur_strait.png"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/BUL/BUL_s2_tur_strait.png"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/BUL/BUL_s2_tur_strait.png"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
 }

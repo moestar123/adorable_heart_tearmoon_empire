@@ -25,3 +25,40 @@ BUL_academy_category = {
 		NOT = { has_country_flag = BUL_tearmoon_bad_end_collapsed }
 	}
 }
+
+BUL_stage2_next_leap_cat = {
+	icon = GFX_decision_category_generic_industry
+	priority = 205
+	allowed = {
+		original_tag = BUL
+	}
+	visible = {
+		has_country_flag = BUL_stage2_next_leap_unlocked
+	}
+}
+
+BUL_stage2_diplomacy_cat = {
+	icon = GFX_decision_category_generic_foreign_policy
+	priority = 200
+	allowed = {
+		original_tag = BUL
+	}
+	visible = {
+		OR = {
+			has_country_flag = BUL_s2_can_join_comintern
+			has_country_flag = BUL_s2_can_join_grail
+			has_country_flag = BUL_s2_pan_balkan_pact_created
+		}
+	}
+}
+
+BUL_anti_fascism_crusade_cat = {
+	icon = GFX_decision_category_border_conflicts
+	priority = 195
+	allowed = {
+		original_tag = BUL
+	}
+	visible = {
+		has_country_flag = BUL_s2_anti_fascism_crusade_unlocked
+	}
+}

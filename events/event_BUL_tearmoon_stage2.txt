@@ -1,0 +1,423 @@
+add_namespace = BUL_tearmoon_s2
+
+# 1. 千里之行，始于足下（红线「从现在开始！」立刻触发：+100pp，解锁政治顾问琳夏·克莱姆）
+country_event = {
+	id = BUL_tearmoon_s2.1
+	title = BUL_tearmoon_s2.1.t
+	desc = BUL_tearmoon_s2.1.d
+	picture = GFX_report_event_generic_rally_3
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.1.a
+		add_political_power = 100
+		custom_effect_tooltip = BUL_unlock_advisor_linsha_tt
+		set_country_flag = BUL_unlock_advisor_linsha
+	}
+}
+
+# 2. 迪阿姆帝国邀请罗马尼亚加入阵营（玩家100%接受，双方AI时50%接受）
+country_event = {
+	id = BUL_tearmoon_s2.2
+	title = BUL_tearmoon_s2.2.t
+	desc = BUL_tearmoon_s2.2.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.2.a
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 100
+				FROM = { is_ai = no }
+			}
+		}
+		FROM = {
+			if = {
+				limit = { is_faction_leader = yes }
+				add_to_faction = ROOT
+			}
+			country_event = { id = BUL_tearmoon_s2.12 }
+		}
+	}
+
+	option = {
+		name = BUL_tearmoon_s2.2.b
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 0
+				FROM = { is_ai = no }
+			}
+		}
+		FROM = {
+			set_country_flag = BUL_rom_refused_alliance
+			country_event = { id = BUL_tearmoon_s2.13 }
+		}
+	}
+}
+
+country_event = {
+	id = BUL_tearmoon_s2.12
+	title = BUL_tearmoon_s2.12.t
+	desc = BUL_tearmoon_s2.12.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.12.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = BUL_tearmoon_s2.13
+	title = BUL_tearmoon_s2.13.t
+	desc = BUL_tearmoon_s2.13.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.13.a
+	}
+}
+
+# 3. 迪阿姆帝国希望罗马尼亚归还多布罗加（772）（玩家100%接受，双方AI时75%接受）
+country_event = {
+	id = BUL_tearmoon_s2.3
+	title = BUL_tearmoon_s2.3.t
+	desc = BUL_tearmoon_s2.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.3.a
+		ai_chance = {
+			base = 75
+			modifier = {
+				factor = 100
+				FROM = { is_ai = no }
+			}
+		}
+		FROM = {
+			transfer_state = 772
+			country_event = { id = BUL_tearmoon_s2.14 }
+		}
+	}
+
+	option = {
+		name = BUL_tearmoon_s2.3.b
+		ai_chance = {
+			base = 25
+			modifier = {
+				factor = 0
+				FROM = { is_ai = no }
+			}
+		}
+		FROM = { country_event = { id = BUL_tearmoon_s2.15 } }
+	}
+}
+
+country_event = {
+	id = BUL_tearmoon_s2.14
+	title = BUL_tearmoon_s2.14.t
+	desc = BUL_tearmoon_s2.14.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.14.a
+	}
+}
+
+country_event = {
+	id = BUL_tearmoon_s2.15
+	title = BUL_tearmoon_s2.15.t
+	desc = BUL_tearmoon_s2.15.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.15.a
+	}
+}
+
+# 4. 迪阿姆帝国邀请土耳其加入阵营（玩家100%接受，双方AI时50%接受）
+country_event = {
+	id = BUL_tearmoon_s2.4
+	title = BUL_tearmoon_s2.4.t
+	desc = BUL_tearmoon_s2.4.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.4.a
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 100
+				FROM = { is_ai = no }
+			}
+		}
+		FROM = {
+			if = {
+				limit = { is_faction_leader = yes }
+				add_to_faction = ROOT
+			}
+			country_event = { id = BUL_tearmoon_s2.16 }
+		}
+	}
+
+	option = {
+		name = BUL_tearmoon_s2.4.b
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 0
+				FROM = { is_ai = no }
+			}
+		}
+		FROM = {
+			set_country_flag = BUL_tur_refused_alliance
+			country_event = { id = BUL_tearmoon_s2.17 }
+		}
+	}
+}
+
+country_event = {
+	id = BUL_tearmoon_s2.16
+	title = BUL_tearmoon_s2.16.t
+	desc = BUL_tearmoon_s2.16.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.16.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = BUL_tearmoon_s2.17
+	title = BUL_tearmoon_s2.17.t
+	desc = BUL_tearmoon_s2.17.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.17.a
+	}
+}
+
+# 5. 迪阿姆帝国希望土耳其归还阿德里安堡（341）（玩家100%接受，双方AI时75%接受）
+country_event = {
+	id = BUL_tearmoon_s2.5
+	title = BUL_tearmoon_s2.5.t
+	desc = BUL_tearmoon_s2.5.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.5.a
+		ai_chance = {
+			base = 75
+			modifier = {
+				factor = 100
+				FROM = { is_ai = no }
+			}
+		}
+		FROM = {
+			transfer_state = 341
+			country_event = { id = BUL_tearmoon_s2.18 }
+		}
+	}
+
+	option = {
+		name = BUL_tearmoon_s2.5.b
+		ai_chance = {
+			base = 25
+			modifier = {
+				factor = 0
+				FROM = { is_ai = no }
+			}
+		}
+		FROM = { country_event = { id = BUL_tearmoon_s2.19 } }
+	}
+}
+
+country_event = {
+	id = BUL_tearmoon_s2.18
+	title = BUL_tearmoon_s2.18.t
+	desc = BUL_tearmoon_s2.18.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.18.a
+	}
+}
+
+country_event = {
+	id = BUL_tearmoon_s2.19
+	title = BUL_tearmoon_s2.19.t
+	desc = BUL_tearmoon_s2.19.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.19.a
+	}
+}
+
+# 6. 迪阿姆请求加入第三国际（SOV）（玩家100%同意，否则75%）
+country_event = {
+	id = BUL_tearmoon_s2.6
+	title = BUL_tearmoon_s2.6.t
+	desc = BUL_tearmoon_s2.6.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.6.a
+		ai_chance = {
+			base = 75
+			modifier = {
+				factor = 100
+				FROM = { is_ai = no }
+			}
+		}
+		FROM = {
+			BUL_join_sov_faction_with_allies_effect = yes
+			country_event = { id = BUL_tearmoon_s2.26 }
+		}
+	}
+
+	option = {
+		name = BUL_tearmoon_s2.6.b
+		ai_chance = {
+			base = 25
+			modifier = {
+				factor = 0
+				FROM = { is_ai = no }
+			}
+		}
+		FROM = { country_event = { id = BUL_tearmoon_s2.27 } }
+	}
+}
+
+country_event = {
+	id = BUL_tearmoon_s2.26
+	title = BUL_tearmoon_s2.26.t
+	desc = BUL_tearmoon_s2.26.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.26.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = BUL_tearmoon_s2.27
+	title = BUL_tearmoon_s2.27.t
+	desc = BUL_tearmoon_s2.27.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.27.a
+	}
+}
+
+# 7. 迪阿姆请求加入圣杯同萌（ENG）（玩家100%同意，否则75%）
+country_event = {
+	id = BUL_tearmoon_s2.7
+	title = BUL_tearmoon_s2.7.t
+	desc = BUL_tearmoon_s2.7.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.7.a
+		ai_chance = {
+			base = 75
+			modifier = {
+				factor = 100
+				FROM = { is_ai = no }
+			}
+		}
+		FROM = {
+			BUL_join_eng_faction_with_allies_effect = yes
+			country_event = { id = BUL_tearmoon_s2.28 }
+		}
+	}
+
+	option = {
+		name = BUL_tearmoon_s2.7.b
+		ai_chance = {
+			base = 25
+			modifier = {
+				factor = 0
+				FROM = { is_ai = no }
+			}
+		}
+		FROM = { country_event = { id = BUL_tearmoon_s2.29 } }
+	}
+}
+
+country_event = {
+	id = BUL_tearmoon_s2.28
+	title = BUL_tearmoon_s2.28.t
+	desc = BUL_tearmoon_s2.28.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.28.a
+		add_political_power = 25
+	}
+}
+
+country_event = {
+	id = BUL_tearmoon_s2.29
+	title = BUL_tearmoon_s2.29.t
+	desc = BUL_tearmoon_s2.29.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.29.a
+	}
+}
+
+# 8. 邀请盟友加入泛巴尔干经济协定（AI必定接受）
+country_event = {
+	id = BUL_tearmoon_s2.8
+	title = BUL_tearmoon_s2.8.t
+	desc = BUL_tearmoon_s2.8.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.8.a
+		ai_chance = { base = 100 }
+		BUL_join_pan_balkan_economic_pact_effect = yes
+	}
+}
+
+# 20. 安心感（完成「希望长存」1天后触发，二阶段终章收束事件）
+country_event = {
+	id = BUL_tearmoon_s2.20
+	title = BUL_tearmoon_s2.20.t
+	desc = BUL_tearmoon_s2.20.d
+	picture = GFX_report_event_BUL_bright_future
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.20.a
+		add_political_power = 100
+		add_stability = 0.05
+	}
+}

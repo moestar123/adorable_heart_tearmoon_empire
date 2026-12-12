@@ -1321,6 +1321,10 @@ focus_tree = {
 					}
 					add_ideas = BUL_renewed_imperial_soviet_deputy
 					set_variable = { deputy_country_leader_var = token:BUL_renewed_imperial_soviet_deputy }
+					load_focus_tree = {
+						tree = BUL_tearmoon_stage2_red_tree
+						keep_completed = yes
+					}
 					news_event = {
 						id = BUL_tearmoon_news.4
 					}
@@ -1359,6 +1363,10 @@ focus_tree = {
 					}
 					add_ideas = BUL_renewed_imperial_parliament_deputy
 					set_variable = { deputy_country_leader_var = token:BUL_renewed_imperial_parliament_deputy }
+					load_focus_tree = {
+						tree = BUL_tearmoon_stage2_blue_tree
+						keep_completed = yes
+					}
 					news_event = {
 						id = BUL_tearmoon_news.3
 					}
@@ -1367,491 +1375,503 @@ focus_tree = {
 		}
 	}
 
-	# ==================== 七、一阶段独立战时国策树（8个国策，x = 32..36，互不卡前置，支持重复完成） ====================
+	shared_focus = BUL_war_flames_arrived
+}
 
-	# 战时1：战火已临（处于战争状态时由 on_daily_BUL 自动完成）
-	focus = {
-		id = BUL_war_flames_arrived
-		icon = GFX_BUL_war_flames_arrived
+# ==================== 七、一阶段独立战时国策树（8个国策，x = 32..36，互不卡前置，支持重复完成） ====================
+
+# 战时1：战火已临（处于战争状态时由 on_daily_BUL 自动完成）
+shared_focus = {
+	id = BUL_war_flames_arrived
+	icon = GFX_BUL_war_flames_arrived
+	x = 34
+	y = 0
+	allow_branch = {
+		NOT = { has_country_flag = BUL_stage2_wartime_hidden }
+	}
+	offset = {
 		x = 34
 		y = 0
-		cost = 1
-		available = {
-			OR = {
-				has_war = yes
-				any_allied_country = { has_war = yes }
-			}
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		ai_will_do = { factor = 100 }
-		completion_reward = {
-			add_war_support = 0.10
-			custom_effect_tooltip = BUL_war_flames_arrived_tt
-			hidden_effect = {
-				set_country_flag = BUL_war_faith_unlocked
-				BUL_sync_war_faith_dm_effect = yes
-			}
+		trigger = {
+			has_country_flag = BUL_stage2_unlocked
 		}
 	}
-
-	# 战时2左：紧急军需征调（14天，可重复完成5次）
-	focus = {
-		id = BUL_war_emergency_req
-		icon = GFX_BUL_war_emergency_req
-		x = -2
-		y = 1
-		relative_position_id = BUL_war_flames_arrived
-		cost = 2
-		prerequisite = {
-			focus = BUL_war_flames_arrived
-		}
-		available = {
-			OR = {
-				has_war = yes
-				any_allied_country = { has_war = yes }
-			}
-			custom_trigger_tooltip = {
-				tooltip = BUL_war_req_limit_tt
-				check_variable = { BUL_war_req_count < 5 }
-			}
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		ai_will_do = { factor = 90 }
-		completion_reward = {
-			add_war_support = 0.05
-			add_equipment_to_stockpile = {
-				type = infantry_equipment
-				amount = 1500
-				producer = BUL
-			}
-			add_equipment_to_stockpile = {
-				type = support_equipment
-				amount = 1000
-				producer = BUL
-			}
-			add_equipment_to_stockpile = {
-				type = artillery_equipment
-				amount = 500
-				producer = BUL
-			}
-			hidden_effect = {
-				add_to_variable = { BUL_war_req_count = 1 }
-				if = {
-					limit = { check_variable = { BUL_war_req_count < 5 } }
-					uncomplete_national_focus = {
-						focus = BUL_war_emergency_req
-						uncomplete_children = no
-						refund_political_power = no
-					}
-				}
-			}
+	cost = 1
+	available = {
+		OR = {
+			has_war = yes
+			any_allied_country = { has_war = yes }
 		}
 	}
-
-	# 战时2右：利用巴尔干天堑（14天，一次性在三国边境修建2~3级堡垒）
-	focus = {
-		id = BUL_war_balkan_fortress
-		icon = GFX_BUL_war_balkan_fortress
-		x = 2
-		y = 1
-		relative_position_id = BUL_war_flames_arrived
-		cost = 2
-		prerequisite = {
-			focus = BUL_war_flames_arrived
-		}
-		available = {
-			OR = {
-				has_war = yes
-				any_allied_country = { has_war = yes }
-			}
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		ai_will_do = { factor = 95 }
-		completion_reward = {
-			custom_effect_tooltip = BUL_war_balkan_fortress_tt
-			hidden_effect = {
-				every_owned_state = {
-					limit = { is_controlled_by = BUL }
-					add_building_construction = {
-						type = bunker
-						level = 2
-						instant_build = yes
-						province = {
-							all_provinces = yes
-							limit_to_border = yes
-						}
-					}
-				}
-				if = {
-					limit = { 48 = { is_controlled_by = BUL } }
-					48 = {
-						add_building_construction = {
-							type = bunker
-							level = 1
-							instant_build = yes
-							province = 949
-						}
-					}
-				}
-				if = {
-					limit = { MAC = { is_in_faction_with = BUL } }
-					MAC = {
-						every_owned_state = {
-							limit = { is_controlled_by = MAC }
-							add_building_construction = {
-								type = bunker
-								level = 3
-								instant_build = yes
-								province = {
-									all_provinces = yes
-									limit_to_border = yes
-								}
-							}
-						}
-					}
-				}
-				if = {
-					limit = { ALB = { is_in_faction_with = BUL } }
-					ALB = {
-						every_owned_state = {
-							limit = { is_controlled_by = ALB }
-							add_building_construction = {
-								type = bunker
-								level = 3
-								instant_build = yes
-								province = {
-									all_provinces = yes
-									limit_to_border = yes
-								}
-							}
-						}
-					}
-				}
-			}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 100 }
+	completion_reward = {
+		add_war_support = 0.10
+		custom_effect_tooltip = BUL_war_flames_arrived_tt
+		hidden_effect = {
+			set_country_flag = BUL_war_faith_unlocked
+			BUL_sync_war_faith_dm_effect = yes
 		}
 	}
+}
 
-	# 战时3左：动员帝国人民（14天，可重复完成3次：三国各刷4个七非正规步兵四炮师 + 追加抵抗与步兵防御）
-	focus = {
-		id = BUL_war_mobilize_people
-		icon = GFX_BUL_war_mobilize_people
-		x = -2
-		y = 2
-		relative_position_id = BUL_war_flames_arrived
-		cost = 2
-		prerequisite = {
-			focus = BUL_war_flames_arrived
+# 战时2左：紧急军需征调（14天，可重复完成5次）
+shared_focus = {
+	id = BUL_war_emergency_req
+	icon = GFX_BUL_war_emergency_req
+	x = -2
+	y = 1
+	relative_position_id = BUL_war_flames_arrived
+	cost = 2
+	prerequisite = {
+		focus = BUL_war_flames_arrived
+	}
+	available = {
+		OR = {
+			has_war = yes
+			any_allied_country = { has_war = yes }
 		}
-		available = {
-			OR = {
-				has_war = yes
-				any_allied_country = { has_war = yes }
-			}
-			custom_trigger_tooltip = {
-				tooltip = BUL_war_mob_limit_tt
-				check_variable = { BUL_war_mob_count < 3 }
-			}
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		ai_will_do = { factor = 95 }
-		completion_reward = {
-			add_manpower = 100000
-			custom_effect_tooltip = BUL_war_mobilize_people_tt
-			hidden_effect = {
-				add_to_variable = { BUL_war_resist_var = 0.10 }
-				add_to_variable = { BUL_war_inf_def_var = 0.05 }
-				BUL_sync_war_faith_dm_effect = yes
-
-				if = {
-					limit = { NOT = { has_template = "迪阿姆国民守备师" } }
-					division_template = {
-						name = "迪阿姆国民守备师"
-						regiments = {
-							irregular_infantry = { x = 0 y = 0 }
-							irregular_infantry = { x = 0 y = 1 }
-							irregular_infantry = { x = 0 y = 2 }
-							irregular_infantry = { x = 0 y = 3 }
-							irregular_infantry = { x = 1 y = 0 }
-							irregular_infantry = { x = 1 y = 1 }
-							irregular_infantry = { x = 1 y = 2 }
-							artillery_brigade = { x = 2 y = 0 }
-							artillery_brigade = { x = 2 y = 1 }
-							artillery_brigade = { x = 2 y = 2 }
-							artillery_brigade = { x = 2 y = 3 }
-						}
-					}
-				}
-				if = {
-					limit = { 48 = { is_controlled_by = BUL } }
-					48 = {
-						create_unit = { division = "name = \"帝国守备民兵师\" division_template = \"迪阿姆国民守备师\" start_experience_factor = 0.2" owner = BUL count = 4 }
-					}
-				}
-				if = {
-					limit = {
-						MAC = {
-							is_in_faction_with = BUL
-							controls_state = 106
-						}
-					}
-					MAC = {
-						if = {
-							limit = { NOT = { has_template = "桑克兰德守备师" } }
-							division_template = {
-								name = "桑克兰德守备师"
-								regiments = {
-									irregular_infantry = { x = 0 y = 0 }
-									irregular_infantry = { x = 0 y = 1 }
-									irregular_infantry = { x = 0 y = 2 }
-									irregular_infantry = { x = 0 y = 3 }
-									irregular_infantry = { x = 1 y = 0 }
-									irregular_infantry = { x = 1 y = 1 }
-									irregular_infantry = { x = 1 y = 2 }
-									artillery_brigade = { x = 2 y = 0 }
-									artillery_brigade = { x = 2 y = 1 }
-									artillery_brigade = { x = 2 y = 2 }
-									artillery_brigade = { x = 2 y = 3 }
-								}
-							}
-						}
-						106 = {
-							create_unit = { division = "name = \"桑克兰德国民守备师\" division_template = \"桑克兰德守备师\" start_experience_factor = 0.2" owner = MAC count = 4 }
-						}
-					}
-				}
-				if = {
-					limit = {
-						ALB = {
-							is_in_faction_with = BUL
-							controls_state = 44
-						}
-					}
-					ALB = {
-						if = {
-							limit = { NOT = { has_template = "莱姆诺守备师" } }
-							division_template = {
-								name = "莱姆诺守备师"
-								regiments = {
-									irregular_infantry = { x = 0 y = 0 }
-									irregular_infantry = { x = 0 y = 1 }
-									irregular_infantry = { x = 0 y = 2 }
-									irregular_infantry = { x = 0 y = 3 }
-									irregular_infantry = { x = 1 y = 0 }
-									irregular_infantry = { x = 1 y = 1 }
-									irregular_infantry = { x = 1 y = 2 }
-									artillery_brigade = { x = 2 y = 0 }
-									artillery_brigade = { x = 2 y = 1 }
-									artillery_brigade = { x = 2 y = 2 }
-									artillery_brigade = { x = 2 y = 3 }
-								}
-							}
-						}
-						44 = {
-							create_unit = { division = "name = \"莱姆诺国民守备师\" division_template = \"莱姆诺守备师\" start_experience_factor = 0.2" owner = ALB count = 4 }
-						}
-					}
-				}
-
-				add_to_variable = { BUL_war_mob_count = 1 }
-				if = {
-					limit = { check_variable = { BUL_war_mob_count < 3 } }
-					uncomplete_national_focus = {
-						focus = BUL_war_mobilize_people
-						uncomplete_children = no
-						refund_political_power = no
-					}
-				}
-			}
+		custom_trigger_tooltip = {
+			tooltip = BUL_war_req_limit_tt
+			check_variable = { BUL_war_req_count < 5 }
 		}
 	}
-
-	# 战时3右：协调帝国盟友（14天，可重复完成3次：陆军协同性+5%、增援率+5%）
-	focus = {
-		id = BUL_war_coord_allies
-		icon = GFX_BUL_war_coord_allies
-		x = 2
-		y = 2
-		relative_position_id = BUL_war_flames_arrived
-		cost = 2
-		prerequisite = {
-			focus = BUL_war_flames_arrived
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 90 }
+	completion_reward = {
+		add_war_support = 0.05
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = 1500
+			producer = BUL
 		}
-		available = {
-			OR = {
-				has_war = yes
-				any_allied_country = { has_war = yes }
-			}
-			custom_trigger_tooltip = {
-				tooltip = BUL_war_coord_limit_tt
-				check_variable = { BUL_war_coord_count < 3 }
-			}
+		add_equipment_to_stockpile = {
+			type = support_equipment
+			amount = 1000
+			producer = BUL
 		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		ai_will_do = { factor = 80 }
-		completion_reward = {
-			custom_effect_tooltip = BUL_war_coord_allies_tt
-			hidden_effect = {
-				add_to_variable = { BUL_war_coord_var = 0.05 }
-				add_to_variable = { BUL_war_reinforce_var = 0.05 }
-				BUL_sync_war_faith_dm_effect = yes
-				add_to_variable = { BUL_war_coord_count = 1 }
-				if = {
-					limit = { check_variable = { BUL_war_coord_count < 3 } }
-					uncomplete_national_focus = {
-						focus = BUL_war_coord_allies
-						uncomplete_children = no
-						refund_political_power = no
-					}
-				}
-			}
+		add_equipment_to_stockpile = {
+			type = artillery_equipment
+			amount = 500
+			producer = BUL
 		}
-	}
-
-	# 战时4左：绝不后退（14天，可重复完成3次：核心防御+10%）
-	focus = {
-		id = BUL_war_no_step_back
-		icon = GFX_BUL_war_no_step_back
-		x = -2
-		y = 3
-		relative_position_id = BUL_war_flames_arrived
-		cost = 2
-		prerequisite = {
-			focus = BUL_war_flames_arrived
-		}
-		available = {
-			OR = {
-				has_war = yes
-				any_allied_country = { has_war = yes }
-			}
-			custom_trigger_tooltip = {
-				tooltip = BUL_war_nostep_limit_tt
-				check_variable = { BUL_war_nostep_count < 3 }
-			}
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		ai_will_do = { factor = 85 }
-		completion_reward = {
-			custom_effect_tooltip = BUL_war_no_step_back_tt
-			hidden_effect = {
-				add_to_variable = { BUL_war_core_def_var = 0.10 }
-				BUL_sync_war_faith_dm_effect = yes
-				add_to_variable = { BUL_war_nostep_count = 1 }
-				if = {
-					limit = { check_variable = { BUL_war_nostep_count < 3 } }
-					uncomplete_national_focus = {
-						focus = BUL_war_no_step_back
-						uncomplete_children = no
-						refund_political_power = no
-					}
-				}
-			}
-		}
-	}
-
-	# 战时4右：誓死守护（14天，可重复完成3次：组织度+5%、组织度恢复+10%）
-	focus = {
-		id = BUL_war_defend_to_death
-		icon = GFX_BUL_war_defend_to_death
-		x = 2
-		y = 3
-		relative_position_id = BUL_war_flames_arrived
-		cost = 2
-		prerequisite = {
-			focus = BUL_war_flames_arrived
-		}
-		available = {
-			OR = {
-				has_war = yes
-				any_allied_country = { has_war = yes }
-			}
-			custom_trigger_tooltip = {
-				tooltip = BUL_war_defend_limit_tt
-				check_variable = { BUL_war_defend_count < 3 }
-			}
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		ai_will_do = { factor = 85 }
-		completion_reward = {
-			custom_effect_tooltip = BUL_war_defend_to_death_tt
-			hidden_effect = {
-				add_to_variable = { BUL_war_org_var = 0.05 }
-				add_to_variable = { BUL_war_org_regain_var = 0.10 }
-				BUL_sync_war_faith_dm_effect = yes
-				add_to_variable = { BUL_war_defend_count = 1 }
-				if = {
-					limit = { check_variable = { BUL_war_defend_count < 3 } }
-					uncomplete_national_focus = {
-						focus = BUL_war_defend_to_death
-						uncomplete_children = no
-						refund_political_power = no
-					}
-				}
-			}
-		}
-	}
-
-	# 战时终章：为了祖国，前进（7天，交战90天以上且控制索菲亚 → 无条件和平，完成后自动重置以备新战事！）
-	focus = {
-		id = BUL_war_for_the_motherland
-		icon = GFX_BUL_war_for_the_motherland
-		x = 0
-		y = 4
-		relative_position_id = BUL_war_flames_arrived
-		cost = 1
-		prerequisite = {
-			focus = BUL_war_flames_arrived
-		}
-		available = {
-			OR = {
-				has_war = yes
-				any_allied_country = { has_war = yes }
-			}
-			controls_province = 949
-			custom_trigger_tooltip = {
-				tooltip = BUL_war_90_days_tt
-				check_variable = { BUL_days_at_war > 89 }
-			}
-		}
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-		ai_will_do = { factor = 100 }
-		completion_reward = {
-			custom_effect_tooltip = BUL_war_for_the_motherland_tt
-			hidden_effect = {
-				every_enemy_country = {
-					limit = { has_war_with = ROOT }
-					white_peace = ROOT
-					if = {
-						limit = { has_war_with = MAC  MAC = { is_in_faction_with = ROOT } }
-						white_peace = MAC
-					}
-					if = {
-						limit = { has_war_with = ALB  ALB = { is_in_faction_with = ROOT } }
-						white_peace = ALB
-					}
-				}
-				set_variable = { BUL_days_at_war = 0 }
-				BUL_sync_war_faith_dm_effect = yes
+		hidden_effect = {
+			add_to_variable = { BUL_war_req_count = 1 }
+			if = {
+				limit = { check_variable = { BUL_war_req_count < 5 } }
 				uncomplete_national_focus = {
-					focus = BUL_war_for_the_motherland
+					focus = BUL_war_emergency_req
 					uncomplete_children = no
 					refund_political_power = no
 				}
+			}
+		}
+	}
+}
+
+# 战时2右：利用巴尔干天堑（14天，一次性在三国边境修建2~3级堡垒）
+shared_focus = {
+	id = BUL_war_balkan_fortress
+	icon = GFX_BUL_war_balkan_fortress
+	x = 2
+	y = 1
+	relative_position_id = BUL_war_flames_arrived
+	cost = 2
+	prerequisite = {
+		focus = BUL_war_flames_arrived
+	}
+	available = {
+		OR = {
+			has_war = yes
+			any_allied_country = { has_war = yes }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 95 }
+	completion_reward = {
+		custom_effect_tooltip = BUL_war_balkan_fortress_tt
+		hidden_effect = {
+			every_owned_state = {
+				limit = { is_controlled_by = BUL }
+				add_building_construction = {
+					type = bunker
+					level = 2
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_border = yes
+					}
+				}
+			}
+			if = {
+				limit = { 48 = { is_controlled_by = BUL } }
+				48 = {
+					add_building_construction = {
+						type = bunker
+						level = 1
+						instant_build = yes
+						province = 949
+					}
+				}
+			}
+			if = {
+				limit = { MAC = { is_in_faction_with = BUL } }
+				MAC = {
+					every_owned_state = {
+						limit = { is_controlled_by = MAC }
+						add_building_construction = {
+							type = bunker
+							level = 3
+							instant_build = yes
+							province = {
+								all_provinces = yes
+								limit_to_border = yes
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = { ALB = { is_in_faction_with = BUL } }
+				ALB = {
+					every_owned_state = {
+						limit = { is_controlled_by = ALB }
+						add_building_construction = {
+							type = bunker
+							level = 3
+							instant_build = yes
+							province = {
+								all_provinces = yes
+								limit_to_border = yes
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# 战时3左：动员帝国人民（14天，可重复完成3次：三国各刷4个七非正规步兵四炮师 + 追加抵抗与步兵防御）
+shared_focus = {
+	id = BUL_war_mobilize_people
+	icon = GFX_BUL_war_mobilize_people
+	x = -2
+	y = 2
+	relative_position_id = BUL_war_flames_arrived
+	cost = 2
+	prerequisite = {
+		focus = BUL_war_flames_arrived
+	}
+	available = {
+		OR = {
+			has_war = yes
+			any_allied_country = { has_war = yes }
+		}
+		custom_trigger_tooltip = {
+			tooltip = BUL_war_mob_limit_tt
+			check_variable = { BUL_war_mob_count < 3 }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 95 }
+	completion_reward = {
+		add_manpower = 100000
+		custom_effect_tooltip = BUL_war_mobilize_people_tt
+		hidden_effect = {
+			add_to_variable = { BUL_war_resist_var = 0.10 }
+			add_to_variable = { BUL_war_inf_def_var = 0.05 }
+			BUL_sync_war_faith_dm_effect = yes
+
+			if = {
+				limit = { NOT = { has_template = "迪阿姆国民守备师" } }
+				division_template = {
+					name = "迪阿姆国民守备师"
+					regiments = {
+						irregular_infantry = { x = 0 y = 0 }
+						irregular_infantry = { x = 0 y = 1 }
+						irregular_infantry = { x = 0 y = 2 }
+						irregular_infantry = { x = 0 y = 3 }
+						irregular_infantry = { x = 1 y = 0 }
+						irregular_infantry = { x = 1 y = 1 }
+						irregular_infantry = { x = 1 y = 2 }
+						artillery_brigade = { x = 2 y = 0 }
+						artillery_brigade = { x = 2 y = 1 }
+						artillery_brigade = { x = 2 y = 2 }
+						artillery_brigade = { x = 2 y = 3 }
+					}
+				}
+			}
+			if = {
+				limit = { 48 = { is_controlled_by = BUL } }
+				48 = {
+					create_unit = { division = "name = \"帝国守备民兵师\" division_template = \"迪阿姆国民守备师\" start_experience_factor = 0.2" owner = BUL count = 4 }
+				}
+			}
+			if = {
+				limit = {
+					MAC = {
+						is_in_faction_with = BUL
+						controls_state = 106
+					}
+				}
+				MAC = {
+					if = {
+						limit = { NOT = { has_template = "桑克兰德守备师" } }
+						division_template = {
+							name = "桑克兰德守备师"
+							regiments = {
+								irregular_infantry = { x = 0 y = 0 }
+								irregular_infantry = { x = 0 y = 1 }
+								irregular_infantry = { x = 0 y = 2 }
+								irregular_infantry = { x = 0 y = 3 }
+								irregular_infantry = { x = 1 y = 0 }
+								irregular_infantry = { x = 1 y = 1 }
+								irregular_infantry = { x = 1 y = 2 }
+								artillery_brigade = { x = 2 y = 0 }
+								artillery_brigade = { x = 2 y = 1 }
+								artillery_brigade = { x = 2 y = 2 }
+								artillery_brigade = { x = 2 y = 3 }
+							}
+						}
+					}
+					106 = {
+						create_unit = { division = "name = \"桑克兰德国民守备师\" division_template = \"桑克兰德守备师\" start_experience_factor = 0.2" owner = MAC count = 4 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					ALB = {
+						is_in_faction_with = BUL
+						controls_state = 44
+					}
+				}
+				ALB = {
+					if = {
+						limit = { NOT = { has_template = "莱姆诺守备师" } }
+						division_template = {
+							name = "莱姆诺守备师"
+							regiments = {
+								irregular_infantry = { x = 0 y = 0 }
+								irregular_infantry = { x = 0 y = 1 }
+								irregular_infantry = { x = 0 y = 2 }
+								irregular_infantry = { x = 0 y = 3 }
+								irregular_infantry = { x = 1 y = 0 }
+								irregular_infantry = { x = 1 y = 1 }
+								irregular_infantry = { x = 1 y = 2 }
+								artillery_brigade = { x = 2 y = 0 }
+								artillery_brigade = { x = 2 y = 1 }
+								artillery_brigade = { x = 2 y = 2 }
+								artillery_brigade = { x = 2 y = 3 }
+							}
+						}
+					}
+					44 = {
+						create_unit = { division = "name = \"莱姆诺国民守备师\" division_template = \"莱姆诺守备师\" start_experience_factor = 0.2" owner = ALB count = 4 }
+					}
+				}
+			}
+
+			add_to_variable = { BUL_war_mob_count = 1 }
+			if = {
+				limit = { check_variable = { BUL_war_mob_count < 3 } }
+				uncomplete_national_focus = {
+					focus = BUL_war_mobilize_people
+					uncomplete_children = no
+					refund_political_power = no
+				}
+			}
+		}
+	}
+}
+
+# 战时3右：协调帝国盟友（14天，可重复完成3次：陆军协同性+5%、增援率+5%）
+shared_focus = {
+	id = BUL_war_coord_allies
+	icon = GFX_BUL_war_coord_allies
+	x = 2
+	y = 2
+	relative_position_id = BUL_war_flames_arrived
+	cost = 2
+	prerequisite = {
+		focus = BUL_war_flames_arrived
+	}
+	available = {
+		OR = {
+			has_war = yes
+			any_allied_country = { has_war = yes }
+		}
+		custom_trigger_tooltip = {
+			tooltip = BUL_war_coord_limit_tt
+			check_variable = { BUL_war_coord_count < 3 }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		custom_effect_tooltip = BUL_war_coord_allies_tt
+		hidden_effect = {
+			add_to_variable = { BUL_war_coord_var = 0.05 }
+			add_to_variable = { BUL_war_reinforce_var = 0.05 }
+			BUL_sync_war_faith_dm_effect = yes
+			add_to_variable = { BUL_war_coord_count = 1 }
+			if = {
+				limit = { check_variable = { BUL_war_coord_count < 3 } }
+				uncomplete_national_focus = {
+					focus = BUL_war_coord_allies
+					uncomplete_children = no
+					refund_political_power = no
+				}
+			}
+		}
+	}
+}
+
+# 战时4左：绝不后退（14天，可重复完成3次：核心防御+10%）
+shared_focus = {
+	id = BUL_war_no_step_back
+	icon = GFX_BUL_war_no_step_back
+	x = -2
+	y = 3
+	relative_position_id = BUL_war_flames_arrived
+	cost = 2
+	prerequisite = {
+		focus = BUL_war_flames_arrived
+	}
+	available = {
+		OR = {
+			has_war = yes
+			any_allied_country = { has_war = yes }
+		}
+		custom_trigger_tooltip = {
+			tooltip = BUL_war_nostep_limit_tt
+			check_variable = { BUL_war_nostep_count < 3 }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		custom_effect_tooltip = BUL_war_no_step_back_tt
+		hidden_effect = {
+			add_to_variable = { BUL_war_core_def_var = 0.10 }
+			BUL_sync_war_faith_dm_effect = yes
+			add_to_variable = { BUL_war_nostep_count = 1 }
+			if = {
+				limit = { check_variable = { BUL_war_nostep_count < 3 } }
+				uncomplete_national_focus = {
+					focus = BUL_war_no_step_back
+					uncomplete_children = no
+					refund_political_power = no
+				}
+			}
+		}
+	}
+}
+
+# 战时4右：誓死守护（14天，可重复完成3次：组织度+5%、组织度恢复+10%）
+shared_focus = {
+	id = BUL_war_defend_to_death
+	icon = GFX_BUL_war_defend_to_death
+	x = 2
+	y = 3
+	relative_position_id = BUL_war_flames_arrived
+	cost = 2
+	prerequisite = {
+		focus = BUL_war_flames_arrived
+	}
+	available = {
+		OR = {
+			has_war = yes
+			any_allied_country = { has_war = yes }
+		}
+		custom_trigger_tooltip = {
+			tooltip = BUL_war_defend_limit_tt
+			check_variable = { BUL_war_defend_count < 3 }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		custom_effect_tooltip = BUL_war_defend_to_death_tt
+		hidden_effect = {
+			add_to_variable = { BUL_war_org_var = 0.05 }
+			add_to_variable = { BUL_war_org_regain_var = 0.10 }
+			BUL_sync_war_faith_dm_effect = yes
+			add_to_variable = { BUL_war_defend_count = 1 }
+			if = {
+				limit = { check_variable = { BUL_war_defend_count < 3 } }
+				uncomplete_national_focus = {
+					focus = BUL_war_defend_to_death
+					uncomplete_children = no
+					refund_political_power = no
+				}
+			}
+		}
+	}
+}
+
+# 战时终章：为了祖国，前进（7天，交战90天以上且控制索菲亚 → 无条件和平，完成后自动重置以备新战事！）
+shared_focus = {
+	id = BUL_war_for_the_motherland
+	icon = GFX_BUL_war_for_the_motherland
+	x = 0
+	y = 4
+	relative_position_id = BUL_war_flames_arrived
+	cost = 1
+	prerequisite = {
+		focus = BUL_war_flames_arrived
+	}
+	available = {
+		OR = {
+			has_war = yes
+			any_allied_country = { has_war = yes }
+		}
+		controls_province = 949
+		custom_trigger_tooltip = {
+			tooltip = BUL_war_90_days_tt
+			check_variable = { BUL_days_at_war > 89 }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 100 }
+	completion_reward = {
+		custom_effect_tooltip = BUL_war_for_the_motherland_tt
+		hidden_effect = {
+			every_enemy_country = {
+				limit = { has_war_with = ROOT }
+				white_peace = ROOT
+				if = {
+					limit = { has_war_with = MAC  MAC = { is_in_faction_with = ROOT } }
+					white_peace = MAC
+				}
+				if = {
+					limit = { has_war_with = ALB  ALB = { is_in_faction_with = ROOT } }
+					white_peace = ALB
+				}
+			}
+			set_variable = { BUL_days_at_war = 0 }
+			BUL_sync_war_faith_dm_effect = yes
+			uncomplete_national_focus = {
+				focus = BUL_war_for_the_motherland
+				uncomplete_children = no
+				refund_political_power = no
 			}
 		}
 	}

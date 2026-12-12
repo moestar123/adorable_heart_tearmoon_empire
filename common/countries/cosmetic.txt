@@ -1852,3 +1852,9 @@ BUL_tearmoon = {
     color = rgb { 168 126 42 }
     color_ui = rgb { 208 164 68 }
 }
+
+##迪阿姆人民帝国（绯红鎏金，区分于苏联正红与立宪暗金）
+BUL_tearmoon_peoples_empire = {
+    color = rgb { 190 54 62 }
+    color_ui = rgb { 226 88 94 }
+}

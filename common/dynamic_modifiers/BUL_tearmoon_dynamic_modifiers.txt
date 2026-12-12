@@ -75,6 +75,12 @@ BUL_imperial_admin_dm_7 = {
 	political_power_cost = BUL_admin_pp_cost
 	stability_factor = BUL_admin_stab_factor
 	drift_defence_factor = BUL_admin_drift_defence
+	# 二阶段「帝国的下一步跨越」DIY 特化词条（初始为 0，升级后显示）
+	compliance_growth = BUL_admin_diy_compliance
+	research_speed_factor = BUL_admin_diy_research
+	political_advisor_cost_factor = BUL_admin_diy_advisor_cost
+	trade_opinion_factor = BUL_admin_diy_trade
+	industrial_capacity_factory = BUL_admin_diy_factory
 }
 
 # -------------------- 2. 帝国经济情况（1~3级负面，4级正常，5~7级正面） --------------------
@@ -157,6 +163,9 @@ BUL_imperial_economy_dm_7 = {
 	production_speed_industrial_complex_factor = BUL_econ_civ_speed
 	production_speed_arms_factory_factor = BUL_econ_mil_speed
 	hcp_income_factor_monthly = BUL_econ_hcp_income
+	# 二阶段「帝国的下一步跨越」DIY 特化词条
+	production_speed_infrastructure_factor = BUL_econ_diy_infra_speed
+	local_resources_factor = BUL_econ_diy_resources
 }
 
 # -------------------- 3. 帝国人民现状（1~3级负面，4级正常，5~7级正面） --------------------
@@ -231,6 +240,11 @@ BUL_imperial_famine_dm_7 = {
 	production_factory_efficiency_gain_factor = BUL_famine_eff_gain
 	production_factory_max_efficiency_factor = BUL_famine_max_eff
 	industrial_capacity_factory = BUL_famine_factory_output
+	# 二阶段「帝国的下一步跨越」DIY 特化词条
+	conscription_factor = BUL_famine_diy_conscription
+	stability_factor = BUL_famine_diy_stab
+	line_change_production_efficiency_factor = BUL_famine_diy_retention
+	research_speed_factor = BUL_famine_diy_research
 }
 
 # -------------------- 4. 帝国军队现状（1~3级负面，4级正常，5~7级正面） --------------------
@@ -313,6 +327,14 @@ BUL_imperial_army_dm_7 = {
 	army_attack_factor = BUL_army_attack
 	army_defence_factor = BUL_army_defence
 	experience_gain_army_factor = BUL_army_xp_gain
+	# 二阶段「帝国的下一步跨越」DIY 特化词条
+	breakthrough_factor = BUL_army_diy_breakthrough
+	planning_speed = BUL_army_diy_planning
+	army_org_regain = BUL_army_diy_org_regain
+	army_org_factor = BUL_army_diy_org
+	air_cas_present_factor = BUL_army_diy_cas
+	air_superiority_efficiency = BUL_army_diy_air_sup
+	naval_damage_factor = BUL_army_diy_naval_dmg
 }
 
 # -------------------- 5. 正在学习的皇女殿下（米娅圣诺艾尔学院进修累加动态修正） --------------------

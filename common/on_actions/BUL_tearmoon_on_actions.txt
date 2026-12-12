@@ -42,10 +42,11 @@ on_actions = {
 				complete_national_focus = BUL_tearmoon_all_options_exhausted
 			}
 
-			# 3. 回溯一阶段战时国策树：累计战争天数 + 自动完成「战火已临」 + 同步三国战时动态修正
+			# 3. 回溯一阶段战时国策树：累计战争天数 + 自动完成「战火已临」 + 同步三国战时动态修正（完成「放眼帝国外的世界」后关闭）
 			if = {
 				limit = {
 					has_country_flag = BUL_tearmoon_rewind_stage1_loaded
+					NOT = { has_country_flag = BUL_stage2_wartime_hidden }
 					exists = yes
 				}
 				if = {

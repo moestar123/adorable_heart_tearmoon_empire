@@ -104,16 +104,12 @@ BUL_apply_admin_tier_values_effect = {
 	else_if = {
 		limit = { check_variable = { BUL_admin_tier = 6 } }
 		set_variable = { BUL_admin_pp_factor = 0.10 }
-		set_variable = { BUL_admin_pp_cost = -0.35 }
+		set_variable = { BUL_admin_pp_cost = -0.50 }
 		set_variable = { BUL_admin_stab_factor = 0.10 }
-		set_variable = { BUL_admin_drift_defence = 0.20 }
+		set_variable = { BUL_admin_drift_defence = 0.15 }
 		add_dynamic_modifier = { modifier = BUL_imperial_admin_dm_6 }
 	}
 	else = {
-		set_variable = { BUL_admin_pp_factor = 0.15 }
-		set_variable = { BUL_admin_pp_cost = -0.50 }
-		set_variable = { BUL_admin_stab_factor = 0.15 }
-		set_variable = { BUL_admin_drift_defence = 0.30 }
 		add_dynamic_modifier = { modifier = BUL_imperial_admin_dm_7 }
 	}
 	force_update_dynamic_modifier = yes
@@ -188,18 +184,13 @@ BUL_apply_economy_tier_values_effect = {
 	else_if = {
 		limit = { check_variable = { BUL_economy_tier = 6 } }
 		set_variable = { BUL_econ_cg_factor = -0.15 }
-		set_variable = { BUL_econ_trade_opinion = 0.30 }
+		set_variable = { BUL_econ_trade_opinion = 0.25 }
 		set_variable = { BUL_econ_civ_speed = 0.15 }
 		set_variable = { BUL_econ_mil_speed = 0.15 }
-		set_variable = { BUL_econ_hcp_income = 0.15 }
+		set_variable = { BUL_econ_hcp_income = 0.10 }
 		add_dynamic_modifier = { modifier = BUL_imperial_economy_dm_6 }
 	}
 	else = {
-		set_variable = { BUL_econ_cg_factor = -0.20 }
-		set_variable = { BUL_econ_trade_opinion = 0.40 }
-		set_variable = { BUL_econ_civ_speed = 0.20 }
-		set_variable = { BUL_econ_mil_speed = 0.20 }
-		set_variable = { BUL_econ_hcp_income = 0.20 }
 		add_dynamic_modifier = { modifier = BUL_imperial_economy_dm_7 }
 	}
 	force_update_dynamic_modifier = yes
@@ -268,17 +259,13 @@ BUL_apply_famine_tier_values_effect = {
 	}
 	else_if = {
 		limit = { check_variable = { BUL_famine_tier = 6 } }
-		set_variable = { BUL_famine_monthly_pop = 0.20 }
-		set_variable = { BUL_famine_eff_gain = 0.15 }
+		set_variable = { BUL_famine_monthly_pop = 0.15 }
+		set_variable = { BUL_famine_eff_gain = 0.10 }
 		set_variable = { BUL_famine_max_eff = 0.10 }
 		set_variable = { BUL_famine_factory_output = 0.15 }
 		add_dynamic_modifier = { modifier = BUL_imperial_famine_dm_6 }
 	}
 	else = {
-		set_variable = { BUL_famine_monthly_pop = 0.30 }
-		set_variable = { BUL_famine_eff_gain = 0.20 }
-		set_variable = { BUL_famine_max_eff = 0.15 }
-		set_variable = { BUL_famine_factory_output = 0.20 }
 		add_dynamic_modifier = { modifier = BUL_imperial_famine_dm_7 }
 	}
 	force_update_dynamic_modifier = yes
@@ -352,19 +339,14 @@ BUL_apply_army_tier_values_effect = {
 	}
 	else_if = {
 		limit = { check_variable = { BUL_army_tier = 6 } }
-		set_variable = { BUL_army_war_support = 0.15 }
+		set_variable = { BUL_army_war_support = 0.10 }
 		set_variable = { BUL_army_conscription = 0.15 }
 		set_variable = { BUL_army_attack = 0.10 }
 		set_variable = { BUL_army_defence = 0.10 }
-		set_variable = { BUL_army_xp_gain = 0.20 }
+		set_variable = { BUL_army_xp_gain = 0.15 }
 		add_dynamic_modifier = { modifier = BUL_imperial_army_dm_6 }
 	}
 	else = {
-		set_variable = { BUL_army_war_support = 0.20 }
-		set_variable = { BUL_army_conscription = 0.20 }
-		set_variable = { BUL_army_attack = 0.15 }
-		set_variable = { BUL_army_defence = 0.15 }
-		set_variable = { BUL_army_xp_gain = 0.30 }
 		add_dynamic_modifier = { modifier = BUL_imperial_army_dm_7 }
 	}
 	force_update_dynamic_modifier = yes
@@ -929,5 +911,249 @@ BUL_mia_diary_unlock_ch9_effect = {
 			check_variable = { BUL_mia_diary_ch9_choice = 0 }
 		}
 		set_variable = { BUL_mia_diary_ch9_choice = 1 }
+	}
+}
+
+# ==================== 9. 二阶段：动态修正升六级、七级 DIY 晋升、三国合并、经济协定与阵营迁移 ====================
+BUL_set_admin_tier6_effect = {
+	custom_effect_tooltip = BUL_set_admin_tier6_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { BUL_admin_tier < 6 } }
+			set_variable = { BUL_admin_tier = 6 }
+			BUL_apply_admin_tier_values_effect = yes
+		}
+	}
+}
+
+BUL_set_economy_tier6_effect = {
+	custom_effect_tooltip = BUL_set_economy_tier6_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { BUL_economy_tier < 6 } }
+			set_variable = { BUL_economy_tier = 6 }
+			BUL_apply_economy_tier_values_effect = yes
+		}
+	}
+}
+
+BUL_set_famine_tier6_effect = {
+	custom_effect_tooltip = BUL_set_famine_tier6_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { BUL_famine_tier < 6 } }
+			set_variable = { BUL_famine_tier = 6 }
+			BUL_apply_famine_tier_values_effect = yes
+		}
+	}
+}
+
+BUL_set_army_tier6_effect = {
+	custom_effect_tooltip = BUL_set_army_tier6_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { BUL_army_tier < 6 } }
+			set_variable = { BUL_army_tier = 6 }
+			BUL_apply_army_tier_values_effect = yes
+		}
+	}
+}
+
+BUL_promote_admin_to_tier7_effect = {
+	if = {
+		limit = { check_variable = { BUL_admin_tier < 7 } }
+		custom_effect_tooltip = BUL_promote_admin_tier7_tt
+		hidden_effect = {
+			set_variable = { BUL_admin_tier = 7 }
+			BUL_apply_admin_tier_values_effect = yes
+		}
+	}
+}
+
+BUL_promote_economy_to_tier7_effect = {
+	if = {
+		limit = { check_variable = { BUL_economy_tier < 7 } }
+		custom_effect_tooltip = BUL_promote_economy_tier7_tt
+		hidden_effect = {
+			set_variable = { BUL_economy_tier = 7 }
+			BUL_apply_economy_tier_values_effect = yes
+		}
+	}
+}
+
+BUL_promote_famine_to_tier7_effect = {
+	if = {
+		limit = { check_variable = { BUL_famine_tier < 7 } }
+		custom_effect_tooltip = BUL_promote_famine_tier7_tt
+		hidden_effect = {
+			set_variable = { BUL_famine_tier = 7 }
+			BUL_apply_famine_tier_values_effect = yes
+		}
+	}
+}
+
+BUL_promote_army_to_tier7_effect = {
+	if = {
+		limit = { check_variable = { BUL_army_tier < 7 } }
+		custom_effect_tooltip = BUL_promote_army_tier7_tt
+		hidden_effect = {
+			set_variable = { BUL_army_tier = 7 }
+			BUL_apply_army_tier_values_effect = yes
+		}
+	}
+}
+
+# 吞并桑克兰德（MAC）与莱姆诺（ALB）并继承核心、部队、装备与将领
+BUL_annex_sunkland_and_remno_effect = {
+	if = {
+		limit = {
+			MAC = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		every_state = {
+			limit = { is_core_of = MAC }
+			add_core_of = ROOT
+		}
+		MAC = {
+			every_character = {
+				limit = { is_unit_leader = yes }
+				set_nationality = ROOT
+			}
+		}
+		annex_country = {
+			target = MAC
+			transfer_troops = yes
+		}
+	}
+	else = {
+		every_state = {
+			limit = { is_core_of = MAC }
+			add_core_of = ROOT
+		}
+	}
+	if = {
+		limit = {
+			ALB = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		every_state = {
+			limit = { is_core_of = ALB }
+			add_core_of = ROOT
+		}
+		ALB = {
+			every_character = {
+				limit = { is_unit_leader = yes }
+				set_nationality = ROOT
+			}
+		}
+		annex_country = {
+			target = ALB
+			transfer_troops = yes
+		}
+	}
+	else = {
+		every_state = {
+			limit = { is_core_of = ALB }
+			add_core_of = ROOT
+		}
+	}
+}
+
+# 泛巴尔干经济协定：成员统计与加入
+BUL_pan_balkan_economic_pact_effect = {
+	clear_array = global.pan_balkan_econ_member
+	set_variable = { global.num_of_pan_balkan_econ = 0 }
+	every_country = {
+		limit = { check_variable = { THIS.economy_faction_var = token:eco_Pan_Balkan_Economic_Pact } }
+		add_to_array = { global.pan_balkan_econ_member = THIS }
+		add_to_variable = { global.num_of_pan_balkan_econ = 1 }
+	}
+	compute_global_gdp = yes
+}
+
+BUL_join_pan_balkan_economic_pact_effect = {
+	if = {
+		limit = { NOT = { has_idea = BUL_pan_balkan_economic_pact_idea } }
+		set_variable = { economy_faction_var = token:eco_Pan_Balkan_Economic_Pact }
+		add_ideas = BUL_pan_balkan_economic_pact_idea
+	}
+}
+
+# 加入第三国际 / 圣杯同萌时平滑迁入巴尔干盟友
+BUL_join_sov_faction_with_allies_effect = {
+	if = {
+		limit = {
+			SOV = {
+				exists = yes
+				is_faction_leader = yes
+			}
+		}
+		every_other_country = {
+			limit = {
+				is_in_faction_with = BUL
+				NOT = { tag = SOV }
+				is_subject = no
+			}
+			set_country_flag = BUL_migrate_to_sov_faction_flag
+		}
+		if = {
+			limit = { is_faction_leader = yes }
+			dismantle_faction = yes
+		}
+		else_if = {
+			limit = { is_in_faction = yes NOT = { is_in_faction_with = SOV } }
+			leave_faction = yes
+		}
+		SOV = { add_to_faction = BUL }
+		every_other_country = {
+			limit = {
+				has_country_flag = BUL_migrate_to_sov_faction_flag
+				exists = yes
+				NOT = { has_war_with = SOV }
+			}
+			clr_country_flag = BUL_migrate_to_sov_faction_flag
+			SOV = { add_to_faction = PREV }
+		}
+	}
+}
+
+BUL_join_eng_faction_with_allies_effect = {
+	if = {
+		limit = {
+			ENG = {
+				exists = yes
+				is_faction_leader = yes
+			}
+		}
+		every_other_country = {
+			limit = {
+				is_in_faction_with = BUL
+				NOT = { tag = ENG }
+				is_subject = no
+			}
+			set_country_flag = BUL_migrate_to_eng_faction_flag
+		}
+		if = {
+			limit = { is_faction_leader = yes }
+			dismantle_faction = yes
+		}
+		else_if = {
+			limit = { is_in_faction = yes NOT = { is_in_faction_with = ENG } }
+			leave_faction = yes
+		}
+		ENG = { add_to_faction = BUL }
+		every_other_country = {
+			limit = {
+				has_country_flag = BUL_migrate_to_eng_faction_flag
+				exists = yes
+				NOT = { has_war_with = ENG }
+			}
+			clr_country_flag = BUL_migrate_to_eng_faction_flag
+			ENG = { add_to_faction = PREV }
+		}
 	}
 }

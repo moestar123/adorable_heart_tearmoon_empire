@@ -63,3 +63,17 @@
 #子意识形态
  tearmoon_absolutism: "迪阿姆式专制主义"
  tearmoon_absolutism_desc: "在迪阿姆帝国多次灭国又多次复国后，迪阿姆帝国上下逐渐形成了以皇帝与皇室为核心的高度集权政治体系，民众通过出卖自己的政治权力与帝国王室达成“契约”，确保帝国能保持独立与强盛。在第一次巴尔干战争后，这种民众对皇帝与皇室的崇拜更是达到了空前的高度。然而，这套自下而上的契约专制体系在如今欧洲自由主义的冲击与一次次帝国的失败中几乎走到了尽头，人民在高声呼喊着自由平等博爱，而皇室会做出何种回答？"
+
+#二阶段人民帝国更名与圣米娅堡
+ BUL_tearmoon_peoples_empire: "迪阿姆人民帝国"
+ BUL_tearmoon_peoples_empire_DEF: "迪阿姆人民帝国"
+ BUL_tearmoon_peoples_empire_ADJ: "迪阿姆"
+ BUL_tearmoon_peoples_empire_communism: "迪阿姆人民帝国"
+ BUL_tearmoon_peoples_empire_communism_DEF: "迪阿姆人民帝国"
+ BUL_tearmoon_peoples_empire_communism_ADJ: "迪阿姆"
+ BUL_tearmoon_peoples_empire_neutrality: "迪阿姆人民帝国"
+ BUL_tearmoon_peoples_empire_neutrality_DEF: "迪阿姆人民帝国"
+ BUL_tearmoon_peoples_empire_democratic: "迪阿姆人民帝国"
+ BUL_tearmoon_peoples_empire_democratic_DEF: "迪阿姆人民帝国"
+ STATE_773_SAINT_MIA: "圣米娅堡"
+ VICTORY_POINTS_9833_SAINT_MIA: "圣米娅堡"

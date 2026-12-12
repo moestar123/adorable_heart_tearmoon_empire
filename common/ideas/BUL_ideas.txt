@@ -347,6 +347,1043 @@ ideas = {
 				experience_gain_army_unit_factor = 0.10
 			}
 		}
+
+		# ==================== 二阶段：人民帝国（红线）民族精神 ====================
+		BUL_red_soviet_democracy_1 = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.05
+				communism_drift = 0.03
+			}
+		}
+		BUL_red_soviet_democracy_2 = {
+			name = BUL_red_soviet_democracy_1
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.08
+				communism_drift = 0.05
+				war_support_factor = 0.05
+			}
+		}
+		BUL_red_soviet_democracy_3 = {
+			name = BUL_red_soviet_democracy_1
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.12
+				stability_factor = 0.10
+				communism_drift = 0.05
+				war_support_factor = 0.08
+				conscription_factor = 0.05
+			}
+		}
+		BUL_red_soviet_democracy_4 = {
+			picture = generic_communism_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = 0.12
+				communism_drift = 0.08
+				war_support_factor = 0.10
+				conscription_factor = 0.10
+			}
+		}
+
+		BUL_red_clean_cadres_1 = {
+			picture = generic_central_management
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_advisor_cost_factor = -0.10
+				consumer_goods_factor = -0.03
+			}
+		}
+		BUL_red_clean_cadres_2 = {
+			name = BUL_red_clean_cadres_1
+			picture = generic_central_management
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_advisor_cost_factor = -0.15
+				consumer_goods_factor = -0.05
+				stability_factor = 0.05
+			}
+		}
+		BUL_red_clean_cadres_3 = {
+			name = BUL_red_clean_cadres_1
+			picture = generic_central_management
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_advisor_cost_factor = -0.20
+				consumer_goods_factor = -0.08
+				stability_factor = 0.08
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		BUL_red_clean_cadres_4 = {
+			picture = generic_central_management
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_advisor_cost_factor = -0.25
+				consumer_goods_factor = -0.10
+				stability_factor = 0.10
+				production_speed_buildings_factor = 0.10
+				compliance_growth = 0.05
+			}
+		}
+
+		BUL_red_peoples_oversight_1 = {
+			picture = generic_pp_unity_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				drift_defence_factor = 0.15
+				party_popularity_stability_factor = 0.05
+			}
+		}
+		BUL_red_peoples_oversight_2 = {
+			name = BUL_red_peoples_oversight_1
+			picture = generic_pp_unity_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				drift_defence_factor = 0.25
+				party_popularity_stability_factor = 0.10
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+		BUL_red_peoples_oversight_3 = {
+			name = BUL_red_peoples_oversight_1
+			picture = generic_pp_unity_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				drift_defence_factor = 0.35
+				party_popularity_stability_factor = 0.15
+				production_factory_efficiency_gain_factor = 0.08
+				research_speed_factor = 0.05
+			}
+		}
+		BUL_red_peoples_oversight_4 = {
+			picture = generic_pp_unity_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				drift_defence_factor = 0.50
+				party_popularity_stability_factor = 0.20
+				production_factory_efficiency_gain_factor = 0.10
+				research_speed_factor = 0.08
+				army_morale_factor = 0.08
+			}
+		}
+
+		BUL_red_shared_tomorrow_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.20
+				war_support_factor = 0.10
+				army_core_attack_factor = 0.10
+				army_core_defence_factor = 0.10
+			}
+		}
+
+		BUL_red_planned_economy_1 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_speed_arms_factory_factor = 0.05
+			}
+		}
+		BUL_red_planned_economy_2 = {
+			name = BUL_red_planned_economy_1
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.10
+				production_speed_arms_factory_factor = 0.10
+				production_factory_max_efficiency_factor = 0.05
+			}
+		}
+		BUL_red_planned_economy_3 = {
+			name = BUL_red_planned_economy_1
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.15
+				production_speed_arms_factory_factor = 0.12
+				production_speed_industrial_complex_factor = 0.10
+				production_factory_max_efficiency_factor = 0.10
+			}
+		}
+		BUL_red_planned_economy_4 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.20
+				production_speed_arms_factory_factor = 0.15
+				production_speed_industrial_complex_factor = 0.15
+				production_factory_max_efficiency_factor = 0.15
+				local_resources_factor = 0.15
+			}
+		}
+
+		BUL_red_agri_collectives_1 = {
+			picture = generic_agrarian_reform
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 0.10
+				consumer_goods_factor = -0.03
+			}
+		}
+		BUL_red_agri_collectives_2 = {
+			name = BUL_red_agri_collectives_1
+			picture = generic_agrarian_reform
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 0.15
+				consumer_goods_factor = -0.05
+				conscription_factor = 0.05
+			}
+		}
+		BUL_red_agri_collectives_3 = {
+			picture = generic_agrarian_reform
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 0.20
+				consumer_goods_factor = -0.08
+				conscription_factor = 0.10
+				supply_consumption_factor = -0.08
+			}
+		}
+
+		BUL_red_peoples_welfare_1 = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				research_speed_factor = 0.03
+			}
+		}
+		BUL_red_peoples_welfare_2 = {
+			name = BUL_red_peoples_welfare_1
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.08
+				research_speed_factor = 0.06
+				production_factory_efficiency_gain_factor = 0.08
+			}
+		}
+		BUL_red_peoples_welfare_3 = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.12
+				research_speed_factor = 0.10
+				production_factory_efficiency_gain_factor = 0.12
+				hcp_income_factor_monthly = 0.10
+			}
+		}
+
+		BUL_red_equal_homeland_idea = {
+			picture = BUL_guardian_of_balkans
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				industrial_capacity_factory = 0.10
+				research_speed_factor = 0.10
+				consumer_goods_factor = -0.10
+				army_attack_factor = 0.10
+				army_defence_factor = 0.10
+			}
+		}
+
+		# ==================== 二阶段：立宪帝国（蓝线）民族精神 ====================
+		BUL_blue_constitutional_order_1 = {
+			picture = generic_democratic_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.05
+				democratic_drift = 0.03
+			}
+		}
+		BUL_blue_constitutional_order_2 = {
+			name = BUL_blue_constitutional_order_1
+			picture = generic_democratic_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.08
+				democratic_drift = 0.05
+				trade_opinion_factor = 0.10
+			}
+		}
+		BUL_blue_constitutional_order_3 = {
+			name = BUL_blue_constitutional_order_1
+			picture = generic_democratic_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.12
+				stability_factor = 0.10
+				democratic_drift = 0.05
+				trade_opinion_factor = 0.15
+				research_speed_factor = 0.05
+			}
+		}
+		BUL_blue_constitutional_order_4 = {
+			picture = generic_democratic_drift_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = 0.12
+				democratic_drift = 0.08
+				trade_opinion_factor = 0.20
+				research_speed_factor = 0.08
+			}
+		}
+
+		BUL_blue_efficient_state_1 = {
+			picture = generic_constitutional_guarantees
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_advisor_cost_factor = -0.10
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		BUL_blue_efficient_state_2 = {
+			name = BUL_blue_efficient_state_1
+			picture = generic_constitutional_guarantees
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_advisor_cost_factor = -0.15
+				production_speed_buildings_factor = 0.08
+				consumer_goods_factor = -0.05
+			}
+		}
+		BUL_blue_efficient_state_3 = {
+			name = BUL_blue_efficient_state_1
+			picture = generic_constitutional_guarantees
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_advisor_cost_factor = -0.20
+				production_speed_buildings_factor = 0.10
+				consumer_goods_factor = -0.08
+				stability_factor = 0.08
+			}
+		}
+		BUL_blue_efficient_state_4 = {
+			picture = generic_constitutional_guarantees
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_advisor_cost_factor = -0.25
+				production_speed_buildings_factor = 0.12
+				consumer_goods_factor = -0.10
+				stability_factor = 0.10
+				hcp_income_factor_monthly = 0.10
+			}
+		}
+
+		BUL_blue_open_society_1 = {
+			picture = generic_local_self_management
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				drift_defence_factor = 0.15
+				research_speed_factor = 0.03
+			}
+		}
+		BUL_blue_open_society_2 = {
+			name = BUL_blue_open_society_1
+			picture = generic_local_self_management
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				drift_defence_factor = 0.25
+				research_speed_factor = 0.05
+				stability_factor = 0.05
+			}
+		}
+		BUL_blue_open_society_3 = {
+			name = BUL_blue_open_society_1
+			picture = generic_local_self_management
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				drift_defence_factor = 0.35
+				research_speed_factor = 0.08
+				stability_factor = 0.08
+				production_factory_efficiency_gain_factor = 0.08
+			}
+		}
+		BUL_blue_open_society_4 = {
+			picture = generic_local_self_management
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				drift_defence_factor = 0.50
+				research_speed_factor = 0.10
+				stability_factor = 0.12
+				production_factory_efficiency_gain_factor = 0.10
+				compliance_growth = 0.05
+			}
+		}
+
+		BUL_blue_spring_footsteps_idea = {
+			picture = generic_pp_unity_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.20
+				stability_factor = 0.10
+				army_org_factor = 0.08
+				army_core_defence_factor = 0.10
+			}
+		}
+
+		BUL_blue_golden_market_1 = {
+			picture = generic_economic_increase
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_speed_industrial_complex_factor = 0.05
+			}
+		}
+		BUL_blue_golden_market_2 = {
+			name = BUL_blue_golden_market_1
+			picture = generic_economic_increase
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.08
+				production_speed_industrial_complex_factor = 0.10
+				industrial_capacity_factory = 0.08
+			}
+		}
+		BUL_blue_golden_market_3 = {
+			name = BUL_blue_golden_market_1
+			picture = generic_economic_increase
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.10
+				production_speed_industrial_complex_factor = 0.12
+				production_speed_arms_factory_factor = 0.10
+				industrial_capacity_factory = 0.12
+				production_factory_efficiency_gain_factor = 0.10
+			}
+		}
+		BUL_blue_golden_market_4 = {
+			picture = generic_economic_increase
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.12
+				production_speed_industrial_complex_factor = 0.15
+				production_speed_arms_factory_factor = 0.12
+				industrial_capacity_factory = 0.15
+				production_factory_max_efficiency_factor = 0.12
+				hcp_income_factor_monthly = 0.15
+			}
+		}
+
+		BUL_blue_modern_farms_1 = {
+			picture = generic_agrarian_reform
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 0.10
+				consumer_goods_factor = -0.03
+			}
+		}
+		BUL_blue_modern_farms_2 = {
+			name = BUL_blue_modern_farms_1
+			picture = generic_agrarian_reform
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 0.15
+				consumer_goods_factor = -0.06
+				trade_opinion_factor = 0.10
+			}
+		}
+		BUL_blue_modern_farms_3 = {
+			picture = generic_agrarian_reform
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 0.20
+				consumer_goods_factor = -0.10
+				trade_opinion_factor = 0.15
+				supply_consumption_factor = -0.08
+			}
+		}
+
+		BUL_blue_prosperous_life_1 = {
+			picture = generic_foreign_capital
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				hcp_income_factor_monthly = 0.05
+			}
+		}
+		BUL_blue_prosperous_life_2 = {
+			name = BUL_blue_prosperous_life_1
+			picture = generic_foreign_capital
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.08
+				hcp_income_factor_monthly = 0.10
+				research_speed_factor = 0.05
+			}
+		}
+		BUL_blue_prosperous_life_3 = {
+			picture = generic_foreign_capital
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.12
+				hcp_income_factor_monthly = 0.15
+				research_speed_factor = 0.10
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		BUL_blue_prosperous_homeland_idea = {
+			picture = BUL_guardian_of_balkans
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				research_speed_factor = 0.10
+				consumer_goods_factor = -0.15
+				production_speed_buildings_factor = 0.10
+				army_org_factor = 0.10
+				air_mission_efficiency = 0.10
+			}
+		}
+
+		# ==================== 二阶段：共享军事线民族精神 ====================
+		BUL_s2_army_inf_1 = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_infantry_attack_factor = 0.05
+				army_infantry_defence_factor = 0.05
+			}
+		}
+		BUL_s2_army_inf_2 = {
+			name = BUL_s2_army_inf_1
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_infantry_attack_factor = 0.10
+				army_infantry_defence_factor = 0.10
+				army_artillery_attack_factor = 0.10
+			}
+		}
+		BUL_s2_army_inf_3 = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_infantry_attack_factor = 0.15
+				army_infantry_defence_factor = 0.15
+				army_artillery_attack_factor = 0.15
+				max_dig_in_factor = 0.15
+			}
+		}
+
+		BUL_s2_army_tank_1 = {
+			picture = generic_acquire_tanks
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_armor_attack_factor = 0.05
+				army_armor_speed_factor = 0.05
+			}
+		}
+		BUL_s2_army_tank_2 = {
+			name = BUL_s2_army_tank_1
+			picture = generic_acquire_tanks
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_armor_attack_factor = 0.10
+				army_armor_defence_factor = 0.10
+				army_armor_speed_factor = 0.10
+				breakthrough_factor = 0.08
+			}
+		}
+		BUL_s2_army_tank_3 = {
+			picture = generic_acquire_tanks
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_armor_attack_factor = 0.15
+				army_armor_defence_factor = 0.15
+				army_armor_speed_factor = 0.15
+				breakthrough_factor = 0.15
+				mechanized_attack_factor = 0.10
+			}
+		}
+
+		BUL_s2_army_spec_1 = {
+			picture = generic_reserve_divisions
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				special_forces_cap = 0.05
+				special_forces_attack_factor = 0.05
+			}
+		}
+		BUL_s2_army_spec_2 = {
+			name = BUL_s2_army_spec_1
+			picture = generic_reserve_divisions
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				special_forces_cap = 0.10
+				special_forces_attack_factor = 0.10
+				special_forces_defence_factor = 0.10
+				supply_consumption_factor = -0.05
+			}
+		}
+		BUL_s2_army_spec_3 = {
+			picture = generic_reserve_divisions
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				special_forces_cap = 0.15
+				special_forces_attack_factor = 0.15
+				special_forces_defence_factor = 0.15
+				coordination_bonus = 0.10
+				supply_consumption_factor = -0.10
+			}
+		}
+
+		BUL_s2_navy_1 = {
+			picture = generic_navy_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.10
+				naval_speed_factor = 0.05
+			}
+		}
+		BUL_s2_navy_2 = {
+			name = BUL_s2_navy_1
+			picture = generic_navy_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.15
+				naval_speed_factor = 0.10
+				naval_torpedo_hit_chance_factor = 0.15
+				convoy_raiding_efficiency_factor = 0.15
+			}
+		}
+		BUL_s2_navy_3 = {
+			picture = generic_navy_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.20
+				naval_speed_factor = 0.12
+				naval_damage_factor = 0.15
+				naval_defense_factor = 0.15
+				naval_torpedo_hit_chance_factor = 0.20
+			}
+		}
+
+		BUL_s2_air_1 = {
+			picture = generic_air_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_mission_efficiency = 0.05
+				air_ace_generation_chance_factor = 0.15
+			}
+		}
+		BUL_s2_air_2 = {
+			name = BUL_s2_air_1
+			picture = generic_air_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_mission_efficiency = 0.10
+				air_superiority_efficiency = 0.12
+				air_agility_factor = 0.10
+				air_ace_generation_chance_factor = 0.25
+			}
+		}
+		BUL_s2_air_3 = {
+			picture = generic_air_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_mission_efficiency = 0.15
+				air_superiority_efficiency = 0.15
+				air_cas_present_factor = 0.15
+				air_attack_factor = 0.12
+				air_agility_factor = 0.12
+			}
+		}
+
+		# ==================== 二阶段：外交线民族精神 ====================
+		BUL_s2_march_bucharest_idea = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = {
+				tag = ROM
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
+			modifier = {
+				river_crossing_factor = -0.15
+			}
+		}
+
+		BUL_s2_reconstruction_bureau_idea = {
+			picture = BUL_reconstruction_bureau
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industry_repair_factor = 0.10
+				production_speed_infrastructure_factor = 0.10
+				cic_to_overlord_factor = 0.50
+				mic_to_overlord_factor = 0.50
+			}
+		}
+
+		BUL_s2_rom_econ_coop_idea = {
+			picture = generic_foreign_capital
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.05
+				trade_opinion_factor = 0.10
+				local_resources_factor = 0.05
+			}
+		}
+
+		BUL_s2_over_mountains_idea = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.10
+				breakthrough_factor = 0.15
+			}
+		}
+
+		BUL_s2_to_aegean_idea = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = {
+				tag = GRE
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
+			modifier = {
+				army_org_factor = 0.10
+			}
+		}
+
+		BUL_s2_wrath_adrianople_idea = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = {
+				tag = TUR
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
+			modifier = {
+				army_attack_factor = 0.10
+				army_defence_factor = 0.10
+				attrition = -0.10
+				naval_invasion_penalty = -0.20
+			}
+		}
+
+		BUL_s2_tur_econ_coop_idea = {
+			picture = generic_foreign_capital
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.05
+				trade_opinion_factor = 0.10
+				fuel_gain_factor = 0.05
+			}
+		}
+
+		BUL_s2_guardian_balkans_1 = {
+			picture = BUL_guardian_of_balkans
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_attack_factor = 0.15
+				army_core_defence_factor = 0.15
+				army_org_regain = 0.10
+				trade_opinion_factor = 0.15
+				opinion_gain_monthly_factor = 0.10
+			}
+		}
+		BUL_s2_guardian_balkans_2 = {
+			name = BUL_s2_guardian_balkans_1
+			picture = BUL_guardian_of_balkans
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_attack_factor = 0.20
+				army_core_defence_factor = 0.20
+				army_org_regain = 0.10
+				army_org_factor = 0.10
+				trade_opinion_factor = 0.15
+				opinion_gain_monthly_factor = 0.15
+			}
+		}
+
+		BUL_s2_sov_pol_coop_idea = {
+			picture = saf_soviet_advisers
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.05
+				communism_drift = 0.05
+				political_advisor_cost_factor = -0.15
+			}
+		}
+		BUL_s2_sov_econ_deal_idea = {
+			picture = SOV_comecon
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_arms_factory_factor = 0.10
+				industrial_capacity_factory = 0.10
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		BUL_s2_eng_scholars_idea = {
+			picture = eng_guided_by_britain
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.10
+				research_speed_factor = 0.05
+				democratic_drift = 0.05
+				trade_opinion_factor = 0.10
+			}
+		}
+		BUL_s2_eng_econ_deal_idea = {
+			picture = stiff_upper_lip
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.10
+				production_speed_industrial_complex_factor = 0.10
+				production_factory_max_efficiency_factor = 0.10
+				hcp_income_factor_monthly = 0.10
+			}
+		}
+
+		BUL_pan_balkan_economic_pact_idea = {
+			name = eco_Pan_Balkan_Economic_Pact_Title
+			picture = BUL_pan_balkan_economic_pact
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			available = {
+				check_variable = { ROOT.economy_faction_var = token:eco_Pan_Balkan_Economic_Pact }
+			}
+			modifier = {
+				industrial_capacity_factory = 0.10
+				production_speed_buildings_factor = 0.10
+				consumer_goods_factor = -0.05
+				trade_opinion_factor = 0.15
+				research_speed_factor = 0.05
+				hcp_income_factor_monthly = 0.10
+			}
+			on_add = {
+				hidden_effect = {
+					set_variable = { economy_faction_var = token:eco_Pan_Balkan_Economic_Pact }
+					BUL_pan_balkan_economic_pact_effect = yes
+				}
+			}
+			on_remove = {
+				hidden_effect = {
+					if = {
+						limit = { check_variable = { ROOT.economy_faction_var = token:eco_Pan_Balkan_Economic_Pact } }
+						clear_variable = economy_faction_var
+					}
+					BUL_pan_balkan_economic_pact_effect = yes
+				}
+			}
+		}
+
+		BUL_s2_anti_dvl_offensive_idea = {
+			picture = generic_artillery_regiments
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			targeted_modifier = {
+				tag = DVL
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
+			modifier = {
+				planning_speed = 0.20
+				max_planning = 0.25
+				enemy_army_bonus_air_superiority_factor = -0.15
+			}
+		}
+
+		BUL_s2_anti_fascist_propaganda_idea = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.10
+				army_defence_factor = 0.10
+				air_mission_efficiency = 0.10
+				army_speed_factor = 0.15
+			}
+		}
+
+		BUL_s2_europe_rebuilder_idea = {
+			picture = BUL_europe_rebuilder
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.15
+				production_speed_arms_factory_factor = 0.15
+				consumer_goods_factor = 0.15
+				industry_repair_factor = 0.20
+				stability_weekly = 0.001
+			}
+		}
+
 	}
 
 	industrial_concern = {

@@ -5,3 +5,4 @@ BUL_renewed_imperial_parliament_deputy
 BUL_renewed_imperial_soviet_deputy
 MAC_tiona_rudolvon_deputy
 ALB_abel_remno_deputy
+eco_Pan_Balkan_Economic_Pact

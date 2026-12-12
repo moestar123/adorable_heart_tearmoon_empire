@@ -1,0 +1,558 @@
+# ==================== 迪阿姆帝国 二阶段决议（帝国的下一步跨越 DIY / 对外事务 / 极权主义的审判者） ====================
+
+BUL_stage2_next_leap_cat = {
+	# -------- 行政体系 DIY（首次点击晋升七级「世界楷模」，红蓝特化数值有区分，红线略强） --------
+	BUL_leap_admin_coord = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 60
+		days_re_enable = 90
+		visible = {
+			has_country_flag = BUL_leap_admin_unlocked
+			check_variable = { BUL_leap_admin_coord_cnt < 4 }
+		}
+		available = {
+			check_variable = { BUL_leap_admin_coord_cnt < 4 }
+		}
+		ai_will_do = { factor = 40 }
+		complete_effect = {
+			BUL_promote_admin_to_tier7_effect = yes
+			add_to_variable = { BUL_leap_admin_coord_cnt = 1 }
+			if = {
+				limit = { has_government = communism }
+				custom_effect_tooltip = BUL_leap_admin_coord_red_tt
+				hidden_effect = {
+					add_to_variable = { BUL_admin_pp_factor = 0.05 }
+					add_to_variable = { BUL_admin_pp_cost = -0.15 }
+					add_to_variable = { BUL_admin_diy_compliance = 0.03 }
+				}
+			}
+			else = {
+				custom_effect_tooltip = BUL_leap_admin_coord_blue_tt
+				hidden_effect = {
+					add_to_variable = { BUL_admin_pp_factor = 0.04 }
+					add_to_variable = { BUL_admin_pp_cost = -0.10 }
+					add_to_variable = { BUL_admin_diy_research = 0.04 }
+				}
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	BUL_leap_admin_consensus = {
+		icon = GFX_decision_generic_nationalism
+		cost = 60
+		days_re_enable = 90
+		visible = {
+			has_country_flag = BUL_leap_admin_unlocked
+			check_variable = { BUL_leap_admin_consensus_cnt < 4 }
+		}
+		available = {
+			check_variable = { BUL_leap_admin_consensus_cnt < 4 }
+		}
+		ai_will_do = { factor = 35 }
+		complete_effect = {
+			BUL_promote_admin_to_tier7_effect = yes
+			add_to_variable = { BUL_leap_admin_consensus_cnt = 1 }
+			if = {
+				limit = { has_government = communism }
+				custom_effect_tooltip = BUL_leap_admin_consensus_red_tt
+				hidden_effect = {
+					add_to_variable = { BUL_admin_stab_factor = 0.05 }
+					add_to_variable = { BUL_admin_drift_defence = 0.10 }
+					add_to_variable = { BUL_admin_diy_compliance = 0.02 }
+				}
+			}
+			else = {
+				custom_effect_tooltip = BUL_leap_admin_consensus_blue_tt
+				hidden_effect = {
+					add_to_variable = { BUL_admin_stab_factor = 0.04 }
+					add_to_variable = { BUL_admin_drift_defence = 0.08 }
+					add_to_variable = { BUL_admin_diy_trade = 0.05 }
+				}
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	BUL_leap_admin_sci_gov = {
+		icon = GFX_decision_generic_research
+		cost = 75
+		days_re_enable = 120
+		visible = {
+			has_country_flag = BUL_leap_admin_unlocked
+			check_variable = { BUL_leap_admin_sci_cnt < 3 }
+		}
+		available = {
+			check_variable = { BUL_leap_admin_sci_cnt < 3 }
+		}
+		ai_will_do = { factor = 45 }
+		complete_effect = {
+			BUL_promote_admin_to_tier7_effect = yes
+			add_to_variable = { BUL_leap_admin_sci_cnt = 1 }
+			if = {
+				limit = { has_government = communism }
+				custom_effect_tooltip = BUL_leap_admin_sci_red_tt
+				hidden_effect = {
+					add_to_variable = { BUL_admin_diy_research = 0.04 }
+					add_to_variable = { BUL_admin_diy_factory = 0.04 }
+				}
+			}
+			else = {
+				custom_effect_tooltip = BUL_leap_admin_sci_blue_tt
+				hidden_effect = {
+					add_to_variable = { BUL_admin_diy_research = 0.05 }
+					add_to_variable = { BUL_admin_diy_advisor_cost = -0.10 }
+				}
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	# -------- 经济情况 DIY（首次点击晋升七级「黄金时代」） --------
+	BUL_leap_econ_heavy = {
+		icon = GFX_decision_generic_factory
+		cost = 70
+		days_re_enable = 90
+		visible = {
+			has_country_flag = BUL_leap_economy_unlocked
+			check_variable = { BUL_leap_econ_heavy_cnt < 4 }
+		}
+		available = {
+			check_variable = { BUL_leap_econ_heavy_cnt < 4 }
+		}
+		ai_will_do = { factor = 50 }
+		complete_effect = {
+			BUL_promote_economy_to_tier7_effect = yes
+			add_to_variable = { BUL_leap_econ_heavy_cnt = 1 }
+			if = {
+				limit = { has_government = communism }
+				custom_effect_tooltip = BUL_leap_econ_heavy_red_tt
+				hidden_effect = {
+					add_to_variable = { BUL_econ_mil_speed = 0.08 }
+					add_to_variable = { BUL_econ_diy_infra_speed = 0.05 }
+					add_to_variable = { BUL_econ_hcp_income = 0.05 }
+				}
+			}
+			else = {
+				custom_effect_tooltip = BUL_leap_econ_heavy_blue_tt
+				hidden_effect = {
+					add_to_variable = { BUL_econ_mil_speed = 0.06 }
+					add_to_variable = { BUL_econ_civ_speed = 0.06 }
+					add_to_variable = { BUL_econ_hcp_income = 0.05 }
+				}
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	BUL_leap_econ_commerce = {
+		icon = GFX_decision_generic_construction
+		cost = 70
+		days_re_enable = 90
+		visible = {
+			has_country_flag = BUL_leap_economy_unlocked
+			check_variable = { BUL_leap_econ_comm_cnt < 4 }
+		}
+		available = {
+			check_variable = { BUL_leap_econ_comm_cnt < 4 }
+		}
+		ai_will_do = { factor = 45 }
+		complete_effect = {
+			BUL_promote_economy_to_tier7_effect = yes
+			add_to_variable = { BUL_leap_econ_comm_cnt = 1 }
+			if = {
+				limit = { has_government = communism }
+				custom_effect_tooltip = BUL_leap_econ_comm_red_tt
+				hidden_effect = {
+					add_to_variable = { BUL_econ_cg_factor = -0.03 }
+					add_to_variable = { BUL_econ_civ_speed = 0.06 }
+					add_to_variable = { BUL_econ_trade_opinion = 0.10 }
+				}
+			}
+			else = {
+				custom_effect_tooltip = BUL_leap_econ_comm_blue_tt
+				hidden_effect = {
+					add_to_variable = { BUL_econ_cg_factor = -0.04 }
+					add_to_variable = { BUL_econ_civ_speed = 0.05 }
+					add_to_variable = { BUL_econ_trade_opinion = 0.15 }
+				}
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	BUL_leap_econ_resources = {
+		icon = GFX_decision_steel
+		cost = 75
+		days_re_enable = 120
+		visible = {
+			has_country_flag = BUL_leap_economy_unlocked
+			check_variable = { BUL_leap_econ_res_cnt < 3 }
+		}
+		available = {
+			check_variable = { BUL_leap_econ_res_cnt < 3 }
+		}
+		ai_will_do = { factor = 40 }
+		complete_effect = {
+			BUL_promote_economy_to_tier7_effect = yes
+			add_to_variable = { BUL_leap_econ_res_cnt = 1 }
+			if = {
+				limit = { has_government = communism }
+				custom_effect_tooltip = BUL_leap_econ_res_red_tt
+				hidden_effect = {
+					add_to_variable = { BUL_econ_diy_resources = 0.10 }
+					add_to_variable = { BUL_econ_hcp_income = 0.08 }
+				}
+			}
+			else = {
+				custom_effect_tooltip = BUL_leap_econ_res_blue_tt
+				hidden_effect = {
+					add_to_variable = { BUL_econ_diy_resources = 0.08 }
+					add_to_variable = { BUL_econ_hcp_income = 0.10 }
+				}
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	# -------- 人民现状 DIY（首次点击晋升七级「大同盛世」） --------
+	BUL_leap_famine_prod = {
+		icon = GFX_decision_generic_industry
+		cost = 70
+		days_re_enable = 90
+		visible = {
+			has_country_flag = BUL_leap_famine_unlocked
+			check_variable = { BUL_leap_famine_prod_cnt < 4 }
+		}
+		available = {
+			check_variable = { BUL_leap_famine_prod_cnt < 4 }
+		}
+		ai_will_do = { factor = 55 }
+		complete_effect = {
+			BUL_promote_famine_to_tier7_effect = yes
+			add_to_variable = { BUL_leap_famine_prod_cnt = 1 }
+			if = {
+				limit = { has_government = communism }
+				custom_effect_tooltip = BUL_leap_famine_prod_red_tt
+				hidden_effect = {
+					add_to_variable = { BUL_famine_factory_output = 0.06 }
+					add_to_variable = { BUL_famine_max_eff = 0.05 }
+				}
+			}
+			else = {
+				custom_effect_tooltip = BUL_leap_famine_prod_blue_tt
+				hidden_effect = {
+					add_to_variable = { BUL_famine_factory_output = 0.04 }
+					add_to_variable = { BUL_famine_max_eff = 0.04 }
+					add_to_variable = { BUL_famine_eff_gain = 0.05 }
+				}
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	BUL_leap_famine_pop = {
+		icon = GFX_decision_generic_welfare
+		cost = 65
+		days_re_enable = 90
+		visible = {
+			has_country_flag = BUL_leap_famine_unlocked
+			check_variable = { BUL_leap_famine_pop_cnt < 4 }
+		}
+		available = {
+			check_variable = { BUL_leap_famine_pop_cnt < 4 }
+		}
+		ai_will_do = { factor = 40 }
+		complete_effect = {
+			BUL_promote_famine_to_tier7_effect = yes
+			add_to_variable = { BUL_leap_famine_pop_cnt = 1 }
+			if = {
+				limit = { has_government = communism }
+				custom_effect_tooltip = BUL_leap_famine_pop_red_tt
+				hidden_effect = {
+					add_to_variable = { BUL_famine_monthly_pop = 0.10 }
+					add_to_variable = { BUL_famine_eff_gain = 0.05 }
+					add_to_variable = { BUL_famine_diy_conscription = 0.05 }
+				}
+			}
+			else = {
+				custom_effect_tooltip = BUL_leap_famine_pop_blue_tt
+				hidden_effect = {
+					add_to_variable = { BUL_famine_monthly_pop = 0.08 }
+					add_to_variable = { BUL_famine_eff_gain = 0.06 }
+					add_to_variable = { BUL_famine_diy_stab = 0.03 }
+				}
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	BUL_leap_famine_training = {
+		icon = GFX_decision_generic_research
+		cost = 75
+		days_re_enable = 120
+		visible = {
+			has_country_flag = BUL_leap_famine_unlocked
+			check_variable = { BUL_leap_famine_train_cnt < 3 }
+		}
+		available = {
+			check_variable = { BUL_leap_famine_train_cnt < 3 }
+		}
+		ai_will_do = { factor = 45 }
+		complete_effect = {
+			BUL_promote_famine_to_tier7_effect = yes
+			add_to_variable = { BUL_leap_famine_train_cnt = 1 }
+			if = {
+				limit = { has_government = communism }
+				custom_effect_tooltip = BUL_leap_famine_train_red_tt
+				hidden_effect = {
+					add_to_variable = { BUL_famine_diy_retention = 0.08 }
+					add_to_variable = { BUL_famine_factory_output = 0.04 }
+				}
+			}
+			else = {
+				custom_effect_tooltip = BUL_leap_famine_train_blue_tt
+				hidden_effect = {
+					add_to_variable = { BUL_famine_diy_retention = 0.10 }
+					add_to_variable = { BUL_famine_diy_research = 0.03 }
+				}
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	# -------- 军队现状 DIY（首次点击晋升七级「大国强军」） --------
+	BUL_leap_army_assault = {
+		icon = GFX_decision_generic_army_support
+		cost = 75
+		days_re_enable = 90
+		visible = {
+			has_country_flag = BUL_leap_army_unlocked
+			check_variable = { BUL_leap_army_assault_cnt < 4 }
+		}
+		available = {
+			check_variable = { BUL_leap_army_assault_cnt < 4 }
+		}
+		ai_will_do = { factor = 55 }
+		complete_effect = {
+			BUL_promote_army_to_tier7_effect = yes
+			add_to_variable = { BUL_leap_army_assault_cnt = 1 }
+			if = {
+				limit = { has_government = communism }
+				custom_effect_tooltip = BUL_leap_army_assault_red_tt
+				hidden_effect = {
+					add_to_variable = { BUL_army_attack = 0.05 }
+					add_to_variable = { BUL_army_diy_breakthrough = 0.05 }
+				}
+			}
+			else = {
+				custom_effect_tooltip = BUL_leap_army_assault_blue_tt
+				hidden_effect = {
+					add_to_variable = { BUL_army_attack = 0.04 }
+					add_to_variable = { BUL_army_diy_breakthrough = 0.04 }
+					add_to_variable = { BUL_army_diy_planning = 0.05 }
+				}
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	BUL_leap_army_defense = {
+		icon = GFX_decision_generic_prepare_civil_war
+		cost = 75
+		days_re_enable = 90
+		visible = {
+			has_country_flag = BUL_leap_army_unlocked
+			check_variable = { BUL_leap_army_def_cnt < 4 }
+		}
+		available = {
+			check_variable = { BUL_leap_army_def_cnt < 4 }
+		}
+		ai_will_do = { factor = 45 }
+		complete_effect = {
+			BUL_promote_army_to_tier7_effect = yes
+			add_to_variable = { BUL_leap_army_def_cnt = 1 }
+			if = {
+				limit = { has_government = communism }
+				custom_effect_tooltip = BUL_leap_army_def_red_tt
+				hidden_effect = {
+					add_to_variable = { BUL_army_defence = 0.05 }
+					add_to_variable = { BUL_army_conscription = 0.06 }
+					add_to_variable = { BUL_army_diy_org_regain = 0.04 }
+				}
+			}
+			else = {
+				custom_effect_tooltip = BUL_leap_army_def_blue_tt
+				hidden_effect = {
+					add_to_variable = { BUL_army_defence = 0.04 }
+					add_to_variable = { BUL_army_conscription = 0.04 }
+					add_to_variable = { BUL_army_diy_org_regain = 0.05 }
+				}
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+
+	BUL_leap_army_joint = {
+		icon = GFX_decision_generic_air
+		cost = 80
+		days_re_enable = 120
+		visible = {
+			has_country_flag = BUL_leap_army_unlocked
+			check_variable = { BUL_leap_army_joint_cnt < 3 }
+		}
+		available = {
+			check_variable = { BUL_leap_army_joint_cnt < 3 }
+		}
+		ai_will_do = { factor = 45 }
+		complete_effect = {
+			BUL_promote_army_to_tier7_effect = yes
+			add_to_variable = { BUL_leap_army_joint_cnt = 1 }
+			if = {
+				limit = { has_government = communism }
+				custom_effect_tooltip = BUL_leap_army_joint_red_tt
+				hidden_effect = {
+					add_to_variable = { BUL_army_xp_gain = 0.10 }
+					add_to_variable = { BUL_army_diy_org = 0.04 }
+					add_to_variable = { BUL_army_diy_cas = 0.05 }
+				}
+			}
+			else = {
+				custom_effect_tooltip = BUL_leap_army_joint_blue_tt
+				hidden_effect = {
+					add_to_variable = { BUL_army_xp_gain = 0.10 }
+					add_to_variable = { BUL_army_diy_air_sup = 0.05 }
+					add_to_variable = { BUL_army_diy_naval_dmg = 0.05 }
+				}
+			}
+			force_update_dynamic_modifier = yes
+		}
+	}
+}
+
+BUL_stage2_diplomacy_cat = {
+	# 加入第三国际（pp50，7天 -> 触发苏联同意事件）
+	BUL_s2_join_comintern_dec = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		days_remove = 7
+		fire_only_once = yes
+		visible = {
+			has_country_flag = BUL_s2_can_join_comintern
+			NOT = { is_in_faction_with = SOV }
+		}
+		available = {
+			is_subject = no
+			SOV = {
+				exists = yes
+				is_faction_leader = yes
+				has_government = communism
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		ai_will_do = { factor = 100 }
+		remove_effect = {
+			SOV = { country_event = { id = BUL_tearmoon_s2.6 } }
+		}
+	}
+
+	# 加入圣杯同萌（pp50，7天 -> 触发圣杯王国同意事件）
+	BUL_s2_join_grail_dec = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		days_remove = 7
+		fire_only_once = yes
+		visible = {
+			has_country_flag = BUL_s2_can_join_grail
+			NOT = { is_in_faction_with = ENG }
+		}
+		available = {
+			is_subject = no
+			ENG = {
+				exists = yes
+				is_faction_leader = yes
+				has_government = democratic
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		ai_will_do = { factor = 100 }
+		remove_effect = {
+			ENG = { country_event = { id = BUL_tearmoon_s2.7 } }
+		}
+	}
+
+	# 邀请盟友加入泛巴尔干经济协定（pp10，7天，AI必定接受）
+	BUL_s2_invite_pan_balkan_pact_dec = {
+		icon = GFX_decision_generic_factory
+		cost = 10
+		days_remove = 7
+		target_trigger = {
+			FROM = {
+				exists = yes
+				is_in_faction_with = ROOT
+				NOT = { tag = ROOT }
+				NOT = { has_idea = BUL_pan_balkan_economic_pact_idea }
+			}
+		}
+		visible = {
+			has_country_flag = BUL_s2_pan_balkan_pact_created
+			has_idea = BUL_pan_balkan_economic_pact_idea
+		}
+		available = {
+			FROM = {
+				exists = yes
+				is_in_faction_with = ROOT
+				NOT = { has_idea = BUL_pan_balkan_economic_pact_idea }
+			}
+		}
+		ai_will_do = { factor = 80 }
+		remove_effect = {
+			FROM = { country_event = { id = BUL_tearmoon_s2.8 } }
+		}
+	}
+}
+
+BUL_anti_fascism_crusade_cat = {
+	# 极权主义的审判者：花费50pp，等待30天对欧洲任意未交战极权主义国家宣战
+	BUL_s2_crusade_target_dec = {
+		icon = GFX_decision_generic_ignite_civil_war
+		cost = 50
+		days_remove = 30
+		target_trigger = {
+			FROM = {
+				exists = yes
+				has_government = fascism
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+				capital_scope = { is_on_continent = europe }
+			}
+		}
+		visible = {
+			has_country_flag = BUL_s2_anti_fascism_crusade_unlocked
+		}
+		available = {
+			is_subject = no
+			FROM = {
+				exists = yes
+				has_government = fascism
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+			}
+		}
+		war_with_target_on_remove = yes
+		ai_will_do = {
+			factor = 40
+			modifier = {
+				factor = 0
+				has_war = yes
+			}
+		}
+		remove_effect = {
+			declare_war_on = {
+				target = FROM
+				type = annex_everything
+			}
+		}
+	}
+}

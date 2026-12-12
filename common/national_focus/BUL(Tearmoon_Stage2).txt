@@ -1,0 +1,4036 @@
+# ==================== 迪阿姆帝国 二阶段国策树（人民帝国红线 / 立宪帝国蓝线 + 共享军事与外交线） ====================
+
+focus_tree = {
+	id = BUL_tearmoon_stage2_red_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 15
+			tag = BUL
+			has_country_flag = BUL_stage2_unlocked
+			has_country_flag = BUL_academy_path_monarchical_socialism
+		}
+	}
+	default = no
+	continuous_focus_position = {
+		x = 120
+		y = 1750
+	}
+
+	shared_focus = BUL_s2_mil_root
+	shared_focus = BUL_s2_dip_world_beyond
+	shared_focus = BUL_war_flames_arrived
+
+	focus = {
+		id = BUL_s2_red_peoples_empire
+		icon = GFX_BUL_s2_peoples_empire
+		x = 10
+		y = 0
+		cost = 1
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_s2_red_peoples_empire_tt
+			hidden_effect = {
+				BUL_annex_sunkland_and_remno_effect = yes
+				if = {
+					limit = { is_faction_leader = yes }
+					set_faction_name = BUL_pan_balkan_peoples_alliance
+				}
+				else_if = {
+					limit = { is_in_faction = no }
+					create_faction = BUL_pan_balkan_peoples_alliance
+				}
+				set_cosmetic_tag = BUL_tearmoon_peoples_empire
+				set_country_flag = BUL_s2_red_root_done
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_top_down_reform
+		icon = GFX_focus_SOV_the_supreme_soviet
+		x = -6
+		y = 1
+		relative_position_id = BUL_s2_red_peoples_empire
+		cost = 2
+		prerequisite = {
+			focus = BUL_s2_red_peoples_empire
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			BUL_set_admin_tier6_effect = yes
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_start_now
+		icon = GFX_focus_generic_soviet_politics
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_top_down_reform
+		cost = 2
+		prerequisite = {
+			focus = BUL_s2_red_top_down_reform
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_s2_red_start_now_req_tt
+				has_completed_focus = BUL_s2_red_top_down_reform
+				has_completed_focus = BUL_s2_red_bottom_up_dev
+				has_completed_focus = BUL_s2_red_keep_pushing
+				has_completed_focus = BUL_s2_mil_root
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_s2_unlock_next_leap_tt
+			set_country_flag = BUL_stage2_next_leap_unlocked
+			country_event = { id = BUL_tearmoon_s2.1 }
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_peoples_democracy
+		icon = GFX_goal_support_communism
+		x = -3
+		y = 1
+		relative_position_id = BUL_s2_red_start_now
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_red_start_now
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			add_ideas = BUL_red_soviet_democracy_1
+			add_stability = 0.05
+			add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_expand_soviet
+		icon = GFX_focus_por_workers_of_iberia
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_peoples_democracy
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_peoples_democracy
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_soviet_democracy_1
+				add_idea = BUL_red_soviet_democracy_2
+			}
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_full_participation
+		icon = GFX_goal_generic_national_unity
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_expand_soviet
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_expand_soviet
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_soviet_democracy_2
+				add_idea = BUL_red_soviet_democracy_3
+			}
+			add_war_support = 0.05
+			custom_effect_tooltip = BUL_s2_unlock_leap_admin_tt
+			set_country_flag = BUL_leap_admin_unlocked
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_peoples_stage
+		icon = GFX_focus_SOV_socialism_in_one_country
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_full_participation
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_full_participation
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_soviet_democracy_3
+				add_idea = BUL_red_soviet_democracy_4
+			}
+			add_stability = 0.05
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_admin_revolution
+		icon = GFX_focus_generic_improve_the_administration
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_start_now
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_red_start_now
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			add_ideas = BUL_red_clean_cadres_1
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_anti_corruption
+		icon = GFX_focus_SOV_organize_wreckers
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_admin_revolution
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_admin_revolution
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_clean_cadres_1
+				add_idea = BUL_red_clean_cadres_2
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_reform_bureaucracy
+		icon = GFX_focus_generic_court
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_anti_corruption
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_anti_corruption
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_clean_cadres_2
+				add_idea = BUL_red_clean_cadres_3
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_serve_the_people
+		icon = GFX_goal_generic_propaganda
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_reform_bureaucracy
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_reform_bureaucracy
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_clean_cadres_3
+				add_idea = BUL_red_clean_cadres_4
+			}
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_secure_gains
+		icon = GFX_focus_generic_self_management
+		x = 3
+		y = 1
+		relative_position_id = BUL_s2_red_start_now
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_red_start_now
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			add_ideas = BUL_red_peoples_oversight_1
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_peoples_supervision
+		icon = GFX_focus_generic_support_the_left_right
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_secure_gains
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_secure_gains
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_peoples_oversight_1
+				add_idea = BUL_red_peoples_oversight_2
+			}
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_feedback_channels
+		icon = GFX_focus_generic_treaty
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_peoples_supervision
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_peoples_supervision
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_peoples_oversight_2
+				add_idea = BUL_red_peoples_oversight_3
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_peoples_will
+		icon = GFX_focus_SOV_the_road_of_life
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_feedback_channels
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_feedback_channels
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_peoples_oversight_3
+				add_idea = BUL_red_peoples_oversight_4
+			}
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_shared_tomorrow
+		icon = GFX_focus_SOV_patriarch_of_all_russia
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_serve_the_people
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_peoples_stage
+		}
+		prerequisite = {
+			focus = BUL_s2_red_serve_the_people
+		}
+		prerequisite = {
+			focus = BUL_s2_red_peoples_will
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			add_political_power = 150
+			add_stability = 0.10
+			add_war_support = 0.10
+			add_ideas = BUL_red_shared_tomorrow_idea
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_bottom_up_dev
+		icon = GFX_goal_generic_soviet_construction
+		x = 5
+		y = 1
+		relative_position_id = BUL_s2_red_peoples_empire
+		cost = 2
+		prerequisite = {
+			focus = BUL_s2_red_peoples_empire
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			BUL_set_economy_tier6_effect = yes
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_keep_pushing
+		icon = GFX_focus_SOV_merge_plants
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_bottom_up_dev
+		cost = 2
+		prerequisite = {
+			focus = BUL_s2_red_bottom_up_dev
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			BUL_set_famine_tier6_effect = yes
+			add_ideas = BUL_red_planned_economy_1
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_agri_reform
+		icon = GFX_focus_SOV_breadbasket_of_the_union
+		x = -4
+		y = 1
+		relative_position_id = BUL_s2_red_keep_pushing
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_red_keep_pushing
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_land_reform
+		icon = GFX_focus_generic_land_reclamation
+		x = -1
+		y = 1
+		relative_position_id = BUL_s2_red_agri_reform
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_red_agri_reform
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_ideas = BUL_red_agri_collectives_1
+			add_manpower = 40000
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_strike_landlords
+		icon = GFX_focus_generic_concessions
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_land_reform
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_land_reform
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_agri_collectives_1
+				add_idea = BUL_red_agri_collectives_2
+			}
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_agri_tech
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 1
+		y = 1
+		relative_position_id = BUL_s2_red_agri_reform
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_red_agri_reform
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = BUL_s2_red_agri_tech
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_tractor_stations
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_agri_tech
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_agri_tech
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_new_countryside
+		icon = GFX_focus_generic_public_works
+		x = 0
+		y = 3
+		relative_position_id = BUL_s2_red_agri_reform
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_strike_landlords
+		}
+		prerequisite = {
+			focus = BUL_s2_red_tractor_stations
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_agri_collectives_2
+				add_idea = BUL_red_agri_collectives_3
+			}
+			add_stability = 0.05
+			custom_effect_tooltip = BUL_s2_unlock_leap_economy_tt
+			set_country_flag = BUL_leap_economy_unlocked
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_industry_advance
+		icon = GFX_focus_generic_modernize_industry
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_keep_pushing
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_red_keep_pushing
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_planned_economy_1
+				add_idea = BUL_red_planned_economy_2
+			}
+			add_tech_bonus = {
+				name = BUL_s2_red_industry_advance
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_heavy_industry
+		icon = GFX_goal_generic_construct_mil_factory
+		x = -1
+		y = 1
+		relative_position_id = BUL_s2_red_industry_advance
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_industry_advance
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			48 = {
+				add_resource = { type = steel amount = 16 }
+				add_resource = { type = tungsten amount = 8 }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_modular_zones
+		icon = GFX_focus_generic_industry_3
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_heavy_industry
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_heavy_industry
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			212 = {
+				add_resource = { type = chromium amount = 12 }
+				add_resource = { type = aluminium amount = 10 }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_light_industry
+		icon = GFX_goal_generic_consumer_goods
+		x = 1
+		y = 1
+		relative_position_id = BUL_s2_red_industry_advance
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_red_industry_advance
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_refined_production
+		icon = GFX_goal_generic_production2
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_light_industry
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_light_industry
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = BUL_s2_red_refined_production
+				bonus = 1.0
+				uses = 2
+				category = electronics
+			}
+			add_tech_bonus = {
+				name = BUL_s2_red_synth
+				bonus = 1.0
+				uses = 1
+				category = synth_resources
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_bustling_factories
+		icon = GFX_focus_generic_hydroelectric_energy
+		x = 0
+		y = 3
+		relative_position_id = BUL_s2_red_industry_advance
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_modular_zones
+		}
+		prerequisite = {
+			focus = BUL_s2_red_refined_production
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_planned_economy_2
+				add_idea = BUL_red_planned_economy_3
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_shared_fruits
+		icon = GFX_focus_generic_welfare
+		x = 4
+		y = 1
+		relative_position_id = BUL_s2_red_keep_pushing
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_red_keep_pushing
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			add_ideas = BUL_red_peoples_welfare_1
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_universal_dividend
+		icon = GFX_focus_generic_economic_recovery
+		x = -1
+		y = 1
+		relative_position_id = BUL_s2_red_shared_fruits
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_red_shared_fruits
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_peoples_welfare_1
+				add_idea = BUL_red_peoples_welfare_2
+			}
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_full_welfare
+		icon = GFX_focus_generic_industry_2
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_universal_dividend
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_universal_dividend
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			add_stability = 0.08
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_compulsory_edu
+		icon = GFX_focus_generic_university_2
+		x = 1
+		y = 1
+		relative_position_id = BUL_s2_red_shared_fruits
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_red_shared_fruits
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = BUL_s2_red_compulsory_edu
+				bonus = 1.0
+				uses = 2
+				category = electronics
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_higher_edu
+		icon = GFX_focus_generic_socialist_science
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_compulsory_edu
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_compulsory_edu
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_smiling_people
+		icon = GFX_focus_generic_university_3
+		x = 0
+		y = 3
+		relative_position_id = BUL_s2_red_shared_fruits
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_full_welfare
+		}
+		prerequisite = {
+			focus = BUL_s2_red_higher_edu
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_peoples_welfare_2
+				add_idea = BUL_red_peoples_welfare_3
+			}
+			custom_effect_tooltip = BUL_s2_unlock_leap_famine_tt
+			set_country_flag = BUL_leap_famine_unlocked
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_bright_future
+		icon = GFX_goal_generic_scientific_exchange
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_bustling_factories
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_red_new_countryside
+		}
+		prerequisite = {
+			focus = BUL_s2_red_bustling_factories
+		}
+		prerequisite = {
+			focus = BUL_s2_red_smiling_people
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_red_planned_economy_3
+				add_idea = BUL_red_planned_economy_4
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_crimson_rebirth
+		icon = GFX_focus_SOV_builder_of_the_red_army
+		x = 0
+		y = 8
+		relative_position_id = BUL_s2_red_peoples_empire
+		cost = 2
+		prerequisite = {
+			focus = BUL_s2_red_shared_tomorrow
+		}
+		prerequisite = {
+			focus = BUL_s2_red_bright_future
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			add_political_power = 150
+			add_stability = 0.10
+			add_war_support = 0.10
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_red_equal_homeland
+		icon = GFX_BUL_s2_peoples_empire
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_red_crimson_rebirth
+		cost = 2
+		prerequisite = {
+			focus = BUL_s2_red_crimson_rebirth
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_s2_europe_reborn_req_tt
+				has_completed_focus = BUL_s2_dip_hope_endures
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			add_ideas = BUL_red_equal_homeland_idea
+			add_political_power = 200
+			add_stability = 0.15
+		}
+	}
+}
+
+focus_tree = {
+	id = BUL_tearmoon_stage2_blue_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 15
+			tag = BUL
+			has_country_flag = BUL_stage2_unlocked
+			NOT = { has_country_flag = BUL_academy_path_monarchical_socialism }
+		}
+	}
+	default = no
+	continuous_focus_position = {
+		x = 120
+		y = 1750
+	}
+
+	shared_focus = BUL_s2_mil_root
+	shared_focus = BUL_s2_dip_world_beyond
+	shared_focus = BUL_war_flames_arrived
+
+	focus = {
+		id = BUL_s2_blue_free_empire
+		icon = GFX_BUL_s2_free_empire
+		x = 10
+		y = 0
+		cost = 1
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_s2_blue_free_empire_tt
+			hidden_effect = {
+				BUL_annex_sunkland_and_remno_effect = yes
+				if = {
+					limit = { is_faction_leader = yes }
+					set_faction_name = BUL_pan_balkan_democratic_alliance
+				}
+				else_if = {
+					limit = { is_in_faction = no }
+					create_faction = BUL_pan_balkan_democratic_alliance
+				}
+				set_country_flag = BUL_s2_blue_root_done
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_spring_of_change
+		icon = GFX_goal_support_democracy
+		x = -6
+		y = 1
+		relative_position_id = BUL_s2_blue_free_empire
+		cost = 2
+		prerequisite = {
+			focus = BUL_s2_blue_free_empire
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			BUL_set_admin_tier6_effect = yes
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_truly_arrive
+		icon = GFX_focus_generic_the_giant_wakes
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_spring_of_change
+		cost = 2
+		prerequisite = {
+			focus = BUL_s2_blue_spring_of_change
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_s2_blue_truly_arrive_req_tt
+				has_completed_focus = BUL_s2_blue_spring_of_change
+				has_completed_focus = BUL_s2_blue_econ_miracle
+				has_completed_focus = BUL_s2_blue_start_from_here
+				has_completed_focus = BUL_s2_mil_root
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			custom_effect_tooltip = BUL_s2_unlock_next_leap_tt
+			set_country_flag = BUL_stage2_next_leap_unlocked
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_expand_suffrage
+		icon = GFX_focus_generic_treaty
+		x = -3
+		y = 1
+		relative_position_id = BUL_s2_blue_truly_arrive
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_blue_truly_arrive
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			add_ideas = BUL_blue_constitutional_order_1
+			add_stability = 0.05
+			add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_parliament_reform
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_expand_suffrage
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_expand_suffrage
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_constitutional_order_1
+				add_idea = BUL_blue_constitutional_order_2
+			}
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_full_democracy
+		icon = GFX_goal_generic_national_unity
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_parliament_reform
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_parliament_reform
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_constitutional_order_2
+				add_idea = BUL_blue_constitutional_order_3
+			}
+			add_war_support = 0.05
+			custom_effect_tooltip = BUL_s2_unlock_leap_admin_tt
+			set_country_flag = BUL_leap_admin_unlocked
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_all_peoples_stage
+		icon = GFX_focus_eng_the_sun_never_sets
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_full_democracy
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_full_democracy
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_constitutional_order_3
+				add_idea = BUL_blue_constitutional_order_4
+			}
+			add_stability = 0.05
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_efficient_admin
+		icon = GFX_focus_generic_improve_the_administration
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_truly_arrive
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_blue_truly_arrive
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			add_ideas = BUL_blue_efficient_state_1
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_abolish_old_laws
+		icon = GFX_focus_generic_court
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_efficient_admin
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_efficient_admin
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_efficient_state_1
+				add_idea = BUL_blue_efficient_state_2
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_high_pay_clean_gov
+		icon = GFX_focus_generic_economic_recovery
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_abolish_old_laws
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_abolish_old_laws
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_efficient_state_2
+				add_idea = BUL_blue_efficient_state_3
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_precise_machine
+		icon = GFX_focus_generic_industry_2
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_high_pay_clean_gov
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_high_pay_clean_gov
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_efficient_state_3
+				add_idea = BUL_blue_efficient_state_4
+			}
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_institutional_oversight
+		icon = GFX_focus_generic_self_management
+		x = 3
+		y = 1
+		relative_position_id = BUL_s2_blue_truly_arrive
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_blue_truly_arrive
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			add_ideas = BUL_blue_open_society_1
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_abolish_secret_police
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_institutional_oversight
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_institutional_oversight
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_open_society_1
+				add_idea = BUL_blue_open_society_2
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_free_press
+		icon = GFX_goal_generic_propaganda
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_abolish_secret_police
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_abolish_secret_police
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_open_society_2
+				add_idea = BUL_blue_open_society_3
+			}
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_truly_free_society
+		icon = GFX_focus_generic_league_of_nations
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_free_press
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_free_press
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_open_society_3
+				add_idea = BUL_blue_open_society_4
+			}
+			add_war_support = 0.08
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_spring_footsteps
+		icon = GFX_focus_hol_the_foundations_of_defense
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_precise_machine
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_all_peoples_stage
+		}
+		prerequisite = {
+			focus = BUL_s2_blue_precise_machine
+		}
+		prerequisite = {
+			focus = BUL_s2_blue_truly_free_society
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			add_political_power = 150
+			add_stability = 0.10
+			add_war_support = 0.10
+			add_ideas = BUL_blue_spring_footsteps_idea
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_econ_miracle
+		icon = GFX_focus_generic_industry_1
+		x = 5
+		y = 1
+		relative_position_id = BUL_s2_blue_free_empire
+		cost = 2
+		prerequisite = {
+			focus = BUL_s2_blue_free_empire
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			BUL_set_economy_tier6_effect = yes
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_start_from_here
+		icon = GFX_focus_generic_modernize_industry
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_econ_miracle
+		cost = 2
+		prerequisite = {
+			focus = BUL_s2_blue_econ_miracle
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			BUL_set_famine_tier6_effect = yes
+			add_ideas = BUL_blue_golden_market_1
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_agri_redev
+		icon = GFX_focus_generic_land_reclamation
+		x = -4
+		y = 1
+		relative_position_id = BUL_s2_blue_start_from_here
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_blue_start_from_here
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			every_owned_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 1
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_land_redemption
+		icon = GFX_focus_generic_concessions
+		x = -1
+		y = 1
+		relative_position_id = BUL_s2_blue_agri_redev
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_blue_agri_redev
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_ideas = BUL_blue_modern_farms_1
+			add_manpower = 35000
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_curb_magnates
+		icon = GFX_focus_generic_agricultural_subsidies
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_land_redemption
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_land_redemption
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_modern_farms_1
+				add_idea = BUL_blue_modern_farms_2
+			}
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_mass_mechanization
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 1
+		y = 1
+		relative_position_id = BUL_s2_blue_agri_redev
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_blue_agri_redev
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = BUL_s2_blue_mass_mechanization
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_scaled_production
+		icon = GFX_focus_generic_public_works
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_mass_mechanization
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_mass_mechanization
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_new_rural_trio
+		icon = GFX_focus_generic_rubber
+		x = 0
+		y = 3
+		relative_position_id = BUL_s2_blue_agri_redev
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_curb_magnates
+		}
+		prerequisite = {
+			focus = BUL_s2_blue_scaled_production
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_modern_farms_2
+				add_idea = BUL_blue_modern_farms_3
+			}
+			add_stability = 0.05
+			custom_effect_tooltip = BUL_s2_unlock_leap_economy_tt
+			set_country_flag = BUL_leap_economy_unlocked
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_industry_strive
+		icon = GFX_focus_generic_industry_3
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_start_from_here
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_blue_start_from_here
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_golden_market_1
+				add_idea = BUL_blue_golden_market_2
+			}
+			add_tech_bonus = {
+				name = BUL_s2_blue_industry_strive
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_reshape_heavy
+		icon = GFX_goal_generic_construct_mil_factory
+		x = -1
+		y = 1
+		relative_position_id = BUL_s2_blue_industry_strive
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_industry_strive
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+			}
+			48 = {
+				add_resource = { type = steel amount = 14 }
+				add_resource = { type = tungsten amount = 8 }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_heavy_efficiency
+		icon = GFX_focus_generic_hydroelectric_energy
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_reshape_heavy
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_reshape_heavy
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			212 = {
+				add_resource = { type = chromium amount = 10 }
+				add_resource = { type = aluminium amount = 12 }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_subsidize_light
+		icon = GFX_goal_generic_consumer_goods
+		x = 1
+		y = 1
+		relative_position_id = BUL_s2_blue_industry_strive
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_blue_industry_strive
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_market_goods
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_subsidize_light
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_subsidize_light
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = BUL_s2_blue_market_goods
+				bonus = 1.0
+				uses = 2
+				category = electronics
+			}
+			add_tech_bonus = {
+				name = BUL_s2_blue_synth
+				bonus = 1.0
+				uses = 1
+				category = synth_resources
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_efficient_industry
+		icon = GFX_goal_generic_production2
+		x = 0
+		y = 3
+		relative_position_id = BUL_s2_blue_industry_strive
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_heavy_efficiency
+		}
+		prerequisite = {
+			focus = BUL_s2_blue_market_goods
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 90 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_golden_market_2
+				add_idea = BUL_blue_golden_market_3
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_new_livelihood
+		icon = GFX_focus_generic_welfare
+		x = 4
+		y = 1
+		relative_position_id = BUL_s2_blue_start_from_here
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_blue_start_from_here
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			add_ideas = BUL_blue_prosperous_life_1
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_new_welfare_sys
+		icon = GFX_focus_generic_economic_recovery
+		x = -1
+		y = 1
+		relative_position_id = BUL_s2_blue_new_livelihood
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_blue_new_livelihood
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 75 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_prosperous_life_1
+				add_idea = BUL_blue_prosperous_life_2
+			}
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_tertiary_boom
+		icon = GFX_goal_generic_trade
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_new_welfare_sys
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_new_welfare_sys
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 80 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_value_higher_edu
+		icon = GFX_focus_generic_university_3
+		x = 1
+		y = 1
+		relative_position_id = BUL_s2_blue_new_livelihood
+		cost = 4
+		prerequisite = {
+			focus = BUL_s2_blue_new_livelihood
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_promote_compulsory
+		icon = GFX_focus_generic_university_2
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_value_higher_edu
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_value_higher_edu
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			add_tech_bonus = {
+				name = BUL_s2_blue_promote_compulsory
+				bonus = 1.0
+				uses = 2
+				category = electronics
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_happy_future
+		icon = GFX_goal_generic_scientific_exchange
+		x = 0
+		y = 3
+		relative_position_id = BUL_s2_blue_new_livelihood
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_tertiary_boom
+		}
+		prerequisite = {
+			focus = BUL_s2_blue_promote_compulsory
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 85 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_prosperous_life_2
+				add_idea = BUL_blue_prosperous_life_3
+			}
+			custom_effect_tooltip = BUL_s2_unlock_leap_famine_tt
+			set_country_flag = BUL_leap_famine_unlocked
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_golden_years
+		icon = GFX_focus_generic_the_giant_wakes
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_efficient_industry
+		cost = 5
+		prerequisite = {
+			focus = BUL_s2_blue_new_rural_trio
+		}
+		prerequisite = {
+			focus = BUL_s2_blue_efficient_industry
+		}
+		prerequisite = {
+			focus = BUL_s2_blue_happy_future
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 95 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = BUL_blue_golden_market_3
+				add_idea = BUL_blue_golden_market_4
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_free_rebirth
+		icon = GFX_focus_eng_the_sun_never_sets
+		x = 0
+		y = 8
+		relative_position_id = BUL_s2_blue_free_empire
+		cost = 2
+		prerequisite = {
+			focus = BUL_s2_blue_spring_footsteps
+		}
+		prerequisite = {
+			focus = BUL_s2_blue_golden_years
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			add_political_power = 150
+			add_stability = 0.10
+			add_war_support = 0.10
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = BUL_s2_blue_prosperous_homeland
+		icon = GFX_BUL_s2_free_empire
+		x = 0
+		y = 1
+		relative_position_id = BUL_s2_blue_free_rebirth
+		cost = 2
+		prerequisite = {
+			focus = BUL_s2_blue_free_rebirth
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_s2_europe_reborn_req_tt
+				has_completed_focus = BUL_s2_dip_hope_endures
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			add_ideas = BUL_blue_prosperous_homeland_idea
+			add_political_power = 200
+			add_stability = 0.15
+		}
+	}
+}
+
+# ==================== 二阶段共享军事国策树（26个国策，x = 24..43） ====================
+shared_focus = {
+	id = BUL_s2_mil_root
+	icon = GFX_focus_generic_military_mission
+	x = 34
+	y = 0
+	cost = 2
+	available = {
+		OR = {
+			has_completed_focus = BUL_s2_red_peoples_empire
+			has_completed_focus = BUL_s2_blue_free_empire
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 95 }
+	completion_reward = {
+		BUL_set_army_tier6_effect = yes
+		army_experience = 40
+		navy_experience = 25
+		air_experience = 25
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_on_battlefield
+	icon = GFX_focus_generic_combined_arms
+	x = -5
+	y = 1
+	relative_position_id = BUL_s2_mil_root
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_root
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		army_experience = 35
+		add_doctrine_cost_reduction = {
+			name = BUL_s2_mil_on_battlefield
+			cost_reduction = 0.5
+			uses = 2
+			category = land_doctrine
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_queen_of_battlefield
+	icon = GFX_goal_generic_allies_build_infantry
+	x = -4
+	y = 1
+	relative_position_id = BUL_s2_mil_on_battlefield
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_on_battlefield
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		add_ideas = BUL_s2_army_inf_1
+		add_tech_bonus = {
+			name = BUL_s2_mil_queen_of_battlefield
+			bonus = 1.0
+			uses = 2
+			category = infantry_weapons
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_inf_squads
+	icon = GFX_focus_generic_manpower
+	x = -1
+	y = 1
+	relative_position_id = BUL_s2_mil_queen_of_battlefield
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_queen_of_battlefield
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 75 }
+	completion_reward = {
+		add_tech_bonus = {
+			name = BUL_s2_mil_inf_squads
+			bonus = 1.0
+			uses = 2
+			category = support_tech
+		}
+		army_experience = 25
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_fireteams
+	icon = GFX_goal_generic_army_doctrines
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_mil_inf_squads
+	cost = 5
+	prerequisite = {
+		focus = BUL_s2_mil_inf_squads
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = BUL_s2_army_inf_1
+			add_idea = BUL_s2_army_inf_2
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_inf_weapons
+	icon = GFX_goal_generic_small_arms
+	x = 1
+	y = 1
+	relative_position_id = BUL_s2_mil_queen_of_battlefield
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_queen_of_battlefield
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		add_tech_bonus = {
+			name = BUL_s2_mil_inf_weapons
+			bonus = 1.0
+			uses = 2
+			category = infantry_weapons
+		}
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_artillery_symphony
+	icon = GFX_goal_generic_army_artillery2
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_mil_inf_weapons
+	cost = 5
+	prerequisite = {
+		focus = BUL_s2_mil_inf_weapons
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		add_tech_bonus = {
+			name = BUL_s2_mil_artillery_symphony
+			bonus = 1.0
+			uses = 2
+			category = artillery
+		}
+		add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = BUL }
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_imperial_shield
+	icon = GFX_goal_generic_defence
+	x = 0
+	y = 3
+	relative_position_id = BUL_s2_mil_queen_of_battlefield
+	cost = 5
+	prerequisite = {
+		focus = BUL_s2_mil_fireteams
+	}
+	prerequisite = {
+		focus = BUL_s2_mil_artillery_symphony
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 90 }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = BUL_s2_army_inf_2
+			add_idea = BUL_s2_army_inf_3
+		}
+		custom_effect_tooltip = BUL_s2_unlock_leap_army_tt
+		set_country_flag = BUL_leap_army_unlocked
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_beasts_of_war
+	icon = GFX_goal_generic_army_tanks
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_mil_on_battlefield
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_on_battlefield
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		add_ideas = BUL_s2_army_tank_1
+		add_tech_bonus = {
+			name = BUL_s2_mil_beasts_of_war
+			bonus = 1.0
+			uses = 2
+			category = armor
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_tank_assault
+	icon = GFX_focus_generic_tank_production
+	x = -1
+	y = 1
+	relative_position_id = BUL_s2_mil_beasts_of_war
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_beasts_of_war
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 75 }
+	completion_reward = {
+		army_experience = 30
+		add_doctrine_cost_reduction = {
+			name = BUL_s2_mil_tank_assault
+			cost_reduction = 0.5
+			uses = 1
+			category = land_doctrine
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_heavy_armor
+	icon = GFX_focus_generic_heavy_tank
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_mil_tank_assault
+	cost = 5
+	prerequisite = {
+		focus = BUL_s2_mil_tank_assault
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = BUL_s2_army_tank_1
+			add_idea = BUL_s2_army_tank_2
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_new_tanks
+	icon = GFX_goal_generic_production2
+	x = 1
+	y = 1
+	relative_position_id = BUL_s2_mil_beasts_of_war
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_beasts_of_war
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		add_tech_bonus = {
+			name = BUL_s2_mil_new_tanks
+			bonus = 1.0
+			uses = 2
+			category = armor
+		}
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT }
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_magic_tanks
+	icon = GFX_focus_wonderweapons
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_mil_new_tanks
+	cost = 5
+	prerequisite = {
+		focus = BUL_s2_mil_new_tanks
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		add_tech_bonus = {
+			name = BUL_s2_mil_magic_tanks
+			bonus = 1.25
+			uses = 2
+			category = magic_tank
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_march_to_victory
+	icon = GFX_focus_SOV_penal_battalions
+	x = 0
+	y = 3
+	relative_position_id = BUL_s2_mil_beasts_of_war
+	cost = 5
+	prerequisite = {
+		focus = BUL_s2_mil_heavy_armor
+	}
+	prerequisite = {
+		focus = BUL_s2_mil_magic_tanks
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 90 }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = BUL_s2_army_tank_2
+			add_idea = BUL_s2_army_tank_3
+		}
+		custom_effect_tooltip = BUL_s2_unlock_leap_army_tt
+		set_country_flag = BUL_leap_army_unlocked
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_ghosts_behind
+	icon = GFX_goal_generic_special_forces
+	x = 4
+	y = 1
+	relative_position_id = BUL_s2_mil_on_battlefield
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_on_battlefield
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 75 }
+	completion_reward = {
+		add_ideas = BUL_s2_army_spec_1
+		add_tech_bonus = {
+			name = BUL_s2_mil_ghosts_behind
+			bonus = 1.0
+			uses = 2
+			category = mountaineers_tech
+			category = marine_tech
+			category = para_tech
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_sf_training
+	icon = GFX_focus_generic_military_mission
+	x = -1
+	y = 1
+	relative_position_id = BUL_s2_mil_ghosts_behind
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_ghosts_behind
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 75 }
+	completion_reward = {
+		army_experience = 30
+		add_tech_bonus = {
+			name = BUL_s2_mil_sf_training
+			bonus = 1.0
+			uses = 1
+			category = r56_special_forces_training_tech
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_expand_assault
+	icon = GFX_focus_secret_rearmament
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_mil_sf_training
+	cost = 5
+	prerequisite = {
+		focus = BUL_s2_mil_sf_training
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = BUL_s2_army_spec_1
+			add_idea = BUL_s2_army_spec_2
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_magic_gear_reform
+	icon = GFX_focus_wonderweapons
+	x = 1
+	y = 1
+	relative_position_id = BUL_s2_mil_ghosts_behind
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_ghosts_behind
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		add_tech_bonus = {
+			name = BUL_s2_mil_magic_gear_reform
+			bonus = 1.0
+			uses = 2
+			category = magic_army_tech
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_magic_synergy
+	icon = GFX_focus_generic_combined_arms
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_mil_magic_gear_reform
+	cost = 5
+	prerequisite = {
+		focus = BUL_s2_mil_magic_gear_reform
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		add_tech_bonus = {
+			name = BUL_s2_mil_magic_synergy
+			bonus = 1.0
+			uses = 2
+			category = magic_assault_tech
+			category = magic_artillery_tech
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_infiltrate_rear
+	icon = GFX_goal_generic_special_forces
+	x = 0
+	y = 3
+	relative_position_id = BUL_s2_mil_ghosts_behind
+	cost = 5
+	prerequisite = {
+		focus = BUL_s2_mil_expand_assault
+	}
+	prerequisite = {
+		focus = BUL_s2_mil_magic_synergy
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = BUL_s2_army_spec_2
+			add_idea = BUL_s2_army_spec_3
+		}
+		custom_effect_tooltip = BUL_s2_unlock_leap_army_tt
+		set_country_flag = BUL_leap_army_unlocked
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_black_sea_shore
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 3
+	y = 1
+	relative_position_id = BUL_s2_mil_root
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_root
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 65 }
+	completion_reward = {
+		navy_experience = 35
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT is_coastal = yes }
+			add_extra_state_shared_building_slots = 3
+			add_building_construction = { type = dockyard level = 3 instant_build = yes }
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_green_water_navy
+	icon = GFX_goal_generic_navy_doctrines_tactics
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_mil_black_sea_shore
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_black_sea_shore
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 65 }
+	completion_reward = {
+		add_ideas = BUL_s2_navy_1
+		add_doctrine_cost_reduction = {
+			name = BUL_s2_mil_green_water_navy
+			cost_reduction = 0.5
+			uses = 2
+			category = naval_doctrine
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_undersea_ghosts
+	icon = GFX_goal_generic_navy_submarine
+	x = -1
+	y = 1
+	relative_position_id = BUL_s2_mil_green_water_navy
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_green_water_navy
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 60 }
+	completion_reward = {
+		add_tech_bonus = {
+			name = BUL_s2_mil_undersea_ghosts
+			bonus = 1.0
+			uses = 2
+			category = ss_tech
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_silent_deadly
+	icon = GFX_goal_generic_wolf_pack
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_mil_undersea_ghosts
+	cost = 5
+	prerequisite = {
+		focus = BUL_s2_mil_undersea_ghosts
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 65 }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = BUL_s2_navy_1
+			add_idea = BUL_s2_navy_2
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_fast_surface
+	icon = GFX_goal_generic_navy_cruiser
+	x = 1
+	y = 1
+	relative_position_id = BUL_s2_mil_green_water_navy
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_green_water_navy
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 60 }
+	completion_reward = {
+		add_tech_bonus = {
+			name = BUL_s2_mil_fast_surface
+			bonus = 1.0
+			uses = 2
+			category = dd_tech
+			category = cl_tech
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_naval_expansion
+	icon = GFX_goal_generic_navy_battleship
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_mil_fast_surface
+	cost = 5
+	prerequisite = {
+		focus = BUL_s2_mil_fast_surface
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 65 }
+	completion_reward = {
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT is_coastal = yes }
+			add_extra_state_shared_building_slots = 4
+			add_building_construction = { type = dockyard level = 4 instant_build = yes }
+		}
+		navy_experience = 40
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_calm_seas
+	icon = GFX_goal_generic_navy_doctrines_tactics
+	x = 0
+	y = 3
+	relative_position_id = BUL_s2_mil_green_water_navy
+	cost = 5
+	prerequisite = {
+		focus = BUL_s2_mil_silent_deadly
+	}
+	prerequisite = {
+		focus = BUL_s2_mil_naval_expansion
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 70 }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = BUL_s2_navy_2
+			add_idea = BUL_s2_navy_3
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_under_firmament
+	icon = GFX_goal_generic_build_airforce
+	x = 7
+	y = 1
+	relative_position_id = BUL_s2_mil_root
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_root
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 75 }
+	completion_reward = {
+		air_experience = 35
+		random_owned_controlled_state = {
+			limit = { is_core_of = ROOT }
+			add_building_construction = { type = air_base level = 3 instant_build = yes }
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_guard_blue_sky
+	icon = GFX_goal_generic_air_doctrine
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_mil_under_firmament
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_under_firmament
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 75 }
+	completion_reward = {
+		add_ideas = BUL_s2_air_1
+		add_doctrine_cost_reduction = {
+			name = BUL_s2_mil_guard_blue_sky
+			cost_reduction = 0.5
+			uses = 2
+			category = air_doctrine
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_air_supremacy
+	icon = GFX_goal_generic_air_fighter2
+	x = -1
+	y = 1
+	relative_position_id = BUL_s2_mil_guard_blue_sky
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_guard_blue_sky
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 75 }
+	completion_reward = {
+		add_tech_bonus = {
+			name = BUL_s2_mil_air_supremacy
+			bonus = 1.0
+			uses = 2
+			category = light_fighter
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_clear_homeland_sky
+	icon = GFX_focus_generic_air_defense
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_mil_air_supremacy
+	cost = 5
+	prerequisite = {
+		focus = BUL_s2_mil_air_supremacy
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = BUL_s2_air_1
+			add_idea = BUL_s2_air_2
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_battlefield_support
+	icon = GFX_goal_generic_CAS
+	x = 1
+	y = 1
+	relative_position_id = BUL_s2_mil_guard_blue_sky
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_mil_guard_blue_sky
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 75 }
+	completion_reward = {
+		add_tech_bonus = {
+			name = BUL_s2_mil_battlefield_support
+			bonus = 1.0
+			uses = 2
+			category = cas_bomber
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_death_from_above
+	icon = GFX_goal_generic_air_bomber
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_mil_battlefield_support
+	cost = 5
+	prerequisite = {
+		focus = BUL_s2_mil_battlefield_support
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		add_tech_bonus = {
+			name = BUL_s2_mil_death_from_above
+			bonus = 1.0
+			uses = 2
+			category = magic_airforce_tech
+		}
+		air_experience = 40
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_mil_cloudless_skies
+	icon = GFX_goal_generic_air_fighter2
+	x = 0
+	y = 3
+	relative_position_id = BUL_s2_mil_guard_blue_sky
+	cost = 5
+	prerequisite = {
+		focus = BUL_s2_mil_clear_homeland_sky
+	}
+	prerequisite = {
+		focus = BUL_s2_mil_death_from_above
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = BUL_s2_air_2
+			add_idea = BUL_s2_air_3
+		}
+	}
+}
+
+# ==================== 二阶段共享外交国策树（34个国策，x = 47..63） ====================
+shared_focus = {
+	id = BUL_s2_dip_world_beyond
+	icon = GFX_BUL_s2_world_beyond
+	x = 55
+	y = 0
+	cost = 1
+	available = {
+		has_war = no
+		OR = {
+			has_completed_focus = BUL_s2_red_peoples_empire
+			has_completed_focus = BUL_s2_blue_free_empire
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 90 }
+	completion_reward = {
+		custom_effect_tooltip = BUL_s2_dip_world_beyond_tt
+		hidden_effect = {
+			add_political_power = 50
+			add_war_support = 0.05
+			set_country_flag = BUL_stage2_wartime_hidden
+			if = {
+				limit = { has_dynamic_modifier = { modifier = BUL_our_home_our_faith_dm } }
+				remove_dynamic_modifier = { modifier = BUL_our_home_our_faith_dm }
+			}
+			mark_focus_tree_layout_dirty = yes
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_danube_look
+	icon = GFX_focus_generic_balkan_diplomacy
+	x = -5
+	y = 1
+	relative_position_id = BUL_s2_dip_world_beyond
+	cost = 2
+	prerequisite = {
+		focus = BUL_s2_dip_world_beyond
+	}
+	available = {
+		ROM = { exists = yes }
+	}
+	bypass = {
+		ROM = { exists = no }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		add_political_power = 50
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_rom_dobruja_shame
+	icon = GFX_goal_generic_major_war
+	x = -1
+	y = 1
+	relative_position_id = BUL_s2_dip_danube_look
+	cost = 2
+	prerequisite = {
+		focus = BUL_s2_dip_danube_look
+	}
+	mutually_exclusive = { focus = BUL_s2_dip_rom_new_partner }
+	available = {
+		ROM = {
+			exists = yes
+			NOT = { is_in_faction_with = ROOT }
+		}
+	}
+	bypass = {
+		OR = {
+			ROM = { exists = no }
+			ROM = { is_subject_of = ROOT }
+			has_war_with = ROM
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		772 = { add_core_of = ROOT }
+		create_wargoal = {
+			type = annex_everything
+			target = ROM
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_rom_march_bucharest
+	icon = GFX_focus_generic_combined_arms
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_rom_dobruja_shame
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_rom_dobruja_shame
+	}
+	bypass = {
+		OR = {
+			ROM = { exists = no }
+			ROM = { is_subject_of = ROOT }
+			ROM = { is_in_faction_with = ROOT }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		add_timed_idea = {
+			idea = BUL_s2_march_bucharest_idea
+			days = 100
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_rom_rebuild
+	icon = GFX_focus_generic_public_works
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_rom_march_bucharest
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_rom_march_bucharest
+	}
+	available = {
+		OR = {
+			ROM = { is_subject_of = ROOT }
+			owns_state = 772
+		}
+	}
+	bypass = {
+		ROM = { exists = no }
+		NOT = { owns_state = 772 }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		if = {
+			limit = { ROM = { is_subject_of = ROOT } }
+			ROM = { add_ideas = BUL_s2_reconstruction_bureau_idea }
+			if = {
+				limit = { ROM = { owns_state = 772 } }
+				transfer_state = 772
+			}
+		}
+		else_if = {
+			limit = { owns_state = 772 }
+			772 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			every_owned_state = {
+				limit = { is_core_of = ROM NOT = { is_core_of = ROOT } }
+				add_compliance = 20
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_rom_new_partner
+	icon = GFX_goal_generic_improve_relations
+	x = 1
+	y = 1
+	relative_position_id = BUL_s2_dip_danube_look
+	cost = 2
+	prerequisite = {
+		focus = BUL_s2_dip_danube_look
+	}
+	mutually_exclusive = { focus = BUL_s2_dip_rom_dobruja_shame }
+	available = {
+		ROM = {
+			exists = yes
+			is_in_faction = no
+			is_subject = no
+			has_government = ROOT
+			NOT = { has_war_with = ROOT }
+		}
+	}
+	bypass = {
+		OR = {
+			ROM = { exists = no }
+			ROM = { is_in_faction_with = ROOT }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 75 }
+	completion_reward = {
+		772 = { add_core_of = ROOT }
+		ROM = { country_event = { id = BUL_tearmoon_s2.2 } }
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_rom_dobruja_talks
+	icon = GFX_focus_generic_diplomatic_treaty
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_rom_new_partner
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_rom_new_partner
+	}
+	available = {
+		ROM = { is_in_faction_with = ROOT }
+	}
+	bypass = {
+		OR = {
+			ROM = { exists = no }
+			owns_state = 772
+			NOT = { ROM = { owns_state = 772 } }
+			has_country_flag = BUL_rom_refused_alliance
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 75 }
+	completion_reward = {
+		ROM = { country_event = { id = BUL_tearmoon_s2.3 } }
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_rom_econ_partner
+	icon = GFX_goal_generic_positive_trade_relations
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_rom_dobruja_talks
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_rom_dobruja_talks
+	}
+	available = {
+		ROM = { is_in_faction_with = ROOT }
+	}
+	bypass = {
+		OR = {
+			ROM = { exists = no }
+			has_war_with = ROM
+			has_country_flag = BUL_rom_refused_alliance
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		add_ideas = BUL_s2_rom_econ_coop_idea
+		ROM = { add_ideas = BUL_s2_rom_econ_coop_idea }
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_gre_southern_threat
+	icon = GFX_focus_generic_strike_at_democracy1
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_world_beyond
+	cost = 2
+	prerequisite = {
+		focus = BUL_s2_dip_world_beyond
+	}
+	available = {
+		GRE = {
+			exists = yes
+			is_subject = no
+		}
+	}
+	bypass = {
+		OR = {
+			GRE = { exists = no }
+			GRE = { is_subject = yes }
+			GRE = { is_in_faction_with = ROOT }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		184 = { add_core_of = ROOT }
+		769 = { add_core_of = ROOT }
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_gre_cross_mountains
+	icon = GFX_goal_generic_special_forces
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_gre_southern_threat
+	cost = 2
+	prerequisite = {
+		focus = BUL_s2_dip_gre_southern_threat
+	}
+	bypass = {
+		OR = {
+			GRE = { exists = no }
+			GRE = { is_subject_of = ROOT }
+			GRE = { is_in_faction_with = ROOT }
+			has_war_with = GRE
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		create_wargoal = {
+			type = annex_everything
+			target = GRE
+		}
+		add_timed_idea = {
+			idea = BUL_s2_over_mountains_idea
+			days = 100
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_gre_to_aegean
+	icon = GFX_goal_generic_major_war
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_gre_cross_mountains
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_gre_cross_mountains
+	}
+	bypass = {
+		OR = {
+			GRE = { exists = no }
+			GRE = { is_subject_of = ROOT }
+			GRE = { is_in_faction_with = ROOT }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		add_timed_idea = {
+			idea = BUL_s2_to_aegean_idea
+			days = 100
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_gre_rebuild
+	icon = GFX_focus_generic_public_works
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_gre_to_aegean
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_gre_to_aegean
+	}
+	available = {
+		OR = {
+			GRE = { is_subject_of = ROOT }
+			AND = {
+				owns_state = 184
+				owns_state = 769
+			}
+		}
+	}
+	bypass = {
+		OR = {
+			AND = {
+				GRE = { exists = no }
+				NOT = { owns_state = 184 }
+				NOT = { owns_state = 769 }
+			}
+			GRE = { is_subject = yes NOT = { is_subject_of = ROOT } }
+			GRE = { is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		if = {
+			limit = { GRE = { is_subject_of = ROOT } }
+			GRE = { add_ideas = BUL_s2_reconstruction_bureau_idea }
+		}
+		else = {
+			184 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			769 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			every_owned_state = {
+				limit = { is_core_of = GRE NOT = { is_core_of = ROOT } }
+				add_compliance = 20
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_tur_eastern_republic
+	icon = GFX_focus_generic_balkan_diplomacy
+	x = 5
+	y = 1
+	relative_position_id = BUL_s2_dip_world_beyond
+	cost = 2
+	prerequisite = {
+		focus = BUL_s2_dip_world_beyond
+	}
+	available = {
+		TUR = { exists = yes }
+	}
+	bypass = {
+		TUR = { exists = no }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		add_political_power = 50
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_tur_false_republic
+	icon = GFX_goal_generic_major_war
+	x = -1
+	y = 1
+	relative_position_id = BUL_s2_dip_tur_eastern_republic
+	cost = 2
+	prerequisite = {
+		focus = BUL_s2_dip_tur_eastern_republic
+	}
+	mutually_exclusive = { focus = BUL_s2_dip_tur_common_ground }
+	available = {
+		TUR = {
+			exists = yes
+			NOT = { is_in_faction_with = ROOT }
+		}
+	}
+	bypass = {
+		OR = {
+			TUR = { exists = no }
+			TUR = { is_subject_of = ROOT }
+			has_war_with = TUR
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		341 = { add_core_of = ROOT }
+		773 = { add_core_of = ROOT }
+		create_wargoal = {
+			type = annex_everything
+			target = TUR
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_tur_avenge_adrianople
+	icon = GFX_focus_generic_combined_arms
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_tur_false_republic
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_tur_false_republic
+	}
+	bypass = {
+		OR = {
+			TUR = { exists = no }
+			TUR = { is_subject_of = ROOT }
+			TUR = { is_in_faction_with = ROOT }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		add_timed_idea = {
+			idea = BUL_s2_wrath_adrianople_idea
+			days = 100
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_tur_beyond_strait
+	icon = GFX_BUL_s2_tur_strait
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_tur_avenge_adrianople
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_tur_avenge_adrianople
+	}
+	available = {
+		OR = {
+			TUR = { is_subject_of = ROOT }
+			owns_state = 773
+			owns_state = 341
+		}
+	}
+	bypass = {
+		TUR = { exists = no }
+		NOT = { owns_state = 773 }
+		NOT = { owns_state = 341 }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		if = {
+			limit = { TUR = { is_subject_of = ROOT } }
+			TUR = { add_ideas = BUL_s2_reconstruction_bureau_idea }
+		}
+		else = {
+			every_owned_state = {
+				limit = { is_core_of = TUR NOT = { is_core_of = ROOT } }
+				add_compliance = 20
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					owns_state = 773
+					TUR = { is_subject_of = ROOT owns_state = 773 }
+				}
+			}
+			773 = { set_state_name = STATE_773_SAINT_MIA }
+			set_province_name = { id = 9833 name = VICTORY_POINTS_9833_SAINT_MIA }
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_tur_common_ground
+	icon = GFX_goal_generic_improve_relations
+	x = 1
+	y = 1
+	relative_position_id = BUL_s2_dip_tur_eastern_republic
+	cost = 2
+	prerequisite = {
+		focus = BUL_s2_dip_tur_eastern_republic
+	}
+	mutually_exclusive = { focus = BUL_s2_dip_tur_false_republic }
+	available = {
+		TUR = {
+			exists = yes
+			is_in_faction = no
+			is_subject = no
+			has_government = ROOT
+			NOT = { has_war_with = ROOT }
+		}
+	}
+	bypass = {
+		OR = {
+			TUR = { exists = no }
+			TUR = { is_in_faction_with = ROOT }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 75 }
+	completion_reward = {
+		341 = { add_core_of = ROOT }
+		TUR = { country_event = { id = BUL_tearmoon_s2.4 } }
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_tur_adrianople_talks
+	icon = GFX_focus_generic_diplomatic_treaty
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_tur_common_ground
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_tur_common_ground
+	}
+	available = {
+		TUR = { is_in_faction_with = ROOT }
+	}
+	bypass = {
+		OR = {
+			TUR = { exists = no }
+			owns_state = 341
+			NOT = { TUR = { owns_state = 341 } }
+			has_country_flag = BUL_tur_refused_alliance
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 75 }
+	completion_reward = {
+		TUR = { country_event = { id = BUL_tearmoon_s2.5 } }
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_tur_eastern_partner
+	icon = GFX_goal_generic_positive_trade_relations
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_tur_adrianople_talks
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_tur_adrianople_talks
+	}
+	available = {
+		TUR = { is_in_faction_with = ROOT }
+	}
+	bypass = {
+		OR = {
+			TUR = { exists = no }
+			has_war_with = TUR
+			has_country_flag = BUL_tur_refused_alliance
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		add_ideas = BUL_s2_tur_econ_coop_idea
+		TUR = { add_ideas = BUL_s2_tur_econ_coop_idea }
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_guardian_balkans
+	icon = GFX_BUL_s2_guardian_of_balkans
+	x = 0
+	y = 5
+	relative_position_id = BUL_s2_dip_world_beyond
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_dip_rom_rebuild
+		focus = BUL_s2_dip_rom_econ_partner
+	}
+	prerequisite = {
+		focus = BUL_s2_dip_gre_rebuild
+	}
+	prerequisite = {
+		focus = BUL_s2_dip_tur_beyond_strait
+		focus = BUL_s2_dip_tur_eastern_partner
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 95 }
+	completion_reward = {
+		add_ideas = BUL_s2_guardian_balkans_1
+		add_political_power = 100
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_handle_kivotos
+	icon = GFX_goal_generic_major_war
+	x = -2
+	y = 1
+	relative_position_id = BUL_s2_dip_guardian_balkans
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_guardian_balkans
+	}
+	available = {
+		YUG = {
+			exists = yes
+			is_subject = no
+			NOT = { is_in_faction_with = ROOT }
+		}
+	}
+	bypass = {
+		OR = {
+			YUG = { exists = no }
+			YUG = { is_subject = yes }
+			YUG = { is_in_faction_with = ROOT }
+			has_war_with = YUG
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		create_wargoal = {
+			type = annex_everything
+			target = YUG
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_face_gemland
+	icon = GFX_goal_generic_major_war
+	x = 2
+	y = 1
+	relative_position_id = BUL_s2_dip_guardian_balkans
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_guardian_balkans
+	}
+	available = {
+		HUN = {
+			exists = yes
+			is_subject = no
+			NOT = { is_in_faction_with = ROOT }
+		}
+	}
+	bypass = {
+		OR = {
+			HUN = { exists = no }
+			HUN = { is_subject = yes }
+			HUN = { is_in_faction_with = ROOT }
+			has_war_with = HUN
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 80 }
+	completion_reward = {
+		create_wargoal = {
+			type = annex_everything
+			target = HUN
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_peoples_union
+	icon = GFX_focus_generic_join_comintern
+	x = -4
+	y = 2
+	relative_position_id = BUL_s2_dip_guardian_balkans
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_handle_kivotos
+	}
+	prerequisite = {
+		focus = BUL_s2_dip_face_gemland
+	}
+	mutually_exclusive = { focus = BUL_s2_dip_keep_promise }
+	mutually_exclusive = { focus = BUL_s2_dip_free_world }
+	available = {
+		is_subject = no
+		has_government = communism
+		SOV = {
+			exists = yes
+			is_subject = no
+			has_government = communism
+			is_faction_leader = yes
+			NOT = { has_war_with = ROOT }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		custom_effect_tooltip = BUL_s2_unlock_join_comintern_tt
+		set_country_flag = BUL_s2_can_join_comintern
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_sov_pol_coop
+	icon = GFX_focus_chi_mission_to_the_soviet_union
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_peoples_union
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_peoples_union
+	}
+	bypass = {
+		OR = {
+			SOV = { exists = no }
+			has_war_with = SOV
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		add_timed_idea = {
+			idea = BUL_s2_sov_pol_coop_idea
+			days = 200
+		}
+		add_political_power = 75
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_sov_econ_package
+	icon = GFX_goal_generic_soviet_construction
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_sov_pol_coop
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_sov_pol_coop
+	}
+	bypass = {
+		OR = {
+			SOV = { exists = no }
+			has_war_with = SOV
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		custom_effect_tooltip = BUL_s2_join_cmea_tt
+		hidden_effect = {
+			set_variable = { economy_faction_var = token:eco_CMEA }
+			add_ideas = SOV_comecon_buff
+			comecon_effect = yes
+		}
+		add_timed_idea = {
+			idea = BUL_s2_sov_econ_deal_idea
+			days = 200
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_keep_promise
+	icon = GFX_focus_generic_little_entente
+	x = 0
+	y = 2
+	relative_position_id = BUL_s2_dip_guardian_balkans
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_handle_kivotos
+	}
+	prerequisite = {
+		focus = BUL_s2_dip_face_gemland
+	}
+	mutually_exclusive = { focus = BUL_s2_dip_peoples_union }
+	mutually_exclusive = { focus = BUL_s2_dip_free_world }
+	available = {
+		is_subject = no
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 75 }
+	completion_reward = {
+		swap_ideas = {
+			remove_idea = BUL_s2_guardian_balkans_1
+			add_idea = BUL_s2_guardian_balkans_2
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_pan_balkan_pact
+	icon = GFX_goal_generic_trade
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_keep_promise
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_keep_promise
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		custom_effect_tooltip = BUL_s2_create_pan_balkan_pact_tt
+		BUL_join_pan_balkan_economic_pact_effect = yes
+		set_country_flag = BUL_s2_pan_balkan_pact_created
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_free_world
+	icon = GFX_goal_generic_major_alliance
+	x = 4
+	y = 2
+	relative_position_id = BUL_s2_dip_guardian_balkans
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_handle_kivotos
+	}
+	prerequisite = {
+		focus = BUL_s2_dip_face_gemland
+	}
+	mutually_exclusive = { focus = BUL_s2_dip_peoples_union }
+	mutually_exclusive = { focus = BUL_s2_dip_keep_promise }
+	available = {
+		is_subject = no
+		has_government = democratic
+		ENG = {
+			exists = yes
+			is_subject = no
+			has_government = democratic
+			is_faction_leader = yes
+			NOT = { has_war_with = ROOT }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		custom_effect_tooltip = BUL_s2_unlock_join_grail_tt
+		set_country_flag = BUL_s2_can_join_grail
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_eng_scholars
+	icon = GFX_focus_chi_british_cooperation
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_free_world
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_free_world
+	}
+	bypass = {
+		OR = {
+			ENG = { exists = no }
+			has_war_with = ENG
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		add_timed_idea = {
+			idea = BUL_s2_eng_scholars_idea
+			days = 200
+		}
+		add_political_power = 75
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_open_to_wto
+	icon = GFX_goal_generic_positive_trade_relations
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_eng_scholars
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_eng_scholars
+	}
+	bypass = {
+		OR = {
+			ENG = { exists = no }
+			has_war_with = ENG
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		custom_effect_tooltip = BUL_s2_join_wto_tt
+		hidden_effect = {
+			set_variable = { economy_faction_var = token:eco_WTO }
+			add_ideas = ENG_idea_wto
+			wto_effect = yes
+		}
+		add_timed_idea = {
+			idea = BUL_s2_eng_econ_deal_idea
+			days = 200
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_contain_dvl
+	icon = GFX_focus_attack_germany
+	x = -2
+	y = 5
+	relative_position_id = BUL_s2_dip_guardian_balkans
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_dip_sov_pol_coop
+		focus = BUL_s2_dip_pan_balkan_pact
+		focus = BUL_s2_dip_eng_scholars
+	}
+	available = {
+		DVL = {
+			exists = yes
+			NOT = { has_war_with = ROOT }
+			NOT = { is_in_faction_with = ROOT }
+		}
+	}
+	bypass = {
+		OR = {
+			DVL = { exists = no }
+			DVL = { is_subject_of = ROOT }
+			DVL = { is_in_faction_with = ROOT }
+			DVL = { NOT = { has_government = fascism } }
+			has_war_with = DVL
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		create_wargoal = {
+			type = annex_everything
+			target = DVL
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_anti_dvl_offensive
+	icon = GFX_focus_wonderweapons
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_contain_dvl
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_contain_dvl
+	}
+	available = {
+		has_war_with = DVL
+	}
+	bypass = {
+		OR = {
+			DVL = { exists = no }
+			DVL = { is_subject_of = ROOT }
+			DVL = { is_in_faction_with = ROOT }
+			DVL = { NOT = { has_government = fascism } }
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 90 }
+	completion_reward = {
+		add_timed_idea = {
+			idea = BUL_s2_anti_dvl_offensive_idea
+			days = 100
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_strike_fascism
+	icon = GFX_focus_generic_anti_fascist_diplomacy
+	x = 2
+	y = 5
+	relative_position_id = BUL_s2_dip_guardian_balkans
+	cost = 4
+	prerequisite = {
+		focus = BUL_s2_dip_sov_pol_coop
+		focus = BUL_s2_dip_pan_balkan_pact
+		focus = BUL_s2_dip_eng_scholars
+	}
+	available = {
+		any_country = {
+			exists = yes
+			is_subject = no
+			has_government = fascism
+			NOT = { is_in_faction_with = ROOT }
+			capital_scope = { is_on_continent = europe }
+		}
+	}
+	bypass = {
+		NOT = {
+			any_country = {
+				exists = yes
+				is_subject = no
+				has_government = fascism
+				NOT = { is_in_faction_with = ROOT }
+				capital_scope = { is_on_continent = europe }
+			}
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 85 }
+	completion_reward = {
+		custom_effect_tooltip = BUL_s2_unlock_anti_fascism_cat_tt
+		set_country_flag = BUL_s2_anti_fascism_crusade_unlocked
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_anti_fascist_propaganda
+	icon = GFX_goal_generic_propaganda
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_strike_fascism
+	cost = 3
+	prerequisite = {
+		focus = BUL_s2_dip_strike_fascism
+	}
+	available = {
+		any_enemy_country = {
+			has_government = fascism
+		}
+	}
+	bypass = {
+		NOT = {
+			any_country = {
+				exists = yes
+				is_subject = no
+				has_government = fascism
+				NOT = { is_in_faction_with = ROOT }
+				capital_scope = { is_on_continent = europe }
+			}
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 90 }
+	completion_reward = {
+		add_timed_idea = {
+			idea = BUL_s2_anti_fascist_propaganda_idea
+			days = 100
+		}
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_evil_gone
+	icon = GFX_focus_generic_league_of_nations
+	x = 0
+	y = 7
+	relative_position_id = BUL_s2_dip_guardian_balkans
+	cost = 2
+	prerequisite = {
+		focus = BUL_s2_dip_anti_dvl_offensive
+	}
+	prerequisite = {
+		focus = BUL_s2_dip_anti_fascist_propaganda
+	}
+	available = {
+		has_war = no
+		custom_trigger_tooltip = {
+			tooltip = BUL_s2_no_eu_fascists_tt
+		NOT = {
+			any_country = {
+				exists = yes
+				is_subject = no
+				has_government = fascism
+				NOT = { is_in_faction_with = ROOT }
+				capital_scope = { is_on_continent = europe }
+			}
+		}
+		}
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 100 }
+	completion_reward = {
+		add_ideas = BUL_s2_europe_rebuilder_idea
+		add_stability = 0.10
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_hope_endures
+	icon = GFX_BUL_rewind_expected_tomorrow
+	x = 0
+	y = 1
+	relative_position_id = BUL_s2_dip_evil_gone
+	cost = 2
+	prerequisite = {
+		focus = BUL_s2_dip_evil_gone
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 100 }
+	completion_reward = {
+		custom_effect_tooltip = BUL_s2_dip_hope_endures_tt
+		hidden_effect = {
+			set_country_flag = BUL_stage2_europe_reborn
+			country_event = { id = BUL_tearmoon_s2.20 days = 1 }
+		}
+	}
+}
