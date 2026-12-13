@@ -402,6 +402,7 @@ BUL_stage2_next_leap_cat = {
 					add_to_variable = { BUL_army_defence = 0.05 }
 					add_to_variable = { BUL_army_conscription = 0.06 }
 					add_to_variable = { BUL_army_diy_org_regain = 0.04 }
+					add_to_variable = { BUL_army_diy_reinforce = 0.015 }
 				}
 			}
 			else = {
@@ -410,6 +411,7 @@ BUL_stage2_next_leap_cat = {
 					add_to_variable = { BUL_army_defence = 0.04 }
 					add_to_variable = { BUL_army_conscription = 0.04 }
 					add_to_variable = { BUL_army_diy_org_regain = 0.05 }
+					add_to_variable = { BUL_army_diy_reinforce = 0.01 }
 				}
 			}
 			force_update_dynamic_modifier = yes
@@ -533,107 +535,6 @@ BUL_stage2_diplomacy_cat = {
 		ai_will_do = { factor = 80 }
 		remove_effect = {
 			FROM = { country_event = { id = BUL_tearmoon_s2.8 } }
-		}
-	}
-
-	# -------- 地区整合决议（50 PP，50 天 -> 获得对应地区核心） --------
-	BUL_s2_integrate_772 = {
-		icon = GFX_decision_generic_nationalism
-		cost = 50
-		days_remove = 50
-		fire_only_once = yes
-		highlight_states = { highlight_state_targets = { state = 772 } }
-		visible = {
-			has_country_flag = BUL_s2_can_integrate_dobruja
-			NOT = { 772 = { is_core_of = ROOT } }
-		}
-		available = {
-			owns_state = 772
-			controls_state = 772
-		}
-		ai_will_do = { factor = 90 }
-		remove_effect = {
-			772 = { add_core_of = ROOT }
-		}
-	}
-
-	BUL_s2_integrate_184 = {
-		icon = GFX_decision_generic_nationalism
-		cost = 50
-		days_remove = 50
-		fire_only_once = yes
-		highlight_states = { highlight_state_targets = { state = 184 } }
-		visible = {
-			has_country_flag = BUL_s2_can_integrate_greece
-			NOT = { 184 = { is_core_of = ROOT } }
-		}
-		available = {
-			owns_state = 184
-			controls_state = 184
-		}
-		ai_will_do = { factor = 90 }
-		remove_effect = {
-			184 = { add_core_of = ROOT }
-		}
-	}
-
-	BUL_s2_integrate_769 = {
-		icon = GFX_decision_generic_nationalism
-		cost = 50
-		days_remove = 50
-		fire_only_once = yes
-		highlight_states = { highlight_state_targets = { state = 769 } }
-		visible = {
-			has_country_flag = BUL_s2_can_integrate_greece
-			NOT = { 769 = { is_core_of = ROOT } }
-		}
-		available = {
-			owns_state = 769
-			controls_state = 769
-		}
-		ai_will_do = { factor = 90 }
-		remove_effect = {
-			769 = { add_core_of = ROOT }
-		}
-	}
-
-	BUL_s2_integrate_341 = {
-		icon = GFX_decision_generic_nationalism
-		cost = 50
-		days_remove = 50
-		fire_only_once = yes
-		highlight_states = { highlight_state_targets = { state = 341 } }
-		visible = {
-			has_country_flag = BUL_s2_can_integrate_turkey
-			NOT = { 341 = { is_core_of = ROOT } }
-		}
-		available = {
-			owns_state = 341
-			controls_state = 341
-		}
-		ai_will_do = { factor = 90 }
-		remove_effect = {
-			341 = { add_core_of = ROOT }
-		}
-	}
-
-	BUL_s2_integrate_773 = {
-		icon = GFX_decision_generic_nationalism
-		cost = 50
-		days_remove = 50
-		fire_only_once = yes
-		highlight_states = { highlight_state_targets = { state = 773 } }
-		visible = {
-			has_country_flag = BUL_s2_can_integrate_turkey
-			NOT = { 773 = { is_core_of = ROOT } }
-		}
-		available = {
-			owns_state = 773
-			controls_state = 773
-		}
-		ai_will_do = { factor = 90 }
-		remove_effect = {
-			773 = { add_core_of = ROOT }
 		}
 	}
 }

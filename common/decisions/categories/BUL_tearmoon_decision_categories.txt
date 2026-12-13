@@ -48,9 +48,6 @@ BUL_stage2_diplomacy_cat = {
 			has_country_flag = BUL_s2_can_join_comintern
 			has_country_flag = BUL_s2_can_join_grail
 			has_country_flag = BUL_s2_pan_balkan_pact_created
-			has_country_flag = BUL_s2_can_integrate_dobruja
-			has_country_flag = BUL_s2_can_integrate_greece
-			has_country_flag = BUL_s2_can_integrate_turkey
 		}
 	}
 }

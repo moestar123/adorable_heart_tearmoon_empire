@@ -331,6 +331,7 @@ BUL_imperial_army_dm_7 = {
 	breakthrough_factor = BUL_army_diy_breakthrough
 	planning_speed = BUL_army_diy_planning
 	army_org_regain = BUL_army_diy_org_regain
+	land_reinforce_rate = BUL_army_diy_reinforce
 	army_org_factor = BUL_army_diy_org
 	air_cas_present_factor = BUL_army_diy_cas
 	air_superiority_efficiency = BUL_army_diy_air_sup

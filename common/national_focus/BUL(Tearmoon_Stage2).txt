@@ -2981,8 +2981,7 @@ shared_focus = {
 				add_compliance = 20
 			}
 		}
-		custom_effect_tooltip = BUL_s2_unlock_integrate_772_tt
-		set_country_flag = BUL_s2_can_integrate_dobruja
+		772 = { enable_state_integration_80_compliance = yes }
 	}
 }
 
@@ -3079,8 +3078,7 @@ shared_focus = {
 	completion_reward = {
 		add_ideas = BUL_s2_rom_econ_coop_idea
 		ROM = { add_ideas = BUL_s2_rom_econ_coop_idea }
-		custom_effect_tooltip = BUL_s2_unlock_integrate_772_tt
-		set_country_flag = BUL_s2_can_integrate_dobruja
+		772 = { enable_state_integration_80_compliance = yes }
 	}
 }
 
@@ -3233,8 +3231,8 @@ shared_focus = {
 				add_compliance = 20
 			}
 		}
-		custom_effect_tooltip = BUL_s2_unlock_integrate_gre_tt
-		set_country_flag = BUL_s2_can_integrate_greece
+		184 = { enable_state_integration_80_compliance = yes }
+		769 = { enable_state_integration_80_compliance = yes }
 	}
 }
 
@@ -3377,8 +3375,8 @@ shared_focus = {
 			773 = { set_state_name = STATE_773_SAINT_MIA }
 			set_province_name = { id = 9833 name = VICTORY_POINTS_9833_SAINT_MIA }
 		}
-		custom_effect_tooltip = BUL_s2_unlock_integrate_tur_tt
-		set_country_flag = BUL_s2_can_integrate_turkey
+		341 = { enable_state_integration_80_compliance = yes }
+		773 = { enable_state_integration_80_compliance = yes }
 	}
 }
 
@@ -3475,8 +3473,8 @@ shared_focus = {
 	completion_reward = {
 		add_ideas = BUL_s2_tur_econ_coop_idea
 		TUR = { add_ideas = BUL_s2_tur_econ_coop_idea }
-		custom_effect_tooltip = BUL_s2_unlock_integrate_tur_tt
-		set_country_flag = BUL_s2_can_integrate_turkey
+		341 = { enable_state_integration_80_compliance = yes }
+		773 = { enable_state_integration_80_compliance = yes }
 	}
 }
 

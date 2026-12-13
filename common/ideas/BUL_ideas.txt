@@ -225,6 +225,7 @@ ideas = {
 				air_mastery_gain_factor = 0.10
 				army_org_factor = 0.10
 				army_org_regain = 0.05
+				land_reinforce_rate = 0.03
 			}
 		}
 
@@ -281,6 +282,7 @@ ideas = {
 				planning_speed = 0.15
 				max_planning_factor = 0.10
 				breakthrough_factor = 0.10
+				land_reinforce_rate = 0.05
 			}
 		}
 
@@ -974,6 +976,7 @@ ideas = {
 			modifier = {
 				army_infantry_attack_factor = 0.05
 				army_infantry_defence_factor = 0.05
+				land_reinforce_rate = 0.02
 			}
 		}
 		BUL_s2_army_inf_2 = {
@@ -986,6 +989,7 @@ ideas = {
 				army_infantry_attack_factor = 0.10
 				army_infantry_defence_factor = 0.10
 				army_artillery_attack_factor = 0.10
+				land_reinforce_rate = 0.04
 			}
 		}
 		BUL_s2_army_inf_3 = {
@@ -998,6 +1002,7 @@ ideas = {
 				army_infantry_defence_factor = 0.15
 				army_artillery_attack_factor = 0.15
 				max_dig_in_factor = 0.15
+				land_reinforce_rate = 0.06
 			}
 		}
 
@@ -1022,6 +1027,7 @@ ideas = {
 				army_armor_defence_factor = 0.10
 				army_armor_speed_factor = 0.10
 				breakthrough_factor = 0.08
+				land_reinforce_rate = 0.02
 			}
 		}
 		BUL_s2_army_tank_3 = {
@@ -1035,6 +1041,7 @@ ideas = {
 				army_armor_speed_factor = 0.15
 				breakthrough_factor = 0.15
 				mechanized_attack_factor = 0.10
+				land_reinforce_rate = 0.03
 			}
 		}
 
@@ -1059,6 +1066,7 @@ ideas = {
 				special_forces_attack_factor = 0.10
 				special_forces_defence_factor = 0.10
 				supply_consumption_factor = -0.05
+				land_reinforce_rate = 0.01
 			}
 		}
 		BUL_s2_army_spec_3 = {
@@ -1072,6 +1080,7 @@ ideas = {
 				special_forces_defence_factor = 0.15
 				coordination_bonus = 0.10
 				supply_consumption_factor = -0.10
+				land_reinforce_rate = 0.03
 			}
 		}
 
