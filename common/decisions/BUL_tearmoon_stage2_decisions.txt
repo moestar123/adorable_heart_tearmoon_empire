@@ -1,22 +1,24 @@
-# ==================== 迪阿姆帝国 二阶段决议（帝国的下一步跨越 DIY / 对外事务 / 极权主义的审判者） ====================
+# ==================== 迪阿姆帝国 二阶段决议（帝国的下一步跨越 DIY / 对外事务与地区整合 / 极权主义的审判者） ====================
 
 BUL_stage2_next_leap_cat = {
-	# -------- 行政体系 DIY（首次点击晋升七级「世界楷模」，红蓝特化数值有区分，红线略强） --------
+	# -------- 行政体系 DIY（14天执行，完成后直接进入冷却且保持可见以显示剩余天数；首次晋升七级「世界楷模」） --------
 	BUL_leap_admin_coord = {
 		icon = GFX_decision_generic_political_discourse
 		cost = 60
-		days_re_enable = 90
+		days_remove = 14
 		visible = {
 			has_country_flag = BUL_leap_admin_unlocked
 			check_variable = { BUL_leap_admin_coord_cnt < 4 }
 		}
 		available = {
+			NOT = { has_country_flag = BUL_leap_admin_coord_cd }
 			check_variable = { BUL_leap_admin_coord_cnt < 4 }
 		}
 		ai_will_do = { factor = 40 }
-		complete_effect = {
+		remove_effect = {
 			BUL_promote_admin_to_tier7_effect = yes
 			add_to_variable = { BUL_leap_admin_coord_cnt = 1 }
+			set_country_flag = { flag = BUL_leap_admin_coord_cd days = 90 value = 1 }
 			if = {
 				limit = { has_government = communism }
 				custom_effect_tooltip = BUL_leap_admin_coord_red_tt
@@ -41,18 +43,20 @@ BUL_stage2_next_leap_cat = {
 	BUL_leap_admin_consensus = {
 		icon = GFX_decision_generic_nationalism
 		cost = 60
-		days_re_enable = 90
+		days_remove = 14
 		visible = {
 			has_country_flag = BUL_leap_admin_unlocked
 			check_variable = { BUL_leap_admin_consensus_cnt < 4 }
 		}
 		available = {
+			NOT = { has_country_flag = BUL_leap_admin_consensus_cd }
 			check_variable = { BUL_leap_admin_consensus_cnt < 4 }
 		}
 		ai_will_do = { factor = 35 }
-		complete_effect = {
+		remove_effect = {
 			BUL_promote_admin_to_tier7_effect = yes
 			add_to_variable = { BUL_leap_admin_consensus_cnt = 1 }
+			set_country_flag = { flag = BUL_leap_admin_consensus_cd days = 90 value = 1 }
 			if = {
 				limit = { has_government = communism }
 				custom_effect_tooltip = BUL_leap_admin_consensus_red_tt
@@ -77,24 +81,27 @@ BUL_stage2_next_leap_cat = {
 	BUL_leap_admin_sci_gov = {
 		icon = GFX_decision_generic_research
 		cost = 75
-		days_re_enable = 120
+		days_remove = 14
 		visible = {
 			has_country_flag = BUL_leap_admin_unlocked
 			check_variable = { BUL_leap_admin_sci_cnt < 3 }
 		}
 		available = {
+			NOT = { has_country_flag = BUL_leap_admin_sci_cd }
 			check_variable = { BUL_leap_admin_sci_cnt < 3 }
 		}
 		ai_will_do = { factor = 45 }
-		complete_effect = {
+		remove_effect = {
 			BUL_promote_admin_to_tier7_effect = yes
 			add_to_variable = { BUL_leap_admin_sci_cnt = 1 }
+			set_country_flag = { flag = BUL_leap_admin_sci_cd days = 120 value = 1 }
 			if = {
 				limit = { has_government = communism }
 				custom_effect_tooltip = BUL_leap_admin_sci_red_tt
 				hidden_effect = {
 					add_to_variable = { BUL_admin_diy_research = 0.04 }
-					add_to_variable = { BUL_admin_diy_factory = 0.04 }
+					add_to_variable = { BUL_admin_diy_compliance = 0.03 }
+					add_to_variable = { BUL_admin_diy_trade = 0.05 }
 				}
 			}
 			else = {
@@ -108,36 +115,38 @@ BUL_stage2_next_leap_cat = {
 		}
 	}
 
-	# -------- 经济情况 DIY（首次点击晋升七级「黄金时代」） --------
+	# -------- 经济情况 DIY（14天执行，完成后保持可见显示冷却；首次晋升七级「黄金时代」） --------
 	BUL_leap_econ_heavy = {
 		icon = GFX_decision_generic_factory
 		cost = 70
-		days_re_enable = 90
+		days_remove = 14
 		visible = {
 			has_country_flag = BUL_leap_economy_unlocked
 			check_variable = { BUL_leap_econ_heavy_cnt < 4 }
 		}
 		available = {
+			NOT = { has_country_flag = BUL_leap_econ_heavy_cd }
 			check_variable = { BUL_leap_econ_heavy_cnt < 4 }
 		}
 		ai_will_do = { factor = 50 }
-		complete_effect = {
+		remove_effect = {
 			BUL_promote_economy_to_tier7_effect = yes
 			add_to_variable = { BUL_leap_econ_heavy_cnt = 1 }
+			set_country_flag = { flag = BUL_leap_econ_heavy_cd days = 90 value = 1 }
 			if = {
 				limit = { has_government = communism }
 				custom_effect_tooltip = BUL_leap_econ_heavy_red_tt
 				hidden_effect = {
-					add_to_variable = { BUL_econ_mil_speed = 0.08 }
-					add_to_variable = { BUL_econ_diy_infra_speed = 0.05 }
+					add_to_variable = { BUL_econ_mil_speed = 0.06 }
+					add_to_variable = { BUL_econ_diy_infra_speed = 0.06 }
 					add_to_variable = { BUL_econ_hcp_income = 0.05 }
 				}
 			}
 			else = {
 				custom_effect_tooltip = BUL_leap_econ_heavy_blue_tt
 				hidden_effect = {
-					add_to_variable = { BUL_econ_mil_speed = 0.06 }
-					add_to_variable = { BUL_econ_civ_speed = 0.06 }
+					add_to_variable = { BUL_econ_mil_speed = 0.05 }
+					add_to_variable = { BUL_econ_civ_speed = 0.05 }
 					add_to_variable = { BUL_econ_hcp_income = 0.05 }
 				}
 			}
@@ -148,24 +157,26 @@ BUL_stage2_next_leap_cat = {
 	BUL_leap_econ_commerce = {
 		icon = GFX_decision_generic_construction
 		cost = 70
-		days_re_enable = 90
+		days_remove = 14
 		visible = {
 			has_country_flag = BUL_leap_economy_unlocked
 			check_variable = { BUL_leap_econ_comm_cnt < 4 }
 		}
 		available = {
+			NOT = { has_country_flag = BUL_leap_econ_comm_cd }
 			check_variable = { BUL_leap_econ_comm_cnt < 4 }
 		}
 		ai_will_do = { factor = 45 }
-		complete_effect = {
+		remove_effect = {
 			BUL_promote_economy_to_tier7_effect = yes
 			add_to_variable = { BUL_leap_econ_comm_cnt = 1 }
+			set_country_flag = { flag = BUL_leap_econ_comm_cd days = 90 value = 1 }
 			if = {
 				limit = { has_government = communism }
 				custom_effect_tooltip = BUL_leap_econ_comm_red_tt
 				hidden_effect = {
 					add_to_variable = { BUL_econ_cg_factor = -0.03 }
-					add_to_variable = { BUL_econ_civ_speed = 0.06 }
+					add_to_variable = { BUL_econ_civ_speed = 0.05 }
 					add_to_variable = { BUL_econ_trade_opinion = 0.10 }
 				}
 			}
@@ -184,18 +195,20 @@ BUL_stage2_next_leap_cat = {
 	BUL_leap_econ_resources = {
 		icon = GFX_decision_steel
 		cost = 75
-		days_re_enable = 120
+		days_remove = 14
 		visible = {
 			has_country_flag = BUL_leap_economy_unlocked
 			check_variable = { BUL_leap_econ_res_cnt < 3 }
 		}
 		available = {
+			NOT = { has_country_flag = BUL_leap_econ_res_cd }
 			check_variable = { BUL_leap_econ_res_cnt < 3 }
 		}
 		ai_will_do = { factor = 40 }
-		complete_effect = {
+		remove_effect = {
 			BUL_promote_economy_to_tier7_effect = yes
 			add_to_variable = { BUL_leap_econ_res_cnt = 1 }
+			set_country_flag = { flag = BUL_leap_econ_res_cd days = 120 value = 1 }
 			if = {
 				limit = { has_government = communism }
 				custom_effect_tooltip = BUL_leap_econ_res_red_tt
@@ -215,36 +228,38 @@ BUL_stage2_next_leap_cat = {
 		}
 	}
 
-	# -------- 人民现状 DIY（首次点击晋升七级「大同盛世」） --------
+	# -------- 人民现状 DIY（14天执行，完成后保持可见显示冷却；首次晋升七级「大同盛世」） --------
 	BUL_leap_famine_prod = {
 		icon = GFX_decision_generic_industry
 		cost = 70
-		days_re_enable = 90
+		days_remove = 14
 		visible = {
 			has_country_flag = BUL_leap_famine_unlocked
 			check_variable = { BUL_leap_famine_prod_cnt < 4 }
 		}
 		available = {
+			NOT = { has_country_flag = BUL_leap_famine_prod_cd }
 			check_variable = { BUL_leap_famine_prod_cnt < 4 }
 		}
 		ai_will_do = { factor = 55 }
-		complete_effect = {
+		remove_effect = {
 			BUL_promote_famine_to_tier7_effect = yes
 			add_to_variable = { BUL_leap_famine_prod_cnt = 1 }
+			set_country_flag = { flag = BUL_leap_famine_prod_cd days = 90 value = 1 }
 			if = {
 				limit = { has_government = communism }
 				custom_effect_tooltip = BUL_leap_famine_prod_red_tt
 				hidden_effect = {
-					add_to_variable = { BUL_famine_factory_output = 0.06 }
-					add_to_variable = { BUL_famine_max_eff = 0.05 }
+					add_to_variable = { BUL_famine_factory_output = 0.03 }
+					add_to_variable = { BUL_famine_max_eff = 0.03 }
 				}
 			}
 			else = {
 				custom_effect_tooltip = BUL_leap_famine_prod_blue_tt
 				hidden_effect = {
-					add_to_variable = { BUL_famine_factory_output = 0.04 }
-					add_to_variable = { BUL_famine_max_eff = 0.04 }
-					add_to_variable = { BUL_famine_eff_gain = 0.05 }
+					add_to_variable = { BUL_famine_factory_output = 0.02 }
+					add_to_variable = { BUL_famine_max_eff = 0.03 }
+					add_to_variable = { BUL_famine_eff_gain = 0.04 }
 				}
 			}
 			force_update_dynamic_modifier = yes
@@ -254,18 +269,20 @@ BUL_stage2_next_leap_cat = {
 	BUL_leap_famine_pop = {
 		icon = GFX_decision_generic_welfare
 		cost = 65
-		days_re_enable = 90
+		days_remove = 14
 		visible = {
 			has_country_flag = BUL_leap_famine_unlocked
 			check_variable = { BUL_leap_famine_pop_cnt < 4 }
 		}
 		available = {
+			NOT = { has_country_flag = BUL_leap_famine_pop_cd }
 			check_variable = { BUL_leap_famine_pop_cnt < 4 }
 		}
 		ai_will_do = { factor = 40 }
-		complete_effect = {
+		remove_effect = {
 			BUL_promote_famine_to_tier7_effect = yes
 			add_to_variable = { BUL_leap_famine_pop_cnt = 1 }
+			set_country_flag = { flag = BUL_leap_famine_pop_cd days = 90 value = 1 }
 			if = {
 				limit = { has_government = communism }
 				custom_effect_tooltip = BUL_leap_famine_pop_red_tt
@@ -290,24 +307,26 @@ BUL_stage2_next_leap_cat = {
 	BUL_leap_famine_training = {
 		icon = GFX_decision_generic_research
 		cost = 75
-		days_re_enable = 120
+		days_remove = 14
 		visible = {
 			has_country_flag = BUL_leap_famine_unlocked
 			check_variable = { BUL_leap_famine_train_cnt < 3 }
 		}
 		available = {
+			NOT = { has_country_flag = BUL_leap_famine_train_cd }
 			check_variable = { BUL_leap_famine_train_cnt < 3 }
 		}
 		ai_will_do = { factor = 45 }
-		complete_effect = {
+		remove_effect = {
 			BUL_promote_famine_to_tier7_effect = yes
 			add_to_variable = { BUL_leap_famine_train_cnt = 1 }
+			set_country_flag = { flag = BUL_leap_famine_train_cd days = 120 value = 1 }
 			if = {
 				limit = { has_government = communism }
 				custom_effect_tooltip = BUL_leap_famine_train_red_tt
 				hidden_effect = {
 					add_to_variable = { BUL_famine_diy_retention = 0.08 }
-					add_to_variable = { BUL_famine_factory_output = 0.04 }
+					add_to_variable = { BUL_famine_eff_gain = 0.06 }
 				}
 			}
 			else = {
@@ -321,22 +340,24 @@ BUL_stage2_next_leap_cat = {
 		}
 	}
 
-	# -------- 军队现状 DIY（首次点击晋升七级「大国强军」） --------
+	# -------- 军队现状 DIY（14天执行，完成后保持可见显示冷却；首次晋升七级「大国强军」） --------
 	BUL_leap_army_assault = {
 		icon = GFX_decision_generic_army_support
 		cost = 75
-		days_re_enable = 90
+		days_remove = 14
 		visible = {
 			has_country_flag = BUL_leap_army_unlocked
 			check_variable = { BUL_leap_army_assault_cnt < 4 }
 		}
 		available = {
+			NOT = { has_country_flag = BUL_leap_army_assault_cd }
 			check_variable = { BUL_leap_army_assault_cnt < 4 }
 		}
 		ai_will_do = { factor = 55 }
-		complete_effect = {
+		remove_effect = {
 			BUL_promote_army_to_tier7_effect = yes
 			add_to_variable = { BUL_leap_army_assault_cnt = 1 }
+			set_country_flag = { flag = BUL_leap_army_assault_cd days = 90 value = 1 }
 			if = {
 				limit = { has_government = communism }
 				custom_effect_tooltip = BUL_leap_army_assault_red_tt
@@ -360,18 +381,20 @@ BUL_stage2_next_leap_cat = {
 	BUL_leap_army_defense = {
 		icon = GFX_decision_generic_prepare_civil_war
 		cost = 75
-		days_re_enable = 90
+		days_remove = 14
 		visible = {
 			has_country_flag = BUL_leap_army_unlocked
 			check_variable = { BUL_leap_army_def_cnt < 4 }
 		}
 		available = {
+			NOT = { has_country_flag = BUL_leap_army_def_cd }
 			check_variable = { BUL_leap_army_def_cnt < 4 }
 		}
 		ai_will_do = { factor = 45 }
-		complete_effect = {
+		remove_effect = {
 			BUL_promote_army_to_tier7_effect = yes
 			add_to_variable = { BUL_leap_army_def_cnt = 1 }
+			set_country_flag = { flag = BUL_leap_army_def_cd days = 90 value = 1 }
 			if = {
 				limit = { has_government = communism }
 				custom_effect_tooltip = BUL_leap_army_def_red_tt
@@ -396,18 +419,20 @@ BUL_stage2_next_leap_cat = {
 	BUL_leap_army_joint = {
 		icon = GFX_decision_generic_air
 		cost = 80
-		days_re_enable = 120
+		days_remove = 14
 		visible = {
 			has_country_flag = BUL_leap_army_unlocked
 			check_variable = { BUL_leap_army_joint_cnt < 3 }
 		}
 		available = {
+			NOT = { has_country_flag = BUL_leap_army_joint_cd }
 			check_variable = { BUL_leap_army_joint_cnt < 3 }
 		}
 		ai_will_do = { factor = 45 }
-		complete_effect = {
+		remove_effect = {
 			BUL_promote_army_to_tier7_effect = yes
 			add_to_variable = { BUL_leap_army_joint_cnt = 1 }
+			set_country_flag = { flag = BUL_leap_army_joint_cd days = 120 value = 1 }
 			if = {
 				limit = { has_government = communism }
 				custom_effect_tooltip = BUL_leap_army_joint_red_tt
@@ -508,6 +533,107 @@ BUL_stage2_diplomacy_cat = {
 		ai_will_do = { factor = 80 }
 		remove_effect = {
 			FROM = { country_event = { id = BUL_tearmoon_s2.8 } }
+		}
+	}
+
+	# -------- 地区整合决议（50 PP，50 天 -> 获得对应地区核心） --------
+	BUL_s2_integrate_772 = {
+		icon = GFX_decision_generic_nationalism
+		cost = 50
+		days_remove = 50
+		fire_only_once = yes
+		highlight_states = { highlight_state_targets = { state = 772 } }
+		visible = {
+			has_country_flag = BUL_s2_can_integrate_dobruja
+			NOT = { 772 = { is_core_of = ROOT } }
+		}
+		available = {
+			owns_state = 772
+			controls_state = 772
+		}
+		ai_will_do = { factor = 90 }
+		remove_effect = {
+			772 = { add_core_of = ROOT }
+		}
+	}
+
+	BUL_s2_integrate_184 = {
+		icon = GFX_decision_generic_nationalism
+		cost = 50
+		days_remove = 50
+		fire_only_once = yes
+		highlight_states = { highlight_state_targets = { state = 184 } }
+		visible = {
+			has_country_flag = BUL_s2_can_integrate_greece
+			NOT = { 184 = { is_core_of = ROOT } }
+		}
+		available = {
+			owns_state = 184
+			controls_state = 184
+		}
+		ai_will_do = { factor = 90 }
+		remove_effect = {
+			184 = { add_core_of = ROOT }
+		}
+	}
+
+	BUL_s2_integrate_769 = {
+		icon = GFX_decision_generic_nationalism
+		cost = 50
+		days_remove = 50
+		fire_only_once = yes
+		highlight_states = { highlight_state_targets = { state = 769 } }
+		visible = {
+			has_country_flag = BUL_s2_can_integrate_greece
+			NOT = { 769 = { is_core_of = ROOT } }
+		}
+		available = {
+			owns_state = 769
+			controls_state = 769
+		}
+		ai_will_do = { factor = 90 }
+		remove_effect = {
+			769 = { add_core_of = ROOT }
+		}
+	}
+
+	BUL_s2_integrate_341 = {
+		icon = GFX_decision_generic_nationalism
+		cost = 50
+		days_remove = 50
+		fire_only_once = yes
+		highlight_states = { highlight_state_targets = { state = 341 } }
+		visible = {
+			has_country_flag = BUL_s2_can_integrate_turkey
+			NOT = { 341 = { is_core_of = ROOT } }
+		}
+		available = {
+			owns_state = 341
+			controls_state = 341
+		}
+		ai_will_do = { factor = 90 }
+		remove_effect = {
+			341 = { add_core_of = ROOT }
+		}
+	}
+
+	BUL_s2_integrate_773 = {
+		icon = GFX_decision_generic_nationalism
+		cost = 50
+		days_remove = 50
+		fire_only_once = yes
+		highlight_states = { highlight_state_targets = { state = 773 } }
+		visible = {
+			has_country_flag = BUL_s2_can_integrate_turkey
+			NOT = { 773 = { is_core_of = ROOT } }
+		}
+		available = {
+			owns_state = 773
+			controls_state = 773
+		}
+		ai_will_do = { factor = 90 }
+		remove_effect = {
+			773 = { add_core_of = ROOT }
 		}
 	}
 }

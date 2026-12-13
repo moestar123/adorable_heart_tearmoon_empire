@@ -136,24 +136,41 @@ guiTypes = {
 
 		instantTextBoxType = {
 			name = "diary_left_header"
-			position = { x = 56 y = 52 }
+			position = { x = 56 y = 48 }
 			font = "Lines_20"
 			text = "BUL_mia_diary_chapter_title_loc"
 			maxWidth = 396
-			maxHeight = 32
+			maxHeight = 36
 			format = center
+			vertical_alignment = center
+			fixedsize = yes
 			alwaystransparent = yes
 		}
 
-		instantTextBoxType = {
-			name = "diary_left_body"
-			position = { x = 62 y = 106 }
-			font = "hoi_18mbs"
-			text = "BUL_mia_diary_chapter_body_loc"
-			maxWidth = 376
-			maxHeight = 430
-			format = left
-			scrollbartype = "standardtext_slider"
+		containerWindowType = {
+			name = "diary_left_body_container"
+			position = { x = 58 y = 104 }
+			size = { width = 394 height = 432 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 40
+			smooth_scrolling = yes
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window_transparent"
+			}
+
+			instantTextBoxType = {
+				name = "diary_left_body"
+				position = { x = 4 y = 4 }
+				font = "hoi_18mbs"
+				text = "BUL_mia_diary_chapter_body_loc"
+				maxWidth = 366
+				maxHeight = 1400
+				format = left
+				fixedsize = no
+			}
 		}
 
 		instantTextBoxType = {

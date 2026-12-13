@@ -23,7 +23,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_peoples_empire
-		icon = GFX_BUL_s2_peoples_empire
+		icon = GFX_BUL_s2_red_peoples_empire
 		x = 10
 		y = 0
 		cost = 1
@@ -51,7 +51,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_top_down_reform
-		icon = GFX_focus_SOV_the_supreme_soviet
+		icon = GFX_BUL_s2_red_top_down_reform
 		x = -6
 		y = 1
 		relative_position_id = BUL_s2_red_peoples_empire
@@ -71,7 +71,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_start_now
-		icon = GFX_focus_generic_soviet_politics
+		icon = GFX_BUL_s2_red_start_now
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_top_down_reform
@@ -101,7 +101,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_peoples_democracy
-		icon = GFX_goal_support_communism
+		icon = GFX_BUL_s2_red_peoples_democracy
 		x = -3
 		y = 1
 		relative_position_id = BUL_s2_red_start_now
@@ -122,7 +122,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_expand_soviet
-		icon = GFX_focus_por_workers_of_iberia
+		icon = GFX_BUL_s2_red_expand_soviet
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_peoples_democracy
@@ -145,7 +145,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_full_participation
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_BUL_s2_red_full_participation
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_expand_soviet
@@ -170,7 +170,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_peoples_stage
-		icon = GFX_focus_SOV_socialism_in_one_country
+		icon = GFX_BUL_s2_red_peoples_stage
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_full_participation
@@ -194,7 +194,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_admin_revolution
-		icon = GFX_focus_generic_improve_the_administration
+		icon = GFX_BUL_s2_red_admin_revolution
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_start_now
@@ -214,7 +214,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_anti_corruption
-		icon = GFX_focus_SOV_organize_wreckers
+		icon = GFX_BUL_s2_red_anti_corruption
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_admin_revolution
@@ -237,7 +237,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_reform_bureaucracy
-		icon = GFX_focus_generic_court
+		icon = GFX_BUL_s2_red_reform_bureaucracy
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_anti_corruption
@@ -264,7 +264,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_serve_the_people
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_BUL_s2_red_serve_the_people
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_reform_bureaucracy
@@ -287,7 +287,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_secure_gains
-		icon = GFX_focus_generic_self_management
+		icon = GFX_BUL_s2_red_secure_gains
 		x = 3
 		y = 1
 		relative_position_id = BUL_s2_red_start_now
@@ -307,7 +307,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_peoples_supervision
-		icon = GFX_focus_generic_support_the_left_right
+		icon = GFX_BUL_s2_red_peoples_supervision
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_secure_gains
@@ -330,7 +330,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_feedback_channels
-		icon = GFX_focus_generic_treaty
+		icon = GFX_BUL_s2_red_feedback_channels
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_peoples_supervision
@@ -353,7 +353,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_peoples_will
-		icon = GFX_focus_SOV_the_road_of_life
+		icon = GFX_BUL_s2_red_peoples_will
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_feedback_channels
@@ -376,7 +376,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_shared_tomorrow
-		icon = GFX_focus_SOV_patriarch_of_all_russia
+		icon = GFX_BUL_s2_red_shared_tomorrow
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_serve_the_people
@@ -404,7 +404,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_bottom_up_dev
-		icon = GFX_goal_generic_soviet_construction
+		icon = GFX_BUL_s2_red_bottom_up_dev
 		x = 5
 		y = 1
 		relative_position_id = BUL_s2_red_peoples_empire
@@ -428,7 +428,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_keep_pushing
-		icon = GFX_focus_SOV_merge_plants
+		icon = GFX_BUL_s2_red_keep_pushing
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_bottom_up_dev
@@ -448,7 +448,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_agri_reform
-		icon = GFX_focus_SOV_breadbasket_of_the_union
+		icon = GFX_BUL_s2_red_agri_reform
 		x = -4
 		y = 1
 		relative_position_id = BUL_s2_red_keep_pushing
@@ -471,7 +471,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_land_reform
-		icon = GFX_focus_generic_land_reclamation
+		icon = GFX_BUL_s2_red_land_reform
 		x = -1
 		y = 1
 		relative_position_id = BUL_s2_red_agri_reform
@@ -491,7 +491,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_strike_landlords
-		icon = GFX_focus_generic_concessions
+		icon = GFX_BUL_s2_red_strike_landlords
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_land_reform
@@ -514,7 +514,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_agri_tech
-		icon = GFX_focus_generic_agricultural_subsidies
+		icon = GFX_BUL_s2_red_agri_tech
 		x = 1
 		y = 1
 		relative_position_id = BUL_s2_red_agri_reform
@@ -538,7 +538,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_tractor_stations
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_BUL_s2_red_tractor_stations
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_agri_tech
@@ -565,7 +565,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_new_countryside
-		icon = GFX_focus_generic_public_works
+		icon = GFX_BUL_s2_red_new_countryside
 		x = 0
 		y = 3
 		relative_position_id = BUL_s2_red_agri_reform
@@ -593,7 +593,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_industry_advance
-		icon = GFX_focus_generic_modernize_industry
+		icon = GFX_BUL_s2_red_industry_advance
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_keep_pushing
@@ -621,7 +621,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_heavy_industry
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_BUL_s2_red_heavy_industry
 		x = -1
 		y = 1
 		relative_position_id = BUL_s2_red_industry_advance
@@ -648,7 +648,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_modular_zones
-		icon = GFX_focus_generic_industry_3
+		icon = GFX_BUL_s2_red_modular_zones
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_heavy_industry
@@ -676,7 +676,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_light_industry
-		icon = GFX_goal_generic_consumer_goods
+		icon = GFX_BUL_s2_red_light_industry
 		x = 1
 		y = 1
 		relative_position_id = BUL_s2_red_industry_advance
@@ -699,7 +699,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_refined_production
-		icon = GFX_goal_generic_production2
+		icon = GFX_BUL_s2_red_refined_production
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_light_industry
@@ -729,7 +729,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_bustling_factories
-		icon = GFX_focus_generic_hydroelectric_energy
+		icon = GFX_BUL_s2_red_bustling_factories
 		x = 0
 		y = 3
 		relative_position_id = BUL_s2_red_industry_advance
@@ -759,7 +759,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_shared_fruits
-		icon = GFX_focus_generic_welfare
+		icon = GFX_BUL_s2_red_shared_fruits
 		x = 4
 		y = 1
 		relative_position_id = BUL_s2_red_keep_pushing
@@ -779,7 +779,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_universal_dividend
-		icon = GFX_focus_generic_economic_recovery
+		icon = GFX_BUL_s2_red_universal_dividend
 		x = -1
 		y = 1
 		relative_position_id = BUL_s2_red_shared_fruits
@@ -802,7 +802,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_full_welfare
-		icon = GFX_focus_generic_industry_2
+		icon = GFX_BUL_s2_red_full_welfare
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_universal_dividend
@@ -826,7 +826,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_compulsory_edu
-		icon = GFX_focus_generic_university_2
+		icon = GFX_BUL_s2_red_compulsory_edu
 		x = 1
 		y = 1
 		relative_position_id = BUL_s2_red_shared_fruits
@@ -850,7 +850,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_higher_edu
-		icon = GFX_focus_generic_socialist_science
+		icon = GFX_BUL_s2_red_higher_edu
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_compulsory_edu
@@ -869,7 +869,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_smiling_people
-		icon = GFX_focus_generic_university_3
+		icon = GFX_BUL_s2_red_smiling_people
 		x = 0
 		y = 3
 		relative_position_id = BUL_s2_red_shared_fruits
@@ -896,7 +896,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_bright_future
-		icon = GFX_goal_generic_scientific_exchange
+		icon = GFX_BUL_s2_red_bright_future
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_bustling_factories
@@ -930,7 +930,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_crimson_rebirth
-		icon = GFX_focus_SOV_builder_of_the_red_army
+		icon = GFX_BUL_s2_red_crimson_rebirth
 		x = 0
 		y = 8
 		relative_position_id = BUL_s2_red_peoples_empire
@@ -960,7 +960,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_red_equal_homeland
-		icon = GFX_BUL_s2_peoples_empire
+		icon = GFX_BUL_s2_red_equal_homeland
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_red_crimson_rebirth
@@ -1009,7 +1009,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_free_empire
-		icon = GFX_BUL_s2_free_empire
+		icon = GFX_BUL_s2_blue_free_empire
 		x = 10
 		y = 0
 		cost = 1
@@ -1036,7 +1036,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_spring_of_change
-		icon = GFX_goal_support_democracy
+		icon = GFX_BUL_s2_blue_spring_of_change
 		x = -6
 		y = 1
 		relative_position_id = BUL_s2_blue_free_empire
@@ -1056,7 +1056,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_truly_arrive
-		icon = GFX_focus_generic_the_giant_wakes
+		icon = GFX_BUL_s2_blue_truly_arrive
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_spring_of_change
@@ -1086,7 +1086,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_expand_suffrage
-		icon = GFX_focus_generic_treaty
+		icon = GFX_BUL_s2_blue_expand_suffrage
 		x = -3
 		y = 1
 		relative_position_id = BUL_s2_blue_truly_arrive
@@ -1107,7 +1107,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_parliament_reform
-		icon = GFX_focus_generic_diplomatic_treaty
+		icon = GFX_BUL_s2_blue_parliament_reform
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_expand_suffrage
@@ -1130,7 +1130,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_full_democracy
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_BUL_s2_blue_full_democracy
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_parliament_reform
@@ -1155,7 +1155,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_all_peoples_stage
-		icon = GFX_focus_eng_the_sun_never_sets
+		icon = GFX_BUL_s2_blue_all_peoples_stage
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_full_democracy
@@ -1179,7 +1179,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_efficient_admin
-		icon = GFX_focus_generic_improve_the_administration
+		icon = GFX_BUL_s2_blue_efficient_admin
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_truly_arrive
@@ -1199,7 +1199,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_abolish_old_laws
-		icon = GFX_focus_generic_court
+		icon = GFX_BUL_s2_blue_abolish_old_laws
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_efficient_admin
@@ -1222,7 +1222,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_high_pay_clean_gov
-		icon = GFX_focus_generic_economic_recovery
+		icon = GFX_BUL_s2_blue_high_pay_clean_gov
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_abolish_old_laws
@@ -1249,7 +1249,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_precise_machine
-		icon = GFX_focus_generic_industry_2
+		icon = GFX_BUL_s2_blue_precise_machine
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_high_pay_clean_gov
@@ -1272,7 +1272,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_institutional_oversight
-		icon = GFX_focus_generic_self_management
+		icon = GFX_BUL_s2_blue_institutional_oversight
 		x = 3
 		y = 1
 		relative_position_id = BUL_s2_blue_truly_arrive
@@ -1292,7 +1292,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_abolish_secret_police
-		icon = GFX_focus_generic_strike_at_democracy1
+		icon = GFX_BUL_s2_blue_abolish_secret_police
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_institutional_oversight
@@ -1315,7 +1315,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_free_press
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_BUL_s2_blue_free_press
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_abolish_secret_police
@@ -1338,7 +1338,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_truly_free_society
-		icon = GFX_focus_generic_league_of_nations
+		icon = GFX_BUL_s2_blue_truly_free_society
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_free_press
@@ -1361,7 +1361,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_spring_footsteps
-		icon = GFX_focus_hol_the_foundations_of_defense
+		icon = GFX_BUL_s2_blue_spring_footsteps
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_precise_machine
@@ -1389,7 +1389,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_econ_miracle
-		icon = GFX_focus_generic_industry_1
+		icon = GFX_BUL_s2_blue_econ_miracle
 		x = 5
 		y = 1
 		relative_position_id = BUL_s2_blue_free_empire
@@ -1413,7 +1413,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_start_from_here
-		icon = GFX_focus_generic_modernize_industry
+		icon = GFX_BUL_s2_blue_start_from_here
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_econ_miracle
@@ -1433,7 +1433,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_agri_redev
-		icon = GFX_focus_generic_land_reclamation
+		icon = GFX_BUL_s2_blue_agri_redev
 		x = -4
 		y = 1
 		relative_position_id = BUL_s2_blue_start_from_here
@@ -1456,7 +1456,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_land_redemption
-		icon = GFX_focus_generic_concessions
+		icon = GFX_BUL_s2_blue_land_redemption
 		x = -1
 		y = 1
 		relative_position_id = BUL_s2_blue_agri_redev
@@ -1476,7 +1476,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_curb_magnates
-		icon = GFX_focus_generic_agricultural_subsidies
+		icon = GFX_BUL_s2_blue_curb_magnates
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_land_redemption
@@ -1499,7 +1499,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_mass_mechanization
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_BUL_s2_blue_mass_mechanization
 		x = 1
 		y = 1
 		relative_position_id = BUL_s2_blue_agri_redev
@@ -1523,7 +1523,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_scaled_production
-		icon = GFX_focus_generic_public_works
+		icon = GFX_BUL_s2_blue_scaled_production
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_mass_mechanization
@@ -1550,7 +1550,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_new_rural_trio
-		icon = GFX_focus_generic_rubber
+		icon = GFX_BUL_s2_blue_new_rural_trio
 		x = 0
 		y = 3
 		relative_position_id = BUL_s2_blue_agri_redev
@@ -1578,7 +1578,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_industry_strive
-		icon = GFX_focus_generic_industry_3
+		icon = GFX_BUL_s2_blue_industry_strive
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_start_from_here
@@ -1606,7 +1606,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_reshape_heavy
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_BUL_s2_blue_reshape_heavy
 		x = -1
 		y = 1
 		relative_position_id = BUL_s2_blue_industry_strive
@@ -1633,7 +1633,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_heavy_efficiency
-		icon = GFX_focus_generic_hydroelectric_energy
+		icon = GFX_BUL_s2_blue_heavy_efficiency
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_reshape_heavy
@@ -1661,7 +1661,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_subsidize_light
-		icon = GFX_goal_generic_consumer_goods
+		icon = GFX_BUL_s2_blue_subsidize_light
 		x = 1
 		y = 1
 		relative_position_id = BUL_s2_blue_industry_strive
@@ -1684,7 +1684,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_market_goods
-		icon = GFX_goal_generic_positive_trade_relations
+		icon = GFX_BUL_s2_blue_market_goods
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_subsidize_light
@@ -1714,7 +1714,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_efficient_industry
-		icon = GFX_goal_generic_production2
+		icon = GFX_BUL_s2_blue_efficient_industry
 		x = 0
 		y = 3
 		relative_position_id = BUL_s2_blue_industry_strive
@@ -1744,7 +1744,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_new_livelihood
-		icon = GFX_focus_generic_welfare
+		icon = GFX_BUL_s2_blue_new_livelihood
 		x = 4
 		y = 1
 		relative_position_id = BUL_s2_blue_start_from_here
@@ -1764,7 +1764,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_new_welfare_sys
-		icon = GFX_focus_generic_economic_recovery
+		icon = GFX_BUL_s2_blue_new_welfare_sys
 		x = -1
 		y = 1
 		relative_position_id = BUL_s2_blue_new_livelihood
@@ -1787,7 +1787,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_tertiary_boom
-		icon = GFX_goal_generic_trade
+		icon = GFX_BUL_s2_blue_tertiary_boom
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_new_welfare_sys
@@ -1811,7 +1811,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_value_higher_edu
-		icon = GFX_focus_generic_university_3
+		icon = GFX_BUL_s2_blue_value_higher_edu
 		x = 1
 		y = 1
 		relative_position_id = BUL_s2_blue_new_livelihood
@@ -1830,7 +1830,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_promote_compulsory
-		icon = GFX_focus_generic_university_2
+		icon = GFX_BUL_s2_blue_promote_compulsory
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_value_higher_edu
@@ -1854,7 +1854,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_happy_future
-		icon = GFX_goal_generic_scientific_exchange
+		icon = GFX_BUL_s2_blue_happy_future
 		x = 0
 		y = 3
 		relative_position_id = BUL_s2_blue_new_livelihood
@@ -1881,7 +1881,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_golden_years
-		icon = GFX_focus_generic_the_giant_wakes
+		icon = GFX_BUL_s2_blue_golden_years
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_efficient_industry
@@ -1915,7 +1915,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_free_rebirth
-		icon = GFX_focus_eng_the_sun_never_sets
+		icon = GFX_BUL_s2_blue_free_rebirth
 		x = 0
 		y = 8
 		relative_position_id = BUL_s2_blue_free_empire
@@ -1945,7 +1945,7 @@ focus_tree = {
 
 	focus = {
 		id = BUL_s2_blue_prosperous_homeland
-		icon = GFX_BUL_s2_free_empire
+		icon = GFX_BUL_s2_blue_prosperous_homeland
 		x = 0
 		y = 1
 		relative_position_id = BUL_s2_blue_free_rebirth
@@ -1974,7 +1974,7 @@ focus_tree = {
 # ==================== 二阶段共享军事国策树（26个国策，x = 24..43） ====================
 shared_focus = {
 	id = BUL_s2_mil_root
-	icon = GFX_focus_generic_military_mission
+	icon = GFX_BUL_s2_mil_root
 	x = 34
 	y = 0
 	cost = 2
@@ -1998,7 +1998,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_on_battlefield
-	icon = GFX_focus_generic_combined_arms
+	icon = GFX_BUL_s2_mil_on_battlefield
 	x = -5
 	y = 1
 	relative_position_id = BUL_s2_mil_root
@@ -2023,7 +2023,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_queen_of_battlefield
-	icon = GFX_goal_generic_allies_build_infantry
+	icon = GFX_BUL_s2_mil_queen_of_battlefield
 	x = -4
 	y = 1
 	relative_position_id = BUL_s2_mil_on_battlefield
@@ -2048,7 +2048,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_inf_squads
-	icon = GFX_focus_generic_manpower
+	icon = GFX_BUL_s2_mil_inf_squads
 	x = -1
 	y = 1
 	relative_position_id = BUL_s2_mil_queen_of_battlefield
@@ -2073,7 +2073,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_fireteams
-	icon = GFX_goal_generic_army_doctrines
+	icon = GFX_BUL_s2_mil_fireteams
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_mil_inf_squads
@@ -2095,7 +2095,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_inf_weapons
-	icon = GFX_goal_generic_small_arms
+	icon = GFX_BUL_s2_mil_inf_weapons
 	x = 1
 	y = 1
 	relative_position_id = BUL_s2_mil_queen_of_battlefield
@@ -2124,7 +2124,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_artillery_symphony
-	icon = GFX_goal_generic_army_artillery2
+	icon = GFX_BUL_s2_mil_artillery_symphony
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_mil_inf_weapons
@@ -2149,7 +2149,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_imperial_shield
-	icon = GFX_goal_generic_defence
+	icon = GFX_BUL_s2_mil_imperial_shield
 	x = 0
 	y = 3
 	relative_position_id = BUL_s2_mil_queen_of_battlefield
@@ -2176,7 +2176,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_beasts_of_war
-	icon = GFX_goal_generic_army_tanks
+	icon = GFX_BUL_s2_mil_beasts_of_war
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_mil_on_battlefield
@@ -2201,7 +2201,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_tank_assault
-	icon = GFX_focus_generic_tank_production
+	icon = GFX_BUL_s2_mil_tank_assault
 	x = -1
 	y = 1
 	relative_position_id = BUL_s2_mil_beasts_of_war
@@ -2226,7 +2226,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_heavy_armor
-	icon = GFX_focus_generic_heavy_tank
+	icon = GFX_BUL_s2_mil_heavy_armor
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_mil_tank_assault
@@ -2248,7 +2248,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_new_tanks
-	icon = GFX_goal_generic_production2
+	icon = GFX_BUL_s2_mil_new_tanks
 	x = 1
 	y = 1
 	relative_position_id = BUL_s2_mil_beasts_of_war
@@ -2277,7 +2277,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_magic_tanks
-	icon = GFX_focus_wonderweapons
+	icon = GFX_BUL_s2_mil_magic_tanks
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_mil_new_tanks
@@ -2301,7 +2301,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_march_to_victory
-	icon = GFX_focus_SOV_penal_battalions
+	icon = GFX_BUL_s2_mil_march_to_victory
 	x = 0
 	y = 3
 	relative_position_id = BUL_s2_mil_beasts_of_war
@@ -2328,7 +2328,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_ghosts_behind
-	icon = GFX_goal_generic_special_forces
+	icon = GFX_BUL_s2_mil_ghosts_behind
 	x = 4
 	y = 1
 	relative_position_id = BUL_s2_mil_on_battlefield
@@ -2355,7 +2355,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_sf_training
-	icon = GFX_focus_generic_military_mission
+	icon = GFX_BUL_s2_mil_sf_training
 	x = -1
 	y = 1
 	relative_position_id = BUL_s2_mil_ghosts_behind
@@ -2380,7 +2380,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_expand_assault
-	icon = GFX_focus_secret_rearmament
+	icon = GFX_BUL_s2_mil_expand_assault
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_mil_sf_training
@@ -2402,7 +2402,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_magic_gear_reform
-	icon = GFX_focus_wonderweapons
+	icon = GFX_BUL_s2_mil_magic_gear_reform
 	x = 1
 	y = 1
 	relative_position_id = BUL_s2_mil_ghosts_behind
@@ -2426,7 +2426,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_magic_synergy
-	icon = GFX_focus_generic_combined_arms
+	icon = GFX_BUL_s2_mil_magic_synergy
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_mil_magic_gear_reform
@@ -2451,7 +2451,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_infiltrate_rear
-	icon = GFX_goal_generic_special_forces
+	icon = GFX_BUL_s2_mil_infiltrate_rear
 	x = 0
 	y = 3
 	relative_position_id = BUL_s2_mil_ghosts_behind
@@ -2478,7 +2478,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_black_sea_shore
-	icon = GFX_goal_generic_construct_naval_dockyard
+	icon = GFX_BUL_s2_mil_black_sea_shore
 	x = 3
 	y = 1
 	relative_position_id = BUL_s2_mil_root
@@ -2502,7 +2502,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_green_water_navy
-	icon = GFX_goal_generic_navy_doctrines_tactics
+	icon = GFX_BUL_s2_mil_green_water_navy
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_mil_black_sea_shore
@@ -2527,7 +2527,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_undersea_ghosts
-	icon = GFX_goal_generic_navy_submarine
+	icon = GFX_BUL_s2_mil_undersea_ghosts
 	x = -1
 	y = 1
 	relative_position_id = BUL_s2_mil_green_water_navy
@@ -2551,7 +2551,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_silent_deadly
-	icon = GFX_goal_generic_wolf_pack
+	icon = GFX_BUL_s2_mil_silent_deadly
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_mil_undersea_ghosts
@@ -2573,7 +2573,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_fast_surface
-	icon = GFX_goal_generic_navy_cruiser
+	icon = GFX_BUL_s2_mil_fast_surface
 	x = 1
 	y = 1
 	relative_position_id = BUL_s2_mil_green_water_navy
@@ -2598,7 +2598,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_naval_expansion
-	icon = GFX_goal_generic_navy_battleship
+	icon = GFX_BUL_s2_mil_naval_expansion
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_mil_fast_surface
@@ -2622,7 +2622,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_calm_seas
-	icon = GFX_goal_generic_navy_doctrines_tactics
+	icon = GFX_BUL_s2_mil_calm_seas
 	x = 0
 	y = 3
 	relative_position_id = BUL_s2_mil_green_water_navy
@@ -2647,7 +2647,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_under_firmament
-	icon = GFX_goal_generic_build_airforce
+	icon = GFX_BUL_s2_mil_under_firmament
 	x = 7
 	y = 1
 	relative_position_id = BUL_s2_mil_root
@@ -2670,7 +2670,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_guard_blue_sky
-	icon = GFX_goal_generic_air_doctrine
+	icon = GFX_BUL_s2_mil_guard_blue_sky
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_mil_under_firmament
@@ -2695,7 +2695,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_air_supremacy
-	icon = GFX_goal_generic_air_fighter2
+	icon = GFX_BUL_s2_mil_air_supremacy
 	x = -1
 	y = 1
 	relative_position_id = BUL_s2_mil_guard_blue_sky
@@ -2719,7 +2719,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_clear_homeland_sky
-	icon = GFX_focus_generic_air_defense
+	icon = GFX_BUL_s2_mil_clear_homeland_sky
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_mil_air_supremacy
@@ -2741,7 +2741,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_battlefield_support
-	icon = GFX_goal_generic_CAS
+	icon = GFX_BUL_s2_mil_battlefield_support
 	x = 1
 	y = 1
 	relative_position_id = BUL_s2_mil_guard_blue_sky
@@ -2765,7 +2765,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_death_from_above
-	icon = GFX_goal_generic_air_bomber
+	icon = GFX_BUL_s2_mil_death_from_above
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_mil_battlefield_support
@@ -2790,7 +2790,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_mil_cloudless_skies
-	icon = GFX_goal_generic_air_fighter2
+	icon = GFX_BUL_s2_mil_cloudless_skies
 	x = 0
 	y = 3
 	relative_position_id = BUL_s2_mil_guard_blue_sky
@@ -2816,7 +2816,7 @@ shared_focus = {
 # ==================== 二阶段共享外交国策树（34个国策，x = 47..63） ====================
 shared_focus = {
 	id = BUL_s2_dip_world_beyond
-	icon = GFX_BUL_s2_world_beyond
+	icon = GFX_BUL_s2_dip_world_beyond
 	x = 55
 	y = 0
 	cost = 1
@@ -2848,7 +2848,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_danube_look
-	icon = GFX_focus_generic_balkan_diplomacy
+	icon = GFX_BUL_s2_dip_danube_look
 	x = -5
 	y = 1
 	relative_position_id = BUL_s2_dip_world_beyond
@@ -2873,7 +2873,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_rom_dobruja_shame
-	icon = GFX_goal_generic_major_war
+	icon = GFX_BUL_s2_dip_rom_dobruja_shame
 	x = -1
 	y = 1
 	relative_position_id = BUL_s2_dip_danube_look
@@ -2900,7 +2900,7 @@ shared_focus = {
 	available_if_capitulated = no
 	ai_will_do = { factor = 80 }
 	completion_reward = {
-		772 = { add_core_of = ROOT }
+		772 = { add_claim_by = ROOT }
 		create_wargoal = {
 			type = annex_everything
 			target = ROM
@@ -2910,7 +2910,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_rom_march_bucharest
-	icon = GFX_focus_generic_combined_arms
+	icon = GFX_BUL_s2_dip_rom_march_bucharest
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_rom_dobruja_shame
@@ -2939,7 +2939,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_rom_rebuild
-	icon = GFX_focus_generic_public_works
+	icon = GFX_BUL_s2_dip_rom_rebuild
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_rom_march_bucharest
@@ -2981,12 +2981,14 @@ shared_focus = {
 				add_compliance = 20
 			}
 		}
+		custom_effect_tooltip = BUL_s2_unlock_integrate_772_tt
+		set_country_flag = BUL_s2_can_integrate_dobruja
 	}
 }
 
 shared_focus = {
 	id = BUL_s2_dip_rom_new_partner
-	icon = GFX_goal_generic_improve_relations
+	icon = GFX_BUL_s2_dip_rom_new_partner
 	x = 1
 	y = 1
 	relative_position_id = BUL_s2_dip_danube_look
@@ -3015,14 +3017,14 @@ shared_focus = {
 	available_if_capitulated = no
 	ai_will_do = { factor = 75 }
 	completion_reward = {
-		772 = { add_core_of = ROOT }
+		772 = { add_claim_by = ROOT }
 		ROM = { country_event = { id = BUL_tearmoon_s2.2 } }
 	}
 }
 
 shared_focus = {
 	id = BUL_s2_dip_rom_dobruja_talks
-	icon = GFX_focus_generic_diplomatic_treaty
+	icon = GFX_BUL_s2_dip_rom_dobruja_talks
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_rom_new_partner
@@ -3052,7 +3054,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_rom_econ_partner
-	icon = GFX_goal_generic_positive_trade_relations
+	icon = GFX_BUL_s2_dip_rom_econ_partner
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_rom_dobruja_talks
@@ -3077,12 +3079,14 @@ shared_focus = {
 	completion_reward = {
 		add_ideas = BUL_s2_rom_econ_coop_idea
 		ROM = { add_ideas = BUL_s2_rom_econ_coop_idea }
+		custom_effect_tooltip = BUL_s2_unlock_integrate_772_tt
+		set_country_flag = BUL_s2_can_integrate_dobruja
 	}
 }
 
 shared_focus = {
 	id = BUL_s2_dip_gre_southern_threat
-	icon = GFX_focus_generic_strike_at_democracy1
+	icon = GFX_BUL_s2_dip_gre_southern_threat
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_world_beyond
@@ -3108,14 +3112,16 @@ shared_focus = {
 	available_if_capitulated = no
 	ai_will_do = { factor = 85 }
 	completion_reward = {
-		184 = { add_core_of = ROOT }
-		769 = { add_core_of = ROOT }
+		create_wargoal = {
+			type = annex_everything
+			target = GRE
+		}
 	}
 }
 
 shared_focus = {
 	id = BUL_s2_dip_gre_cross_mountains
-	icon = GFX_goal_generic_special_forces
+	icon = GFX_BUL_s2_dip_gre_cross_mountains
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_gre_southern_threat
@@ -3136,10 +3142,8 @@ shared_focus = {
 	available_if_capitulated = no
 	ai_will_do = { factor = 85 }
 	completion_reward = {
-		create_wargoal = {
-			type = annex_everything
-			target = GRE
-		}
+		army_experience = 25
+		add_command_power = 25
 		add_timed_idea = {
 			idea = BUL_s2_over_mountains_idea
 			days = 100
@@ -3149,7 +3153,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_gre_to_aegean
-	icon = GFX_goal_generic_major_war
+	icon = GFX_BUL_s2_dip_gre_to_aegean
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_gre_cross_mountains
@@ -3178,7 +3182,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_gre_rebuild
-	icon = GFX_focus_generic_public_works
+	icon = GFX_BUL_s2_dip_gre_rebuild
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_gre_to_aegean
@@ -3229,12 +3233,14 @@ shared_focus = {
 				add_compliance = 20
 			}
 		}
+		custom_effect_tooltip = BUL_s2_unlock_integrate_gre_tt
+		set_country_flag = BUL_s2_can_integrate_greece
 	}
 }
 
 shared_focus = {
 	id = BUL_s2_dip_tur_eastern_republic
-	icon = GFX_focus_generic_balkan_diplomacy
+	icon = GFX_BUL_s2_dip_tur_eastern_republic
 	x = 5
 	y = 1
 	relative_position_id = BUL_s2_dip_world_beyond
@@ -3259,7 +3265,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_tur_false_republic
-	icon = GFX_goal_generic_major_war
+	icon = GFX_BUL_s2_dip_tur_false_republic
 	x = -1
 	y = 1
 	relative_position_id = BUL_s2_dip_tur_eastern_republic
@@ -3286,8 +3292,8 @@ shared_focus = {
 	available_if_capitulated = no
 	ai_will_do = { factor = 80 }
 	completion_reward = {
-		341 = { add_core_of = ROOT }
-		773 = { add_core_of = ROOT }
+		341 = { add_claim_by = ROOT }
+		773 = { add_claim_by = ROOT }
 		create_wargoal = {
 			type = annex_everything
 			target = TUR
@@ -3297,7 +3303,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_tur_avenge_adrianople
-	icon = GFX_focus_generic_combined_arms
+	icon = GFX_BUL_s2_dip_tur_avenge_adrianople
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_tur_false_republic
@@ -3326,7 +3332,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_tur_beyond_strait
-	icon = GFX_BUL_s2_tur_strait
+	icon = GFX_BUL_s2_dip_tur_beyond_strait
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_tur_avenge_adrianople
@@ -3371,12 +3377,14 @@ shared_focus = {
 			773 = { set_state_name = STATE_773_SAINT_MIA }
 			set_province_name = { id = 9833 name = VICTORY_POINTS_9833_SAINT_MIA }
 		}
+		custom_effect_tooltip = BUL_s2_unlock_integrate_tur_tt
+		set_country_flag = BUL_s2_can_integrate_turkey
 	}
 }
 
 shared_focus = {
 	id = BUL_s2_dip_tur_common_ground
-	icon = GFX_goal_generic_improve_relations
+	icon = GFX_BUL_s2_dip_tur_common_ground
 	x = 1
 	y = 1
 	relative_position_id = BUL_s2_dip_tur_eastern_republic
@@ -3405,14 +3413,14 @@ shared_focus = {
 	available_if_capitulated = no
 	ai_will_do = { factor = 75 }
 	completion_reward = {
-		341 = { add_core_of = ROOT }
+		341 = { add_claim_by = ROOT }
 		TUR = { country_event = { id = BUL_tearmoon_s2.4 } }
 	}
 }
 
 shared_focus = {
 	id = BUL_s2_dip_tur_adrianople_talks
-	icon = GFX_focus_generic_diplomatic_treaty
+	icon = GFX_BUL_s2_dip_tur_adrianople_talks
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_tur_common_ground
@@ -3442,7 +3450,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_tur_eastern_partner
-	icon = GFX_goal_generic_positive_trade_relations
+	icon = GFX_BUL_s2_dip_tur_eastern_partner
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_tur_adrianople_talks
@@ -3467,12 +3475,14 @@ shared_focus = {
 	completion_reward = {
 		add_ideas = BUL_s2_tur_econ_coop_idea
 		TUR = { add_ideas = BUL_s2_tur_econ_coop_idea }
+		custom_effect_tooltip = BUL_s2_unlock_integrate_tur_tt
+		set_country_flag = BUL_s2_can_integrate_turkey
 	}
 }
 
 shared_focus = {
 	id = BUL_s2_dip_guardian_balkans
-	icon = GFX_BUL_s2_guardian_of_balkans
+	icon = GFX_BUL_s2_dip_guardian_balkans
 	x = 0
 	y = 5
 	relative_position_id = BUL_s2_dip_world_beyond
@@ -3500,7 +3510,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_handle_kivotos
-	icon = GFX_goal_generic_major_war
+	icon = GFX_BUL_s2_dip_handle_kivotos
 	x = -2
 	y = 1
 	relative_position_id = BUL_s2_dip_guardian_balkans
@@ -3537,7 +3547,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_face_gemland
-	icon = GFX_goal_generic_major_war
+	icon = GFX_BUL_s2_dip_face_gemland
 	x = 2
 	y = 1
 	relative_position_id = BUL_s2_dip_guardian_balkans
@@ -3574,7 +3584,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_peoples_union
-	icon = GFX_focus_generic_join_comintern
+	icon = GFX_BUL_s2_dip_peoples_union
 	x = -4
 	y = 2
 	relative_position_id = BUL_s2_dip_guardian_balkans
@@ -3610,7 +3620,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_sov_pol_coop
-	icon = GFX_focus_chi_mission_to_the_soviet_union
+	icon = GFX_BUL_s2_dip_sov_pol_coop
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_peoples_union
@@ -3639,7 +3649,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_sov_econ_package
-	icon = GFX_goal_generic_soviet_construction
+	icon = GFX_BUL_s2_dip_sov_econ_package
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_sov_pol_coop
@@ -3673,7 +3683,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_keep_promise
-	icon = GFX_focus_generic_little_entente
+	icon = GFX_BUL_s2_dip_keep_promise
 	x = 0
 	y = 2
 	relative_position_id = BUL_s2_dip_guardian_balkans
@@ -3703,7 +3713,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_pan_balkan_pact
-	icon = GFX_goal_generic_trade
+	icon = GFX_BUL_s2_dip_pan_balkan_pact
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_keep_promise
@@ -3724,7 +3734,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_free_world
-	icon = GFX_goal_generic_major_alliance
+	icon = GFX_BUL_s2_dip_free_world
 	x = 4
 	y = 2
 	relative_position_id = BUL_s2_dip_guardian_balkans
@@ -3760,7 +3770,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_eng_scholars
-	icon = GFX_focus_chi_british_cooperation
+	icon = GFX_BUL_s2_dip_eng_scholars
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_free_world
@@ -3789,7 +3799,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_open_to_wto
-	icon = GFX_goal_generic_positive_trade_relations
+	icon = GFX_BUL_s2_dip_open_to_wto
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_eng_scholars
@@ -3823,7 +3833,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_contain_dvl
-	icon = GFX_focus_attack_germany
+	icon = GFX_BUL_s2_dip_contain_dvl
 	x = -2
 	y = 5
 	relative_position_id = BUL_s2_dip_guardian_balkans
@@ -3834,6 +3844,10 @@ shared_focus = {
 		focus = BUL_s2_dip_eng_scholars
 	}
 	available = {
+		custom_trigger_tooltip = {
+			tooltip = BUL_s2_ww2_started_tt
+			has_global_flag = second_weltkrieg_has_started
+		}
 		DVL = {
 			exists = yes
 			NOT = { has_war_with = ROOT }
@@ -3863,7 +3877,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_anti_dvl_offensive
-	icon = GFX_focus_wonderweapons
+	icon = GFX_BUL_s2_dip_anti_dvl_offensive
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_contain_dvl
@@ -3896,7 +3910,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_strike_fascism
-	icon = GFX_focus_generic_anti_fascist_diplomacy
+	icon = GFX_BUL_s2_dip_strike_fascism
 	x = 2
 	y = 5
 	relative_position_id = BUL_s2_dip_guardian_balkans
@@ -3907,6 +3921,13 @@ shared_focus = {
 		focus = BUL_s2_dip_eng_scholars
 	}
 	available = {
+		custom_trigger_tooltip = {
+			tooltip = BUL_s2_dvl_defeated_req_tt
+			OR = {
+				DVL = { exists = no }
+				DVL = { is_subject = yes }
+			}
+		}
 		any_country = {
 			exists = yes
 			is_subject = no
@@ -3938,7 +3959,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_anti_fascist_propaganda
-	icon = GFX_goal_generic_propaganda
+	icon = GFX_BUL_s2_dip_anti_fascist_propaganda
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_strike_fascism
@@ -3976,7 +3997,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_evil_gone
-	icon = GFX_focus_generic_league_of_nations
+	icon = GFX_BUL_s2_dip_evil_gone
 	x = 0
 	y = 7
 	relative_position_id = BUL_s2_dip_guardian_balkans
@@ -4014,7 +4035,7 @@ shared_focus = {
 
 shared_focus = {
 	id = BUL_s2_dip_hope_endures
-	icon = GFX_BUL_rewind_expected_tomorrow
+	icon = GFX_BUL_s2_dip_hope_endures
 	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_evil_gone

@@ -967,6 +967,8 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
+			custom_effect_tooltip = BUL_unlock_hc_army_trio_tt
+			set_country_flag = BUL_unlock_hc_army_trio
 			custom_effect_tooltip = BUL_mil_reorg_army_event_tt
 			hidden_effect = {
 				country_event = {
@@ -1089,8 +1091,8 @@ focus_tree = {
 			add_tech_bonus = {
 				name = BUL_mil_magic_weapons
 				bonus = 1.0
-				uses = 2
-				category = infantry_weapons
+				uses = 1
+				category = magic_assault_tech
 			}
 			add_ideas = BUL_magic_armaments_corps_idea
 		}

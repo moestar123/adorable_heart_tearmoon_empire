@@ -80,6 +80,9 @@ scripted_gui = {
 			diary_left_header_visible = {
 				check_variable = { BUL_mia_diary_page > 0 }
 			}
+			diary_left_body_container_visible = {
+				check_variable = { BUL_mia_diary_page > 0 }
+			}
 			diary_left_body_visible = {
 				check_variable = { BUL_mia_diary_page > 0 }
 			}
