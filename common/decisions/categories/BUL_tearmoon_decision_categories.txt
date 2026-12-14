@@ -29,11 +29,24 @@ BUL_academy_category = {
 BUL_stage2_next_leap_cat = {
 	icon = GFX_decision_category_generic_industry
 	priority = 205
+	visible_when_empty = yes
 	allowed = {
 		original_tag = BUL
 	}
 	visible = {
 		has_country_flag = BUL_stage2_next_leap_unlocked
+	}
+}
+
+BUL_new_balkan_plan_cat = {
+	icon = GFX_decision_category_generic_economy
+	priority = 202
+	visible_when_empty = yes
+	allowed = {
+		original_tag = BUL
+	}
+	visible = {
+		has_country_flag = BUL_s2_new_balkan_plan_unlocked
 	}
 }
 

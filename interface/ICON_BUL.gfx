@@ -2103,6 +2103,22 @@ spriteTypes = {
 
 	# ==================== 二阶段国策、民族精神与泛巴尔干经济协定图标 ====================
 	spriteType = {
+		name = "GFX_idea_BUL_s2_idea_artillery_symphony"
+		texturefile = "gfx/interface/ideas/BUL/idea_BUL_s2_idea_artillery_symphony.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_s2_idea_magic_tanks"
+		texturefile = "gfx/interface/ideas/BUL/idea_BUL_s2_idea_magic_tanks.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_s2_idea_magic_synergy"
+		texturefile = "gfx/interface/ideas/BUL/idea_BUL_s2_idea_magic_synergy.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_s2_idea_death_from_above"
+		texturefile = "gfx/interface/ideas/BUL/idea_BUL_s2_idea_death_from_above.png"
+	}
+	spriteType = {
 		name = "GFX_eco_Pan_Balkan_Economic_Pact_icon"
 		texturefile = "gfx/interface/gui/BUL/eco_Pan_Balkan_Economic_Pact_icon.png"
 	}

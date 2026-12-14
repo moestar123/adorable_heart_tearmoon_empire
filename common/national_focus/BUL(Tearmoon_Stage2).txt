@@ -670,6 +670,7 @@ focus_tree = {
 			212 = {
 				add_resource = { type = chromium amount = 12 }
 				add_resource = { type = aluminium amount = 10 }
+				add_resource = { type = originium amount = 16 }
 			}
 		}
 	}
@@ -723,6 +724,9 @@ focus_tree = {
 				bonus = 1.0
 				uses = 1
 				category = synth_resources
+			}
+			48 = {
+				add_resource = { type = originium amount = 12 }
 			}
 		}
 	}
@@ -1655,6 +1659,7 @@ focus_tree = {
 			212 = {
 				add_resource = { type = chromium amount = 10 }
 				add_resource = { type = aluminium amount = 12 }
+				add_resource = { type = originium amount = 16 }
 			}
 		}
 	}
@@ -1708,6 +1713,9 @@ focus_tree = {
 				bonus = 1.0
 				uses = 1
 				category = synth_resources
+			}
+			48 = {
+				add_resource = { type = originium amount = 12 }
 			}
 		}
 	}
@@ -2144,6 +2152,7 @@ shared_focus = {
 			category = artillery
 		}
 		add_equipment_to_stockpile = { type = artillery_equipment amount = 300 producer = BUL }
+		add_ideas = BUL_s2_artillery_symphony_idea
 	}
 }
 
@@ -2296,6 +2305,7 @@ shared_focus = {
 			uses = 2
 			category = magic_tank
 		}
+		add_ideas = BUL_s2_magic_tanks_idea
 	}
 }
 
@@ -2421,6 +2431,9 @@ shared_focus = {
 			uses = 2
 			category = magic_army_tech
 		}
+		211 = {
+			add_resource = { type = originium amount = 12 }
+		}
 	}
 }
 
@@ -2446,6 +2459,7 @@ shared_focus = {
 			category = magic_assault_tech
 			category = magic_artillery_tech
 		}
+		add_ideas = BUL_s2_magic_synergy_idea
 	}
 }
 
@@ -2785,6 +2799,7 @@ shared_focus = {
 			category = magic_airforce_tech
 		}
 		air_experience = 40
+		add_ideas = BUL_s2_death_from_above_idea
 	}
 }
 
@@ -2981,7 +2996,7 @@ shared_focus = {
 				add_compliance = 20
 			}
 		}
-		772 = { enable_state_integration_80_compliance = yes }
+		772 = { enable_state_integration_50_compliance = yes }
 	}
 }
 
@@ -3078,7 +3093,7 @@ shared_focus = {
 	completion_reward = {
 		add_ideas = BUL_s2_rom_econ_coop_idea
 		ROM = { add_ideas = BUL_s2_rom_econ_coop_idea }
-		772 = { enable_state_integration_80_compliance = yes }
+		772 = { enable_state_integration_50_compliance = yes }
 	}
 }
 
@@ -3231,8 +3246,8 @@ shared_focus = {
 				add_compliance = 20
 			}
 		}
-		184 = { enable_state_integration_80_compliance = yes }
-		769 = { enable_state_integration_80_compliance = yes }
+		184 = { enable_state_integration_50_compliance = yes }
+		769 = { enable_state_integration_50_compliance = yes }
 	}
 }
 
@@ -3375,8 +3390,8 @@ shared_focus = {
 			773 = { set_state_name = STATE_773_SAINT_MIA }
 			set_province_name = { id = 9833 name = VICTORY_POINTS_9833_SAINT_MIA }
 		}
-		341 = { enable_state_integration_80_compliance = yes }
-		773 = { enable_state_integration_80_compliance = yes }
+		341 = { enable_state_integration_50_compliance = yes }
+		773 = { enable_state_integration_50_compliance = yes }
 	}
 }
 
@@ -3473,8 +3488,8 @@ shared_focus = {
 	completion_reward = {
 		add_ideas = BUL_s2_tur_econ_coop_idea
 		TUR = { add_ideas = BUL_s2_tur_econ_coop_idea }
-		341 = { enable_state_integration_80_compliance = yes }
-		773 = { enable_state_integration_80_compliance = yes }
+		341 = { enable_state_integration_50_compliance = yes }
+		773 = { enable_state_integration_50_compliance = yes }
 	}
 }
 
@@ -3503,6 +3518,8 @@ shared_focus = {
 	completion_reward = {
 		add_ideas = BUL_s2_guardian_balkans_1
 		add_political_power = 100
+		custom_effect_tooltip = BUL_s2_unlock_new_balkan_plan_tt
+		set_country_flag = BUL_s2_new_balkan_plan_unlocked
 	}
 }
 

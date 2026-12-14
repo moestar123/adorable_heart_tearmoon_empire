@@ -259,7 +259,7 @@ characters = {
 			}
 			cost = 100
 			traits = {
-				army_artillery_2
+				army_armored_2
 			}
 			ai_will_do = {
 				factor = 4

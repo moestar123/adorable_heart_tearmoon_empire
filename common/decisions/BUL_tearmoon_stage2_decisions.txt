@@ -583,3 +583,338 @@ BUL_anti_fascism_crusade_cat = {
 		}
 	}
 }
+
+BUL_new_balkan_plan_cat = {
+	# -------- 罗马尼亚开发计划（支持罗马尼亚为盟友/傀儡，或我方直接占有其核心地） --------
+	BUL_nbp_rom_industry = {
+		icon = GFX_decision_generic_factory
+		cost = 50
+		days_remove = 35
+		visible = {
+			has_country_flag = BUL_s2_new_balkan_plan_unlocked
+			check_variable = { BUL_nbp_rom_ind_cnt < 3 }
+			OR = {
+				ROM = { is_in_faction_with = ROOT }
+				ROM = { is_subject_of = ROOT }
+				any_owned_state = { is_core_of = ROM }
+			}
+		}
+		available = {
+			NOT = { has_country_flag = BUL_nbp_rom_ind_cd }
+			check_variable = { BUL_nbp_rom_ind_cnt < 3 }
+		}
+		ai_will_do = { factor = 35 }
+		remove_effect = {
+			add_to_variable = { BUL_nbp_rom_ind_cnt = 1 }
+			set_country_flag = { flag = BUL_nbp_rom_ind_cd days = 180 value = 1 }
+			random_state = {
+				limit = {
+					is_core_of = ROM
+					OR = {
+						is_controlled_by = ROOT
+						controller = { is_in_faction_with = ROOT }
+						controller = { is_subject_of = ROOT }
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	BUL_nbp_rom_infra = {
+		icon = GFX_decision_generic_construction
+		cost = 40
+		days_remove = 30
+		visible = {
+			has_country_flag = BUL_s2_new_balkan_plan_unlocked
+			check_variable = { BUL_nbp_rom_inf_cnt < 3 }
+			OR = {
+				ROM = { is_in_faction_with = ROOT }
+				ROM = { is_subject_of = ROOT }
+				any_owned_state = { is_core_of = ROM }
+			}
+		}
+		available = {
+			NOT = { has_country_flag = BUL_nbp_rom_inf_cd }
+			check_variable = { BUL_nbp_rom_inf_cnt < 3 }
+		}
+		ai_will_do = { factor = 30 }
+		remove_effect = {
+			add_to_variable = { BUL_nbp_rom_inf_cnt = 1 }
+			set_country_flag = { flag = BUL_nbp_rom_inf_cd days = 180 value = 1 }
+			random_state = {
+				limit = {
+					is_core_of = ROM
+					infrastructure < 5
+					OR = {
+						is_controlled_by = ROOT
+						controller = { is_in_faction_with = ROOT }
+						controller = { is_subject_of = ROOT }
+					}
+				}
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	BUL_nbp_rom_resources = {
+		icon = GFX_decision_steel
+		cost = 60
+		days_remove = 45
+		visible = {
+			has_country_flag = BUL_s2_new_balkan_plan_unlocked
+			check_variable = { BUL_nbp_rom_res_cnt < 2 }
+			OR = {
+				ROM = { is_in_faction_with = ROOT }
+				ROM = { is_subject_of = ROOT }
+				any_owned_state = { is_core_of = ROM }
+			}
+		}
+		available = {
+			NOT = { has_country_flag = BUL_nbp_rom_res_cd }
+			check_variable = { BUL_nbp_rom_res_cnt < 2 }
+		}
+		ai_will_do = { factor = 35 }
+		remove_effect = {
+			add_to_variable = { BUL_nbp_rom_res_cnt = 1 }
+			set_country_flag = { flag = BUL_nbp_rom_res_cd days = 180 value = 1 }
+			random_state = {
+				limit = {
+					is_core_of = ROM
+					OR = {
+						is_controlled_by = ROOT
+						controller = { is_in_faction_with = ROOT }
+						controller = { is_subject_of = ROOT }
+					}
+				}
+				add_resource = { type = oil amount = 10 }
+				add_resource = { type = steel amount = 8 }
+				add_resource = { type = originium amount = 6 }
+			}
+		}
+	}
+
+	# -------- 黎那汐塔（希腊）开发计划 --------
+	BUL_nbp_gre_industry = {
+		icon = GFX_decision_generic_factory
+		cost = 50
+		days_remove = 35
+		visible = {
+			has_country_flag = BUL_s2_new_balkan_plan_unlocked
+			check_variable = { BUL_nbp_gre_ind_cnt < 3 }
+			OR = {
+				GRE = { is_in_faction_with = ROOT }
+				GRE = { is_subject_of = ROOT }
+				any_owned_state = { is_core_of = GRE }
+			}
+		}
+		available = {
+			NOT = { has_country_flag = BUL_nbp_gre_ind_cd }
+			check_variable = { BUL_nbp_gre_ind_cnt < 3 }
+		}
+		ai_will_do = { factor = 35 }
+		remove_effect = {
+			add_to_variable = { BUL_nbp_gre_ind_cnt = 1 }
+			set_country_flag = { flag = BUL_nbp_gre_ind_cd days = 180 value = 1 }
+			random_state = {
+				limit = {
+					is_core_of = GRE
+					OR = {
+						is_controlled_by = ROOT
+						controller = { is_in_faction_with = ROOT }
+						controller = { is_subject_of = ROOT }
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	BUL_nbp_gre_infra = {
+		icon = GFX_decision_generic_construction
+		cost = 40
+		days_remove = 30
+		visible = {
+			has_country_flag = BUL_s2_new_balkan_plan_unlocked
+			check_variable = { BUL_nbp_gre_inf_cnt < 3 }
+			OR = {
+				GRE = { is_in_faction_with = ROOT }
+				GRE = { is_subject_of = ROOT }
+				any_owned_state = { is_core_of = GRE }
+			}
+		}
+		available = {
+			NOT = { has_country_flag = BUL_nbp_gre_inf_cd }
+			check_variable = { BUL_nbp_gre_inf_cnt < 3 }
+		}
+		ai_will_do = { factor = 30 }
+		remove_effect = {
+			add_to_variable = { BUL_nbp_gre_inf_cnt = 1 }
+			set_country_flag = { flag = BUL_nbp_gre_inf_cd days = 180 value = 1 }
+			random_state = {
+				limit = {
+					is_core_of = GRE
+					infrastructure < 5
+					OR = {
+						is_controlled_by = ROOT
+						controller = { is_in_faction_with = ROOT }
+						controller = { is_subject_of = ROOT }
+					}
+				}
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	BUL_nbp_gre_resources = {
+		icon = GFX_decision_steel
+		cost = 60
+		days_remove = 45
+		visible = {
+			has_country_flag = BUL_s2_new_balkan_plan_unlocked
+			check_variable = { BUL_nbp_gre_res_cnt < 2 }
+			OR = {
+				GRE = { is_in_faction_with = ROOT }
+				GRE = { is_subject_of = ROOT }
+				any_owned_state = { is_core_of = GRE }
+			}
+		}
+		available = {
+			NOT = { has_country_flag = BUL_nbp_gre_res_cd }
+			check_variable = { BUL_nbp_gre_res_cnt < 2 }
+		}
+		ai_will_do = { factor = 35 }
+		remove_effect = {
+			add_to_variable = { BUL_nbp_gre_res_cnt = 1 }
+			set_country_flag = { flag = BUL_nbp_gre_res_cd days = 180 value = 1 }
+			random_state = {
+				limit = {
+					is_core_of = GRE
+					OR = {
+						is_controlled_by = ROOT
+						controller = { is_in_faction_with = ROOT }
+						controller = { is_subject_of = ROOT }
+					}
+				}
+				add_resource = { type = chromium amount = 10 }
+				add_resource = { type = aluminium amount = 8 }
+				add_resource = { type = originium amount = 6 }
+			}
+		}
+	}
+
+	# -------- 土耳其开发计划 --------
+	BUL_nbp_tur_industry = {
+		icon = GFX_decision_generic_factory
+		cost = 50
+		days_remove = 35
+		visible = {
+			has_country_flag = BUL_s2_new_balkan_plan_unlocked
+			check_variable = { BUL_nbp_tur_ind_cnt < 3 }
+			OR = {
+				TUR = { is_in_faction_with = ROOT }
+				TUR = { is_subject_of = ROOT }
+				any_owned_state = { is_core_of = TUR }
+			}
+		}
+		available = {
+			NOT = { has_country_flag = BUL_nbp_tur_ind_cd }
+			check_variable = { BUL_nbp_tur_ind_cnt < 3 }
+		}
+		ai_will_do = { factor = 35 }
+		remove_effect = {
+			add_to_variable = { BUL_nbp_tur_ind_cnt = 1 }
+			set_country_flag = { flag = BUL_nbp_tur_ind_cd days = 180 value = 1 }
+			random_state = {
+				limit = {
+					is_core_of = TUR
+					OR = {
+						is_controlled_by = ROOT
+						controller = { is_in_faction_with = ROOT }
+						controller = { is_subject_of = ROOT }
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	BUL_nbp_tur_infra = {
+		icon = GFX_decision_generic_construction
+		cost = 40
+		days_remove = 30
+		visible = {
+			has_country_flag = BUL_s2_new_balkan_plan_unlocked
+			check_variable = { BUL_nbp_tur_inf_cnt < 3 }
+			OR = {
+				TUR = { is_in_faction_with = ROOT }
+				TUR = { is_subject_of = ROOT }
+				any_owned_state = { is_core_of = TUR }
+			}
+		}
+		available = {
+			NOT = { has_country_flag = BUL_nbp_tur_inf_cd }
+			check_variable = { BUL_nbp_tur_inf_cnt < 3 }
+		}
+		ai_will_do = { factor = 30 }
+		remove_effect = {
+			add_to_variable = { BUL_nbp_tur_inf_cnt = 1 }
+			set_country_flag = { flag = BUL_nbp_tur_inf_cd days = 180 value = 1 }
+			random_state = {
+				limit = {
+					is_core_of = TUR
+					infrastructure < 5
+					OR = {
+						is_controlled_by = ROOT
+						controller = { is_in_faction_with = ROOT }
+						controller = { is_subject_of = ROOT }
+					}
+				}
+				add_building_construction = { type = infrastructure level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	BUL_nbp_tur_resources = {
+		icon = GFX_decision_steel
+		cost = 60
+		days_remove = 45
+		visible = {
+			has_country_flag = BUL_s2_new_balkan_plan_unlocked
+			check_variable = { BUL_nbp_tur_res_cnt < 2 }
+			OR = {
+				TUR = { is_in_faction_with = ROOT }
+				TUR = { is_subject_of = ROOT }
+				any_owned_state = { is_core_of = TUR }
+			}
+		}
+		available = {
+			NOT = { has_country_flag = BUL_nbp_tur_res_cd }
+			check_variable = { BUL_nbp_tur_res_cnt < 2 }
+		}
+		ai_will_do = { factor = 35 }
+		remove_effect = {
+			add_to_variable = { BUL_nbp_tur_res_cnt = 1 }
+			set_country_flag = { flag = BUL_nbp_tur_res_cd days = 180 value = 1 }
+			random_state = {
+				limit = {
+					is_core_of = TUR
+					OR = {
+						is_controlled_by = ROOT
+						controller = { is_in_faction_with = ROOT }
+						controller = { is_subject_of = ROOT }
+					}
+				}
+				add_resource = { type = chromium amount = 10 }
+				add_resource = { type = tungsten amount = 8 }
+				add_resource = { type = originium amount = 6 }
+			}
+		}
+	}
+}
