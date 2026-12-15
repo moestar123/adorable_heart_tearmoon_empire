@@ -191,3 +191,79 @@ BUL_tearmoon_shipping_mio = {
 		}
 	}
 }
+
+# 6. 迪阿姆物流（卡车、机械化装备）
+BUL_tearmoon_logistics_mio = {
+	include = generic_motorized_mechanized_organization
+	icon = GFX_idea_BUL_tearmoon_logistics_mio
+	allowed = {
+		original_tag = BUL
+	}
+
+	initial_trait = {
+		name = BUL_mio_logistics_initial
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+		production_bonus = {
+			production_cost_factor = -0.04
+		}
+		equipment_bonus = {
+			reliability = 0.05
+			maximum_speed = 0.05
+		}
+	}
+
+	add_trait = {
+		token = BUL_mio_logistics_imperial_convoy
+		name = BUL_mio_logistics_imperial_convoy
+		icon = GFX_generic_mio_department_icon_motorized_product
+		position = { x = 9 y = 0 }
+
+		equipment_bonus = {
+			hardness = 0.05
+			breakthrough = 0.05
+			reliability = 0.05
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.05
+		}
+	}
+}
+
+# 7. 迪阿姆火炮厂（火炮、防空炮、反坦克炮）
+BUL_tearmoon_artillery_mio = {
+	include = generic_artillery_organization
+	icon = GFX_idea_BUL_tearmoon_artillery_mio
+	allowed = {
+		original_tag = BUL
+	}
+
+	initial_trait = {
+		name = BUL_mio_artillery_initial
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+		production_bonus = {
+			production_cost_factor = -0.04
+		}
+		equipment_bonus = {
+			soft_attack = 0.04
+			hard_attack = 0.04
+			air_attack = 0.04
+		}
+	}
+
+	add_trait = {
+		token = BUL_mio_artillery_imperial_battery
+		name = BUL_mio_artillery_imperial_battery
+		icon = GFX_generic_mio_trait_icon_soft_attack
+		position = { x = 9 y = 0 }
+
+		equipment_bonus = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+			reliability = 0.05
+		}
+	}
+}

@@ -22,6 +22,8 @@ scripted_gui = {
 					AND = { has_country_flag = BUL_mia_diary_ch7_unlocked check_variable = { BUL_mia_diary_ch7_choice = 0 } }
 					AND = { has_country_flag = BUL_mia_diary_ch8_unlocked check_variable = { BUL_mia_diary_ch8_choice = 0 } }
 					AND = { has_country_flag = BUL_mia_diary_ch9_unlocked check_variable = { BUL_mia_diary_ch9_choice = 0 } }
+					AND = { has_country_flag = BUL_mia_diary_ch10_unlocked check_variable = { BUL_mia_diary_ch10_choice = 0 } }
+					AND = { has_country_flag = BUL_mia_diary_ch11_unlocked check_variable = { BUL_mia_diary_ch11_choice = 0 } }
 				}
 			}
 		}
@@ -105,7 +107,7 @@ scripted_gui = {
 				check_variable = { BUL_mia_diary_page < BUL_mia_diary_unlocked_count }
 			}
 
-			# 未抉择时显示选项①（第 1~9 篇）
+			# 未抉择时显示选项①（第 1~11 篇）
 			btn_diary_choice_1_visible = {
 				OR = {
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 1 } check_variable = { BUL_mia_diary_ch1_choice = 0 } }
@@ -117,6 +119,8 @@ scripted_gui = {
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 7 } check_variable = { BUL_mia_diary_ch7_choice = 0 } }
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 8 } check_variable = { BUL_mia_diary_ch8_choice = 0 } }
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 9 } check_variable = { BUL_mia_diary_ch9_choice = 0 } }
+					AND = { check_variable = { BUL_mia_diary_cur_ch = 10 } check_variable = { BUL_mia_diary_ch10_choice = 0 } }
+					AND = { check_variable = { BUL_mia_diary_cur_ch = 11 } check_variable = { BUL_mia_diary_ch11_choice = 0 } }
 				}
 			}
 			diary_choice_1_text_visible = {
@@ -130,6 +134,8 @@ scripted_gui = {
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 7 } check_variable = { BUL_mia_diary_ch7_choice = 0 } }
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 8 } check_variable = { BUL_mia_diary_ch8_choice = 0 } }
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 9 } check_variable = { BUL_mia_diary_ch9_choice = 0 } }
+					AND = { check_variable = { BUL_mia_diary_cur_ch = 10 } check_variable = { BUL_mia_diary_ch10_choice = 0 } }
+					AND = { check_variable = { BUL_mia_diary_cur_ch = 11 } check_variable = { BUL_mia_diary_ch11_choice = 0 } }
 				}
 			}
 
@@ -171,6 +177,8 @@ scripted_gui = {
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 7 } check_variable = { BUL_mia_diary_ch7_choice > 0 } }
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 8 } check_variable = { BUL_mia_diary_ch8_choice > 0 } }
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 9 } check_variable = { BUL_mia_diary_ch9_choice > 0 } }
+					AND = { check_variable = { BUL_mia_diary_cur_ch = 10 } check_variable = { BUL_mia_diary_ch10_choice > 0 } }
+					AND = { check_variable = { BUL_mia_diary_cur_ch = 11 } check_variable = { BUL_mia_diary_ch11_choice > 0 } }
 				}
 			}
 			diary_choice_locked_label_visible = {
@@ -184,6 +192,8 @@ scripted_gui = {
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 7 } check_variable = { BUL_mia_diary_ch7_choice > 0 } }
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 8 } check_variable = { BUL_mia_diary_ch8_choice > 0 } }
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 9 } check_variable = { BUL_mia_diary_ch9_choice > 0 } }
+					AND = { check_variable = { BUL_mia_diary_cur_ch = 10 } check_variable = { BUL_mia_diary_ch10_choice > 0 } }
+					AND = { check_variable = { BUL_mia_diary_cur_ch = 11 } check_variable = { BUL_mia_diary_ch11_choice > 0 } }
 				}
 			}
 			diary_choice_locked_text_visible = {
@@ -197,6 +207,8 @@ scripted_gui = {
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 7 } check_variable = { BUL_mia_diary_ch7_choice > 0 } }
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 8 } check_variable = { BUL_mia_diary_ch8_choice > 0 } }
 					AND = { check_variable = { BUL_mia_diary_cur_ch = 9 } check_variable = { BUL_mia_diary_ch9_choice > 0 } }
+					AND = { check_variable = { BUL_mia_diary_cur_ch = 10 } check_variable = { BUL_mia_diary_ch10_choice > 0 } }
+					AND = { check_variable = { BUL_mia_diary_cur_ch = 11 } check_variable = { BUL_mia_diary_ch11_choice > 0 } }
 				}
 			}
 		}
@@ -287,6 +299,20 @@ scripted_gui = {
 				else_if = {
 					limit = { check_variable = { BUL_mia_diary_cur_ch = 9 } check_variable = { BUL_mia_diary_ch9_choice = 0 } }
 					set_variable = { BUL_mia_diary_ch9_choice = 1 }
+				}
+				else_if = {
+					limit = { check_variable = { BUL_mia_diary_cur_ch = 10 } check_variable = { BUL_mia_diary_ch10_choice = 0 } }
+					set_variable = { BUL_mia_diary_ch10_choice = 1 }
+					add_political_power = 50
+				}
+				else_if = {
+					limit = { check_variable = { BUL_mia_diary_cur_ch = 11 } check_variable = { BUL_mia_diary_ch11_choice = 0 } }
+					set_variable = { BUL_mia_diary_ch11_choice = 1 }
+					clr_country_flag = BUL_mia_diary_open
+					set_variable = { end_ui_var = 1 }
+					hidden_effect = {
+						scoped_play_song = "BUL_tearmoon_red_epilogue_ed"
+					}
 				}
 			}
 

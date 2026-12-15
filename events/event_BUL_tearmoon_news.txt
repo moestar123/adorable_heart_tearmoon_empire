@@ -76,3 +76,20 @@ news_event = {
 		}
 	}
 }
+
+news_event = {
+	#迪阿姆人民帝国大婚（红线终章大婚新闻事件）
+	id = BUL_tearmoon_news.5
+	title = BUL_tearmoon_news.5.t
+	desc = BUL_tearmoon_news.5.d
+	picture = GFX_news_event_BUL_red_wedding
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = BUL_tearmoon_news.5.a
+		ai_chance = {
+			base = 100
+		}
+	}
+}

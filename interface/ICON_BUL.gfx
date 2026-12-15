@@ -7302,4 +7302,42 @@ spriteTypes = {
 		}
 		legacy_lazy_load = no
 	}
+
+	# ==================== 2026-12-16 新增2个MIO图标、4张二阶段红线事件图、大婚新闻图、安心感图与红线结语图 ====================
+	spriteType = {
+		name = "GFX_idea_BUL_tearmoon_logistics_mio"
+		texturefile = "gfx/interface/ideas/BUL/BUL_tearmoon_logistics_mio.png"
+	}
+	spriteType = {
+		name = "GFX_idea_BUL_tearmoon_artillery_mio"
+		texturefile = "gfx/interface/ideas/BUL/BUL_tearmoon_artillery_mio.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_End_Icon_1"
+		texturefile = "gfx/interface/gui/end_ui/BUL_End_Icon_1.png"
+	}
+	spriteType = {
+		name = "GFX_news_event_BUL_red_wedding"
+		texturefile = "gfx/event_pictures/BUL/BUL_red_wedding_news.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_peace_of_mind"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_peace_of_mind.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_s2_linsha_assembly"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_s2_linsha_assembly.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_s2_our_stage"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_s2_our_stage.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_s2_ordinary_letter"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_s2_ordinary_letter.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_BUL_s2_wedding_vow"
+		texturefile = "gfx/event_pictures/BUL/BUL_event_s2_wedding_vow.png"
+	}
 }

@@ -8,3 +8,9 @@ music = {
 	name = "super_event_9602"
 	file = "BUL_tearmoon_op_chorus.ogg"
 }
+
+# 迪阿姆帝国物语 红线结语音乐（カノエラナ《Queen of the Night》TV-Size ED 90s）
+music = {
+	name = "BUL_tearmoon_red_epilogue_ed"
+	file = "BUL_tearmoon_ed_chorus.ogg"
+}

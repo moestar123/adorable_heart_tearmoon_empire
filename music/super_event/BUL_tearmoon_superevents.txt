@@ -17,3 +17,12 @@ music = {
 		}
 	}
 }
+
+music = {
+	song = "BUL_tearmoon_red_epilogue_ed"
+	chance = {
+		modifier = {
+			factor = 0
+		}
+	}
+}

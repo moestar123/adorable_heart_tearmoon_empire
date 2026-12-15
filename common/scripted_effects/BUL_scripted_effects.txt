@@ -693,6 +693,14 @@ BUL_mia_diary_sync_cur_ch_effect = {
 		limit = { check_variable = { BUL_mia_diary_page = 9 } }
 		set_variable = { BUL_mia_diary_cur_ch = BUL_mia_diary_slot_9 }
 	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_page = 10 } }
+		set_variable = { BUL_mia_diary_cur_ch = BUL_mia_diary_slot_10 }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_page = 11 } }
+		set_variable = { BUL_mia_diary_cur_ch = BUL_mia_diary_slot_11 }
+	}
 	else = {
 		set_variable = { BUL_mia_diary_cur_ch = 0 }
 	}
@@ -746,6 +754,14 @@ BUL_mia_diary_push_slot_effect = {
 	else_if = {
 		limit = { check_variable = { BUL_mia_diary_unlocked_count = 9 } }
 		set_variable = { BUL_mia_diary_slot_9 = BUL_diary_unlock_id }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_unlocked_count = 10 } }
+		set_variable = { BUL_mia_diary_slot_10 = BUL_diary_unlock_id }
+	}
+	else_if = {
+		limit = { check_variable = { BUL_mia_diary_unlocked_count = 11 } }
+		set_variable = { BUL_mia_diary_slot_11 = BUL_diary_unlock_id }
 	}
 	BUL_mia_diary_sync_cur_ch_effect = yes
 }
@@ -911,6 +927,38 @@ BUL_mia_diary_unlock_ch9_effect = {
 			check_variable = { BUL_mia_diary_ch9_choice = 0 }
 		}
 		set_variable = { BUL_mia_diary_ch9_choice = 1 }
+	}
+}
+
+BUL_mia_diary_unlock_ch10_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BUL_mia_diary_ch10_unlocked } }
+		set_country_flag = BUL_mia_diary_ch10_unlocked
+		set_variable = { BUL_diary_unlock_id = 10 }
+		BUL_mia_diary_push_slot_effect = yes
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			check_variable = { BUL_mia_diary_ch10_choice = 0 }
+		}
+		set_variable = { BUL_mia_diary_ch10_choice = 1 }
+	}
+}
+
+BUL_mia_diary_unlock_ch11_effect = {
+	if = {
+		limit = { NOT = { has_country_flag = BUL_mia_diary_ch11_unlocked } }
+		set_country_flag = BUL_mia_diary_ch11_unlocked
+		set_variable = { BUL_diary_unlock_id = 11 }
+		BUL_mia_diary_push_slot_effect = yes
+	}
+	if = {
+		limit = {
+			is_ai = yes
+			check_variable = { BUL_mia_diary_ch11_choice = 0 }
+		}
+		set_variable = { BUL_mia_diary_ch11_choice = 1 }
 	}
 }
 

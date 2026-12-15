@@ -5,7 +5,7 @@ country_event = {
 	id = BUL_tearmoon_s2.1
 	title = BUL_tearmoon_s2.1.t
 	desc = BUL_tearmoon_s2.1.d
-	picture = GFX_report_event_generic_rally_3
+	picture = GFX_report_event_BUL_s2_linsha_assembly
 	is_triggered_only = yes
 
 	option = {
@@ -412,12 +412,60 @@ country_event = {
 	id = BUL_tearmoon_s2.20
 	title = BUL_tearmoon_s2.20.t
 	desc = BUL_tearmoon_s2.20.d
-	picture = GFX_report_event_BUL_bright_future
+	picture = GFX_report_event_BUL_peace_of_mind
 	is_triggered_only = yes
 
 	option = {
 		name = BUL_tearmoon_s2.20.a
 		add_political_power = 100
 		add_stability = 0.05
+	}
+}
+
+# 30. 我们的舞台（红线「属于人民的舞台」完成时立刻触发）
+country_event = {
+	id = BUL_tearmoon_s2.30
+	title = BUL_tearmoon_s2.30.t
+	desc = BUL_tearmoon_s2.30.d
+	picture = GFX_report_event_BUL_s2_our_stage
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.30.a
+		add_political_power = 50
+		add_stability = 0.03
+	}
+}
+
+# 31. 一封普通的信（红线「我们美好的未来」完成时立刻触发）
+country_event = {
+	id = BUL_tearmoon_s2.31
+	title = BUL_tearmoon_s2.31.t
+	desc = BUL_tearmoon_s2.31.d
+	picture = GFX_report_event_BUL_s2_ordinary_letter
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.31.a
+		add_political_power = 50
+		add_stability = 0.03
+	}
+}
+
+# 32. 和我一起走向更美好的明天吧！（红线「赤色帝国的新生」完成时触发 -> 立刻触发大婚新闻事件）
+country_event = {
+	id = BUL_tearmoon_s2.32
+	title = BUL_tearmoon_s2.32.t
+	desc = BUL_tearmoon_s2.32.d
+	picture = GFX_report_event_BUL_s2_wedding_vow
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.32.a
+		add_political_power = 50
+		add_stability = 0.05
+		hidden_effect = {
+			news_event = { id = BUL_tearmoon_news.5 }
+		}
 	}
 }
