@@ -217,7 +217,7 @@ BUL_tearmoon_logistics_mio = {
 	add_trait = {
 		token = BUL_mio_logistics_imperial_convoy
 		name = BUL_mio_logistics_imperial_convoy
-		icon = GFX_generic_mio_department_icon_motorized_product
+		icon = GFX_generic_mio_department_icon_motorized_production
 		position = { x = 9 y = 0 }
 
 		equipment_bonus = {

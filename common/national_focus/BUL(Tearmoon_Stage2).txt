@@ -1104,6 +1104,7 @@ focus_tree = {
 			custom_effect_tooltip = BUL_s2_unlock_next_leap_tt
 			set_country_flag = BUL_stage2_next_leap_unlocked
 			add_political_power = 100
+			country_event = { id = BUL_tearmoon_s2.40 }
 		}
 	}
 
@@ -1197,6 +1198,7 @@ focus_tree = {
 			}
 			add_stability = 0.05
 			add_political_power = 100
+			country_event = { id = BUL_tearmoon_s2.41 }
 		}
 	}
 
@@ -1407,6 +1409,10 @@ focus_tree = {
 			add_stability = 0.10
 			add_war_support = 0.10
 			add_ideas = BUL_blue_spring_footsteps_idea
+			custom_effect_tooltip = BUL_mia_diary_add_chapter_tt
+			hidden_effect = {
+				BUL_mia_diary_unlock_ch10_effect = yes
+			}
 		}
 	}
 
@@ -1937,6 +1943,7 @@ focus_tree = {
 				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
+			country_event = { id = BUL_tearmoon_s2.42 }
 		}
 	}
 
@@ -1953,6 +1960,14 @@ focus_tree = {
 		prerequisite = {
 			focus = BUL_s2_blue_golden_years
 		}
+		available = {
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = BUL_s2_blue_all_reforms_done_tt
+				has_completed_focus = BUL_s2_blue_spring_footsteps
+				has_completed_focus = BUL_s2_blue_golden_years
+			}
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		available_if_capitulated = no
@@ -1967,6 +1982,7 @@ focus_tree = {
 				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
+			country_event = { id = BUL_tearmoon_s2.43 }
 		}
 	}
 
@@ -1994,6 +2010,10 @@ focus_tree = {
 			add_ideas = BUL_blue_prosperous_homeland_idea
 			add_political_power = 200
 			add_stability = 0.15
+			custom_effect_tooltip = BUL_mia_diary_add_chapter_tt
+			hidden_effect = {
+				BUL_mia_diary_unlock_ch11_effect = yes
+			}
 		}
 	}
 }

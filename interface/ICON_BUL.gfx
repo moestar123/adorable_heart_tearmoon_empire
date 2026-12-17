@@ -7303,17 +7303,21 @@ spriteTypes = {
 		legacy_lazy_load = no
 	}
 
-	# ==================== 2026-12-16 新增2个MIO图标、4张二阶段红线事件图、大婚新闻图、安心感图与红线结语图 ====================
+	# ==================== 2026-12-16 新增2个MIO图标、4张二阶段红线事件图、大婚新闻图、安心感图与结语图 ====================
 	spriteType = {
 		name = "GFX_idea_BUL_tearmoon_logistics_mio"
-		texturefile = "gfx/interface/ideas/BUL/BUL_tearmoon_logistics_mio.png"
+		texturefile = "gfx/interface/military_industrial_organization/BUL/BUL_tearmoon_logistics_mio.png"
 	}
 	spriteType = {
 		name = "GFX_idea_BUL_tearmoon_artillery_mio"
-		texturefile = "gfx/interface/ideas/BUL/BUL_tearmoon_artillery_mio.png"
+		texturefile = "gfx/interface/military_industrial_organization/BUL/BUL_tearmoon_artillery_mio.png"
 	}
 	spriteType = {
 		name = "GFX_BUL_End_Icon_1"
+		texturefile = "gfx/interface/gui/end_ui/BUL_End_Icon_1.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_End_Icon_2"
 		texturefile = "gfx/interface/gui/end_ui/BUL_End_Icon_1.png"
 	}
 	spriteType = {
@@ -7339,5 +7343,64 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_report_event_BUL_s2_wedding_vow"
 		texturefile = "gfx/event_pictures/BUL/BUL_event_s2_wedding_vow.png"
+	}
+
+	# ==================== BUL 圣诺艾尔学院与米娅的日记 GUI 贴图（按萌心规范整合至 ICON_BUL.gfx） ====================
+	spriteType = {
+		name = "GFX_BUL_academy_banner"
+		texturefile = "gfx/interface/gui/BUL/BUL_academy_banner.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_academy_bar_frame"
+		texturefile = "gfx/interface/gui/BUL/BUL_academy_bar_frame.png"
+	}
+	progressbartype = {
+		name = "GFX_BUL_academy_thought_bar"
+		textureFile1 = "gfx/interface/gui/BUL/BUL_academy_bar_red.png"
+		textureFile2 = "gfx/interface/gui/BUL/BUL_academy_bar_blue.png"
+		size = { x = 440 y = 22 }
+		effectFile = "gfx/FX/progress.lua"
+		horizontal = yes
+		steps = 100
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_btn"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_btn.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_drag_bar"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_drag_bar.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_alert"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_alert.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_cover_bg"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_cover_bg.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_spread_bg"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_spread_bg.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_choice_btn"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_choice_btn.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_choice_locked"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_choice_locked.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_open_btn"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_open_btn.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_nav_btn"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_nav_btn.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_close_btn"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_close_btn.png"
 	}
 }

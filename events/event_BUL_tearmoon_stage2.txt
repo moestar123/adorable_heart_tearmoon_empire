@@ -469,3 +469,66 @@ country_event = {
 		}
 	}
 }
+
+# 40. 春风拂过议事厅（蓝线「真正到来吧！」完成时立刻触发：宪政新议会启幕）
+country_event = {
+	id = BUL_tearmoon_s2.40
+	title = BUL_tearmoon_s2.40.t
+	desc = BUL_tearmoon_s2.40.d
+	picture = GFX_report_event_BUL_ludwig_office
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.40.a
+		add_political_power = 50
+		add_stability = 0.03
+	}
+}
+
+# 41. 选票上的明天（蓝线「属于全民的舞台」完成时立刻触发：普选与全民参政）
+country_event = {
+	id = BUL_tearmoon_s2.41
+	title = BUL_tearmoon_s2.41.t
+	desc = BUL_tearmoon_s2.41.d
+	picture = GFX_report_event_BUL_s2_our_stage
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.41.a
+		add_political_power = 50
+		add_stability = 0.03
+	}
+}
+
+# 42. 街头巷尾的灯火（蓝线「帝国经济的黄金岁月」完成时立刻触发：经济腾飞与民生百业）
+country_event = {
+	id = BUL_tearmoon_s2.42
+	title = BUL_tearmoon_s2.42.t
+	desc = BUL_tearmoon_s2.42.d
+	picture = GFX_report_event_BUL_chloe_talk
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.42.a
+		add_political_power = 50
+		add_stability = 0.03
+	}
+}
+
+# 43. 和我一起走向更美好的明天吧！（蓝线「自由帝国的重生」完成时触发 -> 立刻触发蓝线大婚新闻事件）
+country_event = {
+	id = BUL_tearmoon_s2.43
+	title = BUL_tearmoon_s2.43.t
+	desc = BUL_tearmoon_s2.43.d
+	picture = GFX_report_event_BUL_s2_wedding_vow
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_s2.43.a
+		add_political_power = 50
+		add_stability = 0.05
+		hidden_effect = {
+			news_event = { id = BUL_tearmoon_news.6 }
+		}
+	}
+}

@@ -15,3 +15,4 @@
  ALB_abel_remno_deputy_political_desc: "§Y阿贝尔·莱姆诺§!\n@ALB§Y莱姆诺王国§!的§O二王子§!\n\n§Y怯懦自卑的王族§!\n  - $MODIFIER_POLITICAL_POWER_GAIN$：§R-0.50§!\n  - $MODIFIER_POLITICAL_POWER_FACTOR$：§R-10.00%§!\n  - $MODIFIERS_ARMY_CORE_ATTACK_FACTOR$：§R-15.00%§!\n  - $MODIFIERS_ARMY_CORE_DEFENCE_FACTOR$：§R-15.00%§!"
  ALB_abel_remno_deputy_diplomacy_desc: "$ALB_abel_remno_deputy_political_desc$"
  ALB_abel_remno_deputy_deputy_leader_desc: "§L阿贝尔·莱姆诺的童年是在哥哥的欺辱与父亲的严厉中度过的，这位年纪轻轻的王国王子其实拥有着不俗的天资与不凡的志向，可是这一切能力却都受限于他的自卑感。阿贝尔即将和他的哥哥一起前往圣诺艾尔学院进修，他能否在这里完成人生的逆袭呢？§!"
+ ALB_abel_remno_deputy_desc:0 "重新振作并展现出过人决断力的莱姆诺王子阿贝尔，正协助国王稳健治理国家并维系与迪阿姆帝国的深厚羁绊。"
