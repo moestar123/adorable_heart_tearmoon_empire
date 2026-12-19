@@ -178,7 +178,7 @@ ideas = {
 				consumer_goods_factor = 0.05
 				monthly_population = 0.10
 				production_factory_efficiency_gain_factor = 0.15
-				production_factory_max_efficiency_factor = 0.10
+				production_factory_max_efficiency_factor = 0.06
 			}
 		}
 
@@ -536,7 +536,7 @@ ideas = {
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			modifier = {
-				industrial_capacity_factory = 0.05
+				industrial_capacity_factory = 0.03
 				local_resources_factor = 0.08
 				production_lack_of_resource_penalty_factor = -0.10
 				global_building_slots_factor = 0.10
@@ -553,7 +553,7 @@ ideas = {
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			modifier = {
-				industrial_capacity_factory = 0.08
+				industrial_capacity_factory = 0.05
 				local_resources_factor = 0.12
 				production_lack_of_resource_penalty_factor = -0.15
 				global_building_slots_factor = 0.20
@@ -561,7 +561,7 @@ ideas = {
 				industry_repair_factor = 0.15
 				production_speed_infrastructure_factor = 0.15
 				production_speed_arms_factory_factor = 0.10
-				production_factory_max_efficiency_factor = 0.08
+				production_factory_max_efficiency_factor = 0.05
 			}
 		}
 		BUL_red_planned_economy_4 = {
@@ -570,7 +570,7 @@ ideas = {
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			modifier = {
-				industrial_capacity_factory = 0.12
+				industrial_capacity_factory = 0.08
 				local_resources_factor = 0.15
 				production_lack_of_resource_penalty_factor = -0.25
 				global_building_slots_factor = 0.30
@@ -579,7 +579,7 @@ ideas = {
 				production_speed_infrastructure_factor = 0.20
 				production_speed_arms_factory_factor = 0.12
 				production_speed_industrial_complex_factor = 0.10
-				production_factory_max_efficiency_factor = 0.10
+				production_factory_max_efficiency_factor = 0.07
 				hcp_income_factor_monthly = 0.10
 			}
 		}
@@ -862,7 +862,7 @@ ideas = {
 				production_speed_industrial_complex_factor = 0.08
 				production_speed_infrastructure_factor = 0.12
 				industry_repair_factor = 0.10
-				industrial_capacity_factory = 0.04
+				industrial_capacity_factory = 0.02
 				hcp_income_factor_monthly = 0.08
 			}
 		}
@@ -881,7 +881,7 @@ ideas = {
 				production_speed_arms_factory_factor = 0.08
 				industry_repair_factor = 0.15
 				local_resources_factor = 0.10
-				industrial_capacity_factory = 0.07
+				industrial_capacity_factory = 0.04
 				hcp_income_factor_monthly = 0.12
 			}
 		}
@@ -899,8 +899,8 @@ ideas = {
 				production_speed_arms_factory_factor = 0.10
 				industry_repair_factor = 0.20
 				local_resources_factor = 0.12
-				industrial_capacity_factory = 0.10
-				production_factory_max_efficiency_factor = 0.10
+				industrial_capacity_factory = 0.06
+				production_factory_max_efficiency_factor = 0.07
 				hcp_income_factor_monthly = 0.15
 			}
 		}
@@ -1000,7 +1000,7 @@ ideas = {
 			modifier = {
 				army_infantry_attack_factor = 0.05
 				army_infantry_defence_factor = 0.05
-				land_reinforce_rate = 0.02
+				land_reinforce_rate = 0.01
 			}
 		}
 		BUL_s2_army_inf_2 = {
@@ -1013,7 +1013,7 @@ ideas = {
 				army_infantry_attack_factor = 0.10
 				army_infantry_defence_factor = 0.10
 				army_artillery_attack_factor = 0.10
-				land_reinforce_rate = 0.04
+				land_reinforce_rate = 0.02
 			}
 		}
 		BUL_s2_army_inf_3 = {
@@ -1026,7 +1026,7 @@ ideas = {
 				army_infantry_defence_factor = 0.15
 				army_artillery_attack_factor = 0.15
 				max_dig_in_factor = 0.15
-				land_reinforce_rate = 0.06
+				land_reinforce_rate = 0.03
 			}
 		}
 
@@ -1051,7 +1051,7 @@ ideas = {
 				army_armor_defence_factor = 0.10
 				army_armor_speed_factor = 0.10
 				breakthrough_factor = 0.08
-				land_reinforce_rate = 0.02
+				land_reinforce_rate = 0.005
 			}
 		}
 		BUL_s2_army_tank_3 = {
@@ -1065,7 +1065,7 @@ ideas = {
 				army_armor_speed_factor = 0.15
 				breakthrough_factor = 0.15
 				mechanized_attack_factor = 0.10
-				land_reinforce_rate = 0.03
+				land_reinforce_rate = 0.01
 			}
 		}
 
@@ -1090,7 +1090,7 @@ ideas = {
 				special_forces_attack_factor = 0.10
 				special_forces_defence_factor = 0.10
 				supply_consumption_factor = -0.05
-				land_reinforce_rate = 0.01
+				land_reinforce_rate = 0.005
 			}
 		}
 		BUL_s2_army_spec_3 = {
@@ -1104,7 +1104,7 @@ ideas = {
 				special_forces_defence_factor = 0.15
 				coordination_bonus = 0.10
 				supply_consumption_factor = -0.10
-				land_reinforce_rate = 0.03
+				land_reinforce_rate = 0.01
 			}
 		}
 
@@ -1421,7 +1421,7 @@ ideas = {
 				production_speed_industrial_complex_factor = 0.10
 				production_speed_infrastructure_factor = 0.15
 				local_resources_factor = 0.10
-				industrial_capacity_factory = 0.05
+				industrial_capacity_factory = 0.03
 			}
 		}
 
@@ -1445,7 +1445,7 @@ ideas = {
 			modifier = {
 				consumer_goods_factor = -0.10
 				production_speed_industrial_complex_factor = 0.10
-				production_factory_max_efficiency_factor = 0.10
+				production_factory_max_efficiency_factor = 0.06
 				hcp_income_factor_monthly = 0.10
 			}
 		}
@@ -1587,7 +1587,7 @@ ideas = {
 				stability_factor = 0.10
 				political_advisor_cost_factor = -0.10
 				political_power_factor = 0.05
-				industrial_capacity_factory = 0.05
+				industrial_capacity_factory = 0.03
 			}
 		}
 
@@ -1606,7 +1606,7 @@ ideas = {
 				stability_factor = 0.10
 				democratic_drift = 0.10
 				political_power_factor = 0.05
-				industrial_capacity_factory = 0.05
+				industrial_capacity_factory = 0.03
 				hcp_income_factor_monthly = 0.05
 			}
 		}
@@ -1617,7 +1617,7 @@ ideas = {
 				stability_factor = 0.10
 				communism_drift = 0.10
 				political_power_factor = -0.05
-				industrial_capacity_factory = 0.08
+				industrial_capacity_factory = 0.04
 				local_resources_factor = 0.05
 			}
 		}

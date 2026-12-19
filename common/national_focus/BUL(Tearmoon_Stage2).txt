@@ -3573,18 +3573,29 @@ shared_focus = {
 		focus = BUL_s2_dip_guardian_balkans
 	}
 	available = {
-		YUG = {
-			exists = yes
-			is_subject = no
-			NOT = { is_in_faction_with = ROOT }
+		custom_trigger_tooltip = {
+			tooltip = BUL_s2_kivotos_exists_req_tt
+			any_other_country = {
+				Kivotos_is_kivotos_country = yes
+				exists = yes
+				is_subject = no
+				NOT = { is_in_faction_with = ROOT }
+				NOT = { has_war_with = ROOT }
+			}
 		}
 	}
 	bypass = {
-		OR = {
-			YUG = { exists = no }
-			YUG = { is_subject = yes }
-			YUG = { is_in_faction_with = ROOT }
-			has_war_with = YUG
+		custom_trigger_tooltip = {
+			tooltip = BUL_s2_kivotos_bypass_tt
+			NOT = {
+				any_other_country = {
+					Kivotos_is_kivotos_country = yes
+					exists = yes
+					is_subject = no
+					NOT = { is_in_faction_with = ROOT }
+					NOT = { has_war_with = ROOT }
+				}
+			}
 		}
 	}
 	cancel_if_invalid = yes
@@ -3592,9 +3603,23 @@ shared_focus = {
 	available_if_capitulated = no
 	ai_will_do = { factor = 80 }
 	completion_reward = {
-		create_wargoal = {
-			type = annex_everything
-			target = YUG
+		custom_effect_tooltip = BUL_s2_kivotos_wargoal_tt
+		hidden_effect = {
+			every_other_country = {
+				limit = {
+					Kivotos_is_kivotos_country = yes
+					exists = yes
+					is_subject = no
+					NOT = { is_in_faction_with = ROOT }
+					NOT = { has_war_with = ROOT }
+				}
+				ROOT = {
+					create_wargoal = {
+						type = annex_everything
+						target = PREV
+					}
+				}
+			}
 		}
 	}
 }
@@ -3922,10 +3947,8 @@ shared_focus = {
 	available_if_capitulated = no
 	ai_will_do = { factor = 85 }
 	completion_reward = {
-		create_wargoal = {
-			type = annex_everything
-			target = DVL
-		}
+		custom_effect_tooltip = BUL_s2_unlock_dvl_war_dec_tt
+		set_country_flag = BUL_s2_curb_dvl_war_unlocked
 	}
 }
 

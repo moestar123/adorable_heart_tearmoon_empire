@@ -72,6 +72,9 @@ BUL_anti_fascism_crusade_cat = {
 		original_tag = BUL
 	}
 	visible = {
-		has_country_flag = BUL_s2_anti_fascism_crusade_unlocked
+		OR = {
+			has_country_flag = BUL_s2_curb_dvl_war_unlocked
+			has_country_flag = BUL_s2_anti_fascism_crusade_unlocked
+		}
 	}
 }

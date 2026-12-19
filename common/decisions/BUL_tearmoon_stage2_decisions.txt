@@ -250,15 +250,15 @@ BUL_stage2_next_leap_cat = {
 				limit = { has_government = communism }
 				custom_effect_tooltip = BUL_leap_famine_prod_red_tt
 				hidden_effect = {
-					add_to_variable = { BUL_famine_factory_output = 0.03 }
-					add_to_variable = { BUL_famine_max_eff = 0.03 }
+					add_to_variable = { BUL_famine_factory_output = 0.02 }
+					add_to_variable = { BUL_famine_max_eff = 0.02 }
 				}
 			}
 			else = {
 				custom_effect_tooltip = BUL_leap_famine_prod_blue_tt
 				hidden_effect = {
-					add_to_variable = { BUL_famine_factory_output = 0.02 }
-					add_to_variable = { BUL_famine_max_eff = 0.03 }
+					add_to_variable = { BUL_famine_factory_output = 0.015 }
+					add_to_variable = { BUL_famine_max_eff = 0.02 }
 					add_to_variable = { BUL_famine_eff_gain = 0.04 }
 				}
 			}
@@ -540,6 +540,45 @@ BUL_stage2_diplomacy_cat = {
 }
 
 BUL_anti_fascism_crusade_cat = {
+	# 遏制魔导扩张：花费25pp，等待15天直接对魔导国（DVL）宣战（绕过主要国家外宣限制）
+	BUL_s2_declare_war_dvl_dec = {
+		icon = GFX_decision_generic_ignite_civil_war
+		cost = 25
+		days_remove = 15
+		war_with_on_remove = DVL
+		visible = {
+			has_country_flag = BUL_s2_curb_dvl_war_unlocked
+			DVL = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+		available = {
+			is_subject = no
+			DVL = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+		ai_will_do = {
+			factor = 60
+			modifier = {
+				factor = 0
+				has_war = yes
+			}
+		}
+		remove_effect = {
+			declare_war_on = {
+				target = DVL
+				type = annex_everything
+			}
+		}
+	}
+
 	# 极权主义的审判者：花费50pp，等待30天对欧洲任意未交战极权主义国家宣战
 	BUL_s2_crusade_target_dec = {
 		icon = GFX_decision_generic_ignite_civil_war
@@ -585,6 +624,37 @@ BUL_anti_fascism_crusade_cat = {
 }
 
 BUL_new_balkan_plan_cat = {
+	# -------- 改组为帝国总督区（锁定傀儡自治度，防止傀儡提升等级） --------
+	BUL_nbp_establish_governorate = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 25
+		days_remove = 14
+		target_trigger = {
+			FROM = {
+				is_subject_of = ROOT
+				NOT = { has_autonomy_state = autonomy_BUL_imperial_governorate }
+			}
+		}
+		visible = {
+			has_country_flag = BUL_s2_new_balkan_plan_unlocked
+		}
+		available = {
+			FROM = {
+				is_subject_of = ROOT
+				NOT = { has_autonomy_state = autonomy_BUL_imperial_governorate }
+			}
+		}
+		ai_will_do = { factor = 60 }
+		remove_effect = {
+			custom_effect_tooltip = BUL_nbp_establish_governorate_tt
+			set_autonomy = {
+				target = FROM
+				autonomy_state = autonomy_BUL_imperial_governorate
+				freedom_level = 0.0
+			}
+		}
+	}
+
 	# -------- 罗马尼亚开发计划（支持罗马尼亚为盟友/傀儡，或我方直接占有其核心地） --------
 	BUL_nbp_rom_industry = {
 		icon = GFX_decision_generic_factory
