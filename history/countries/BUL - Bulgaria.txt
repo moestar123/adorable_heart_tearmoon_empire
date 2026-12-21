@@ -130,6 +130,33 @@ set_variable = { BUL_era_year = 28 }
 set_variable = { BUL_era_month = 1 }
 set_variable = { BUL_era_day = 1 }
 
+#动态修正的变量
+set_variable = { BUL_admin_tier = 1 }
+set_variable = { BUL_admin_pp_factor = -0.15 }
+set_variable = { BUL_admin_pp_cost = 0.30 }
+set_variable = { BUL_admin_stab_factor = -0.30 }
+set_variable = { BUL_admin_drift_defence = -0.30 }
+
+set_variable = { BUL_economy_tier = 1 }
+set_variable = { BUL_econ_cg_factor = 0.60 }
+set_variable = { BUL_econ_trade_opinion = -0.30 }
+set_variable = { BUL_econ_civ_speed = -0.30 }
+set_variable = { BUL_econ_mil_speed = -0.30 }
+set_variable = { BUL_econ_hcp_income = -0.30 }
+
+set_variable = { BUL_famine_tier = 1 }
+set_variable = { BUL_famine_monthly_pop = -0.30 }
+set_variable = { BUL_famine_eff_gain = -0.15 }
+set_variable = { BUL_famine_max_eff = -0.15 }
+set_variable = { BUL_famine_factory_output = -0.30 }
+
+set_variable = { BUL_army_tier = 1 }
+set_variable = { BUL_army_war_support = -0.15 }
+set_variable = { BUL_army_conscription = -0.15 }
+set_variable = { BUL_army_attack = -0.15 }
+set_variable = { BUL_army_defence = -0.15 }
+set_variable = { BUL_army_xp_gain = -0.30 }
+
 recruit_character = BUL_mia_luna_tearmoon
 recruit_character = BUL_tiona_rudolvon_leader
 recruit_character = BUL_linsha_kleim

@@ -148,11 +148,6 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = BUL_tearmoon_eval_admin_tt
 			hidden_effect = {
-				set_variable = { BUL_admin_tier = 1 }
-				set_variable = { BUL_admin_pp_factor = -0.15 }
-				set_variable = { BUL_admin_pp_cost = 0.30 }
-				set_variable = { BUL_admin_stab_factor = -0.30 }
-				set_variable = { BUL_admin_drift_defence = -0.30 }
 				country_event = {
 					id = BUL_tearmoon.10
 					days = 3
@@ -188,12 +183,6 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = BUL_tearmoon_audit_debt_economy_tt
 			hidden_effect = {
-				set_variable = { BUL_economy_tier = 1 }
-				set_variable = { BUL_econ_cg_factor = 0.60 }
-				set_variable = { BUL_econ_trade_opinion = -0.30 }
-				set_variable = { BUL_econ_civ_speed = -0.30 }
-				set_variable = { BUL_econ_mil_speed = -0.30 }
-				set_variable = { BUL_econ_hcp_income = -0.30 }
 				add_to_variable = { ubs_load = 500 }
 				country_event = {
 					id = BUL_tearmoon.11
@@ -230,11 +219,6 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = BUL_tearmoon_count_famine_tt
 			hidden_effect = {
-				set_variable = { BUL_famine_tier = 1 }
-				set_variable = { BUL_famine_monthly_pop = -0.30 }
-				set_variable = { BUL_famine_eff_gain = -0.15 }
-				set_variable = { BUL_famine_max_eff = -0.15 }
-				set_variable = { BUL_famine_factory_output = -0.30 }
 				country_event = {
 					id = BUL_tearmoon.12
 					days = 3
@@ -270,12 +254,6 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = BUL_tearmoon_inspect_army_tt
 			hidden_effect = {
-				set_variable = { BUL_army_tier = 1 }
-				set_variable = { BUL_army_war_support = -0.15 }
-				set_variable = { BUL_army_conscription = -0.15 }
-				set_variable = { BUL_army_attack = -0.15 }
-				set_variable = { BUL_army_defence = -0.15 }
-				set_variable = { BUL_army_xp_gain = -0.30 }
 				country_event = {
 					id = BUL_tearmoon.13
 					days = 3
