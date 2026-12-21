@@ -10,7 +10,7 @@ guiTypes = {
 
 		background = {
 			name = "Background"
-			quadTextureSprite = "GFX_tiled_window_transparent"
+			quadTextureSprite = "GFX_BUL_mia_diary_btn_solid_bg"
 		}
 
 		iconType = {
@@ -72,7 +72,7 @@ guiTypes = {
 
 		background = {
 			name = "Background"
-			quadTextureSprite = "GFX_tiled_window_transparent"
+			quadTextureSprite = "GFX_BUL_mia_diary_solid_bg"
 		}
 
 		# ---------- 第 0 页：封面与右侧简介 ----------

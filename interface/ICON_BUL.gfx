@@ -7403,6 +7403,14 @@ spriteTypes = {
 		name = "GFX_BUL_mia_diary_close_btn"
 		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_close_btn.png"
 	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_solid_bg"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_solid_bg.png"
+	}
+	spriteType = {
+		name = "GFX_BUL_mia_diary_btn_solid_bg"
+		texturefile = "gfx/interface/gui/BUL/BUL_mia_diary_btn_solid_bg.png"
+	}
 
 	# ==================== BUL 帝国总督区傀儡等级图标 ====================
 	spriteType = {

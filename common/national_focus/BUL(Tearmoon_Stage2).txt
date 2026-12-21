@@ -34,17 +34,8 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = BUL_s2_red_peoples_empire_tt
 			hidden_effect = {
-				BUL_annex_sunkland_and_remno_effect = yes
-				if = {
-					limit = { is_faction_leader = yes }
-					set_faction_name = BUL_pan_balkan_peoples_alliance
-				}
-				else_if = {
-					limit = { is_in_faction = no }
-					create_faction = BUL_pan_balkan_peoples_alliance
-				}
-				set_cosmetic_tag = BUL_tearmoon_peoples_empire
 				set_country_flag = BUL_s2_red_root_done
+				country_event = { id = BUL_tearmoon_s2.33 }
 			}
 		}
 	}
@@ -1043,16 +1034,8 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = BUL_s2_blue_free_empire_tt
 			hidden_effect = {
-				BUL_annex_sunkland_and_remno_effect = yes
-				if = {
-					limit = { is_faction_leader = yes }
-					set_faction_name = BUL_pan_balkan_democratic_alliance
-				}
-				else_if = {
-					limit = { is_in_faction = no }
-					create_faction = BUL_pan_balkan_democratic_alliance
-				}
 				set_country_flag = BUL_s2_blue_root_done
+				country_event = { id = BUL_tearmoon_s2.44 }
 			}
 		}
 	}
