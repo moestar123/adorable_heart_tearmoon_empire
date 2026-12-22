@@ -7417,4 +7417,36 @@ spriteTypes = {
 		name = "GFX_autonomy_BUL_imperial_governorate_icon"
 		texturefile = "gfx/interface/autonomy/autonomy_DVL_reichskommissariat_icon.dds"
 	}
+
+	# ==================== BUL 迪阿姆帝国三套子意识形态徽章与说明横幅 ====================
+	spriteType = {
+		name = "GFX_ideology_tearmoon_absolutism"
+		texturefile = "gfx/interface/ideologies/subideologies/tearmoon_absolutism.png"
+	}
+	spriteType = {
+		name = "GFX_ideology_tearmoon_constitutional_monarchy"
+		texturefile = "gfx/interface/ideologies/subideologies/tearmoon_constitutional_monarchy.png"
+	}
+	spriteType = {
+		name = "GFX_ideology_tearmoon_peoples_monarchy"
+		texturefile = "gfx/interface/ideologies/subideologies/tearmoon_peoples_monarchy.png"
+	}
+	spriteType = {
+		name = "GFX_tearmoon_absolutism_bg"
+		texturefile = "gfx/interface/ideologies/subideologies_bg/tearmoon_absolutism_bg.png"
+		legacy_lazy_load = no
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_tearmoon_constitutional_monarchy_bg"
+		texturefile = "gfx/interface/ideologies/subideologies_bg/tearmoon_constitutional_monarchy_bg.png"
+		legacy_lazy_load = no
+		transparencecheck = yes
+	}
+	spriteType = {
+		name = "GFX_tearmoon_peoples_monarchy_bg"
+		texturefile = "gfx/interface/ideologies/subideologies_bg/tearmoon_peoples_monarchy_bg.png"
+		legacy_lazy_load = no
+		transparencecheck = yes
+	}
 }
