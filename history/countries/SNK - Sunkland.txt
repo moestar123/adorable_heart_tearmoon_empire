@@ -1,4 +1,4 @@
-capital = 106
+capital = 77
 
 set_research_slots = 3
 
@@ -54,8 +54,8 @@ if = {
 
 set_party_name = {
 	ideology = neutrality
-	long_name = MAC_sunkland_neutrality_party_long
-	name = MAC_sunkland_neutrality_party
+	long_name = SNK_sunkland_neutrality_party_long
+	name = SNK_sunkland_neutrality_party
 }
 
 set_politics = {
@@ -73,11 +73,11 @@ set_popularities = {
 }
 
 add_ideas = {
-	MAC_tiona_rudolvon_deputy
+	SNK_tiona_rudolvon_deputy
 }
 
-set_variable = { deputy_country_leader_var = token:MAC_tiona_rudolvon_deputy }
+set_variable = { deputy_country_leader_var = token:SNK_tiona_rudolvon_deputy }
 
-recruit_character = MAC_sion_sol_sunkland
-recruit_character = MAC_tiona_rudolvon
-recruit_character = MAC_keithwood
+recruit_character = SNK_sion_sol_sunkland
+recruit_character = SNK_tiona_rudolvon
+recruit_character = SNK_keithwood

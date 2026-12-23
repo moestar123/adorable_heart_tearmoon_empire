@@ -458,6 +458,86 @@ BUL_stage2_next_leap_cat = {
 }
 
 BUL_stage2_diplomacy_cat = {
+	# 巴尔干雄鹰再次崛起：向阿尔巴尼亚宣战（15pp，14天）
+	BUL_s2_war_alb_dec = {
+		icon = GFX_decision_generic_ignite_civil_war
+		cost = 15
+		days_remove = 14
+		fire_only_once = yes
+		war_with_on_remove = ALB
+		visible = {
+			has_country_flag = BUL_s2_balkan_eagle_unlocked
+			ALB = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+		available = {
+			is_subject = no
+			ALB = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+		ai_will_do = {
+			factor = 80
+			modifier = {
+				factor = 0
+				has_war = yes
+			}
+		}
+		remove_effect = {
+			declare_war_on = {
+				target = ALB
+				type = annex_everything
+			}
+		}
+	}
+
+	# 巴尔干雄鹰再次崛起：向马其顿宣战（15pp，14天）
+	BUL_s2_war_mac_dec = {
+		icon = GFX_decision_generic_ignite_civil_war
+		cost = 15
+		days_remove = 14
+		fire_only_once = yes
+		war_with_on_remove = MAC
+		visible = {
+			has_country_flag = BUL_s2_balkan_eagle_unlocked
+			MAC = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+		available = {
+			is_subject = no
+			MAC = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+				NOT = { is_in_faction_with = ROOT }
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+		ai_will_do = {
+			factor = 80
+			modifier = {
+				factor = 0
+				has_war = yes
+			}
+		}
+		remove_effect = {
+			declare_war_on = {
+				target = MAC
+				type = annex_everything
+			}
+		}
+	}
+
 	# 加入第三国际（pp50，7天 -> 触发苏联同意事件）
 	BUL_s2_join_comintern_dec = {
 		icon = GFX_decision_generic_political_discourse

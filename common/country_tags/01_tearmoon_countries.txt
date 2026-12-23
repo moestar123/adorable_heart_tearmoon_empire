@@ -1,0 +1,2 @@
+SNK = "countries/Sunkland.txt"
+REM = "countries/Remno.txt"

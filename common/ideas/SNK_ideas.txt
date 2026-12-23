@@ -1,7 +1,7 @@
 ideas = {
 	hidden_ideas = {
-		MAC_tiona_rudolvon_deputy = {
-			name = MAC_tiona_rudolvon_deputy
+		SNK_tiona_rudolvon_deputy = {
+			name = SNK_tiona_rudolvon_deputy
 			modifier = {
 				war_support_factor = 0.10
 				army_attack_factor = 0.10

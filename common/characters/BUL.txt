@@ -23,20 +23,20 @@ characters = {
 		name = BUL_tiona_rudolvon_leader
 		portraits = {
 			civilian = {
-				large = GFX_MAC_tiona_rudolvon_deputy
-				small = GFX_MAC_tiona_rudolvon_small
+				large = GFX_SNK_tiona_rudolvon_deputy
+				small = GFX_SNK_tiona_rudolvon_small
 			}
 			army = {
-				large = GFX_MAC_tiona_rudolvon_deputy
-				small = GFX_MAC_tiona_rudolvon_small
+				large = GFX_SNK_tiona_rudolvon_deputy
+				small = GFX_SNK_tiona_rudolvon_small
 			}
 			navy = {
-				large = GFX_MAC_tiona_rudolvon_deputy
-				small = GFX_MAC_tiona_rudolvon_small
+				large = GFX_SNK_tiona_rudolvon_deputy
+				small = GFX_SNK_tiona_rudolvon_small
 			}
 		}
 		country_leader = {
-			desc = MAC_tiona_rudolvon_deputy_deputy_leader_desc
+			desc = SNK_tiona_rudolvon_deputy_deputy_leader_desc
 			ideology = liberalism
 			expire = "1965.1.1.1"
 			id = -1
@@ -47,11 +47,11 @@ characters = {
 			allowed = {
 				original_tag = BUL
 			}
-			visible = {
-				has_country_flag = BUL_unlock_advisor_tiona
-			}
 			available = {
-				has_country_flag = BUL_unlock_advisor_tiona
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_advisor_tiona
+				}
 			}
 			traits = {
 				BUL_ambitious_doer_trait
@@ -70,7 +70,10 @@ characters = {
 				has_country_flag = BUL_unlock_chief_tiona
 			}
 			available = {
-				has_country_flag = BUL_unlock_chief_tiona
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_chief_tiona
+				}
 			}
 			cost = 100
 			traits = {
@@ -102,11 +105,11 @@ characters = {
 			allowed = {
 				original_tag = BUL
 			}
-			visible = {
-				has_country_flag = BUL_unlock_advisor_linsha
-			}
 			available = {
-				has_country_flag = BUL_unlock_advisor_linsha
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_advisor_linsha
+				}
 			}
 			traits = {
 				BUL_socialist_agitator_trait
@@ -148,6 +151,12 @@ characters = {
 			visible = {
 				has_country_flag = BUL_unlock_chief_dion
 			}
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_chief_dion
+				}
+			}
 			cost = 150
 			traits = {
 				army_chief_offensive_3
@@ -165,6 +174,12 @@ characters = {
 			}
 			visible = {
 				has_country_flag = BUL_unlock_theorist_dion
+			}
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_theorist_dion
+				}
 			}
 			cost = 150
 			traits = {
@@ -185,7 +200,10 @@ characters = {
 				has_country_flag = BUL_unlock_hc_army_trio
 			}
 			available = {
-				has_country_flag = BUL_unlock_hc_army_trio
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_hc_army_trio
+				}
 			}
 			cost = 150
 			traits = {
@@ -220,7 +238,10 @@ characters = {
 				has_country_flag = BUL_unlock_hc_army_trio
 			}
 			available = {
-				has_country_flag = BUL_unlock_hc_army_trio
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_hc_army_trio
+				}
 			}
 			cost = 100
 			traits = {
@@ -255,7 +276,10 @@ characters = {
 				has_country_flag = BUL_unlock_hc_army_trio
 			}
 			available = {
-				has_country_flag = BUL_unlock_hc_army_trio
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_hc_army_trio
+				}
 			}
 			cost = 100
 			traits = {
@@ -267,7 +291,7 @@ characters = {
 		}
 	}
 
-	# ==================== 政治顾问与三军部长（方案A：开局预注册，国策/事件打旗标后可见） ====================
+	# ==================== 政治顾问与三军部长（开局可见但锁定，国策/事件打旗标后方可雇佣） ====================
 	BUL_ludwig_hewitt = {
 		name = BUL_ludwig_hewitt
 		portraits = {
@@ -282,8 +306,11 @@ characters = {
 			allowed = {
 				original_tag = BUL
 			}
-			visible = {
-				has_country_flag = BUL_unlock_advisor_ludwig
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_advisor_ludwig
+				}
 			}
 			traits = {
 				BUL_all_round_organizer_trait
@@ -298,7 +325,7 @@ characters = {
 		name = BUL_sion_sol_sunkland
 		portraits = {
 			civilian = {
-				large = GFX_MAC_sion_sol_sunkland
+				large = GFX_SNK_sion_sol_sunkland
 				small = GFX_BUL_sion_sol_sunkland_small
 			}
 		}
@@ -308,8 +335,11 @@ characters = {
 			allowed = {
 				original_tag = BUL
 			}
-			visible = {
-				has_country_flag = BUL_unlock_advisor_sion
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_advisor_sion
+				}
 			}
 			traits = {
 				BUL_idealistic_reformer_trait
@@ -334,8 +364,11 @@ characters = {
 			allowed = {
 				original_tag = BUL
 			}
-			visible = {
-				has_country_flag = BUL_unlock_advisor_anne
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_advisor_anne
+				}
 			}
 			traits = {
 				BUL_caring_companion_trait
@@ -360,8 +393,11 @@ characters = {
 			allowed = {
 				original_tag = BUL
 			}
-			visible = {
-				has_country_flag = BUL_unlock_advisor_liora
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_advisor_liora
+				}
 			}
 			traits = {
 				BUL_outgoing_partner_trait
@@ -386,8 +422,11 @@ characters = {
 			allowed = {
 				original_tag = BUL
 			}
-			visible = {
-				has_country_flag = BUL_unlock_advisor_celo
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_advisor_celo
+				}
 			}
 			traits = {
 				BUL_capable_prodigy_trait
@@ -412,8 +451,11 @@ characters = {
 			allowed = {
 				original_tag = BUL
 			}
-			visible = {
-				has_country_flag = BUL_unlock_advisor_elise
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_advisor_elise
+				}
 			}
 			traits = {
 				BUL_promising_novelist_trait
@@ -442,8 +484,11 @@ characters = {
 			allowed = {
 				original_tag = BUL
 			}
-			visible = {
-				has_country_flag = BUL_unlock_advisor_rafina
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_advisor_rafina
+				}
 			}
 			traits = {
 				BUL_st_noel_dean_trait
@@ -460,6 +505,12 @@ characters = {
 			}
 			visible = {
 				has_country_flag = BUL_unlock_chief_rafina
+			}
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_chief_rafina
+				}
 			}
 			cost = 150
 			traits = {
@@ -485,8 +536,11 @@ characters = {
 			allowed = {
 				original_tag = BUL
 			}
-			visible = {
-				has_country_flag = BUL_unlock_advisor_chloe
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_advisor_chloe
+				}
 			}
 			traits = {
 				BUL_merchant_guild_rep_trait
@@ -511,8 +565,11 @@ characters = {
 			allowed = {
 				original_tag = BUL
 			}
-			visible = {
-				has_country_flag = BUL_unlock_advisor_graham
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_advisor_graham
+				}
 			}
 			traits = {
 				BUL_master_of_ravens_trait
@@ -527,7 +584,7 @@ characters = {
 		name = BUL_abel_remno
 		portraits = {
 			civilian = {
-				large = GFX_ALB_abel_remno_general
+				large = GFX_REM_abel_remno_general
 				small = GFX_BUL_abel_remno_small
 			}
 		}
@@ -537,8 +594,11 @@ characters = {
 			allowed = {
 				original_tag = BUL
 			}
-			visible = {
-				has_country_flag = BUL_unlock_advisor_abel
+			available = {
+				custom_trigger_tooltip = {
+					tooltip = BUL_advisor_locked_by_story_tt
+					has_country_flag = BUL_unlock_advisor_abel
+				}
 			}
 			traits = {
 				BUL_reborn_knight_prince_trait

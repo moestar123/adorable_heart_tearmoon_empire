@@ -1,0 +1,27 @@
+state = {
+	id = 77
+	name = "STATE_77"
+	manpower = 408000
+	state_category = two
+	local_supplies = 1.0
+
+	history = {
+		set_state_flag = is_BUL_state_area
+		set_state_flag = EU_EAST_AREA
+		owner = SNK
+		add_core_of = SNK
+		set_state_flag = BRGZDQ
+		add_to_array = { state_victory_points = 11597 }
+		victory_points = { 11597 5 }  ##多布里奇（桑克兰德王都）
+
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+			dockyard = 1
+		}
+	}
+
+	provinces = {
+		9614 15369 11597
+	}
+}

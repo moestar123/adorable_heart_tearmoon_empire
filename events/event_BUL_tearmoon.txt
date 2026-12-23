@@ -43,12 +43,12 @@ country_event = {
 				limit = {
 					is_ai = no
 				}
-				MAC = {
+				SNK = {
 					change_tag_from = BUL
 				}
 			}
-			MAC = {
-				load_oob = "MAC_tearmoon_revolution"
+			SNK = {
+				load_oob = "SNK_tearmoon_revolution"
 				declare_war_on = {
 					target = BUL
 					type = annex_everything
@@ -320,7 +320,7 @@ country_event = {
 					is_ai = no
 				}
 				BUL = {
-					change_tag_from = MAC
+					change_tag_from = SNK
 				}
 			}
 			news_event = {
@@ -527,24 +527,24 @@ country_event = {
 			set_variable = { deputy_country_leader_var = token:BUL_regency_council_deputy }
 
 			# 3. 桑克兰德王国：清空副领袖、子意识形态变为专制主义、锡安简介变更、蒂奥娜以将领身份加入迪阿姆帝国
-			MAC = {
-				remove_ideas = MAC_tiona_rudolvon_deputy
+			SNK = {
+				remove_ideas = SNK_tiona_rudolvon_deputy
 				clear_variable = deputy_country_leader_var
-				MAC_tiona_rudolvon = {
+				SNK_tiona_rudolvon = {
 					set_nationality = BUL
 				}
 				remove_country_leader_role = {
-					character = MAC_sion_sol_sunkland
+					character = SNK_sion_sol_sunkland
 					ideology = enlightened_despotism
 				}
 				add_country_leader_role = {
-					character = MAC_sion_sol_sunkland
+					character = SNK_sion_sol_sunkland
 					promote_leader = yes
 					country_leader = {
-						desc = MAC_sion_sol_sunkland_rewind_desc
+						desc = SNK_sion_sol_sunkland_rewind_desc
 						ideology = despotism
 						traits = {
-							MAC_enlightened_idealist_trait
+							SNK_enlightened_idealist_trait
 						}
 						expire = "1965.1.1.1"
 					}
@@ -552,30 +552,30 @@ country_event = {
 			}
 
 			# 4. 莱姆诺王国：领导人变更为弗朗茨·莱姆诺，阿贝尔变更为副领袖并保留元帅身份
-			ALB = {
+			REM = {
 				remove_country_leader_role = {
-					character = ALB_abel_remno
+					character = REM_abel_remno
 					ideology = despotism
 				}
 				add_country_leader_role = {
-					character = ALB_franz_remno
+					character = REM_franz_remno
 					promote_leader = yes
 					country_leader = {
-						desc = ALB_franz_remno_desc
+						desc = REM_franz_remno_desc
 						ideology = despotism
 						expire = "1965.1.1.1"
 					}
 				}
-				add_ideas = ALB_abel_remno_deputy
-				set_variable = { deputy_country_leader_var = token:ALB_abel_remno_deputy }
+				add_ideas = REM_abel_remno_deputy
+				set_variable = { deputy_country_leader_var = token:REM_abel_remno_deputy }
 			}
 
 			# 5. 为三国添加「时空迷雾之中」设定民族精神，并预先保护盟友不被剧本吞并
 			add_ideas = BUL_time_fog_idea
-			MAC = { add_ideas = BUL_time_fog_idea }
-			ALB = { add_ideas = BUL_time_fog_idea }
-			give_guarantee = MAC
-			give_guarantee = ALB
+			SNK = { add_ideas = BUL_time_fog_idea }
+			REM = { add_ideas = BUL_time_fog_idea }
+			give_guarantee = SNK
+			give_guarantee = REM
 
 			# 6. 加载米娅回溯帝国一阶段国策树
 			set_country_flag = BUL_tearmoon_rewind_stage1_loaded

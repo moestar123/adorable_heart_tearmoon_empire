@@ -176,23 +176,23 @@ focus_tree = {
 				}
 				if = {
 					limit = {
-						MAC = {
+						SNK = {
 							exists = yes
 							is_in_faction = no
 							is_subject = no
 						}
 					}
-					add_to_faction = MAC
+					add_to_faction = SNK
 				}
 				if = {
 					limit = {
-						ALB = {
+						REM = {
 							exists = yes
 							is_in_faction = no
 							is_subject = no
 						}
 					}
-					add_to_faction = ALB
+					add_to_faction = REM
 				}
 				country_event = {
 					id = BUL_tearmoon.22
@@ -1274,8 +1274,8 @@ focus_tree = {
 				add_to_variable = { BUL_era_year = 8 }
 				# 2. 移除三国「时空迷雾之中」
 				remove_ideas = BUL_time_fog_idea
-				MAC = { remove_ideas = BUL_time_fog_idea }
-				ALB = { remove_ideas = BUL_time_fog_idea }
+				SNK = { remove_ideas = BUL_time_fog_idea }
+				REM = { remove_ideas = BUL_time_fog_idea }
 				# 3. 统一更换米娅二阶段阳台立绘
 				set_portraits = {
 					character = BUL_mia_luna_tearmoon
@@ -1519,10 +1519,10 @@ shared_focus = {
 				}
 			}
 			if = {
-				limit = { MAC = { is_in_faction_with = BUL } }
-				MAC = {
+				limit = { SNK = { is_in_faction_with = BUL } }
+				SNK = {
 					every_owned_state = {
-						limit = { is_controlled_by = MAC }
+						limit = { is_controlled_by = SNK }
 						add_building_construction = {
 							type = bunker
 							level = 3
@@ -1536,10 +1536,10 @@ shared_focus = {
 				}
 			}
 			if = {
-				limit = { ALB = { is_in_faction_with = BUL } }
-				ALB = {
+				limit = { REM = { is_in_faction_with = BUL } }
+				REM = {
 					every_owned_state = {
-						limit = { is_controlled_by = ALB }
+						limit = { is_controlled_by = REM }
 						add_building_construction = {
 							type = bunker
 							level = 3
@@ -1616,12 +1616,12 @@ shared_focus = {
 			}
 			if = {
 				limit = {
-					MAC = {
+					SNK = {
 						is_in_faction_with = BUL
-						controls_state = 106
+						controls_state = 77
 					}
 				}
-				MAC = {
+				SNK = {
 					if = {
 						limit = { NOT = { has_template = "桑克兰德守备师" } }
 						division_template = {
@@ -1641,19 +1641,19 @@ shared_focus = {
 							}
 						}
 					}
-					106 = {
-						create_unit = { division = "name = \"桑克兰德国民守备师\" division_template = \"桑克兰德守备师\" start_experience_factor = 0.2" owner = MAC count = 4 }
+					77 = {
+						create_unit = { division = "name = \"桑克兰德国民守备师\" division_template = \"桑克兰德守备师\" start_experience_factor = 0.2" owner = SNK count = 4 }
 					}
 				}
 			}
 			if = {
 				limit = {
-					ALB = {
+					REM = {
 						is_in_faction_with = BUL
-						controls_state = 44
+						controls_state = 767
 					}
 				}
-				ALB = {
+				REM = {
 					if = {
 						limit = { NOT = { has_template = "莱姆诺守备师" } }
 						division_template = {
@@ -1673,8 +1673,8 @@ shared_focus = {
 							}
 						}
 					}
-					44 = {
-						create_unit = { division = "name = \"莱姆诺国民守备师\" division_template = \"莱姆诺守备师\" start_experience_factor = 0.2" owner = ALB count = 4 }
+					767 = {
+						create_unit = { division = "name = \"莱姆诺国民守备师\" division_template = \"莱姆诺守备师\" start_experience_factor = 0.2" owner = REM count = 4 }
 					}
 				}
 			}
@@ -1856,12 +1856,12 @@ shared_focus = {
 				limit = { has_war_with = ROOT }
 				white_peace = ROOT
 				if = {
-					limit = { has_war_with = MAC  MAC = { is_in_faction_with = ROOT } }
-					white_peace = MAC
+					limit = { has_war_with = SNK  SNK = { is_in_faction_with = ROOT } }
+					white_peace = SNK
 				}
 				if = {
-					limit = { has_war_with = ALB  ALB = { is_in_faction_with = ROOT } }
-					white_peace = ALB
+					limit = { has_war_with = REM  REM = { is_in_faction_with = ROOT } }
+					white_peace = REM
 				}
 			}
 			set_variable = { BUL_days_at_war = 0 }

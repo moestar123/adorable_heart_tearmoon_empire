@@ -1,0 +1,19 @@
+spriteTypes = {
+	# ==================== SNK 桑克兰德王国 领袖、副领袖与将领 ====================
+	spriteType = {
+		name = "GFX_SNK_sion_sol_sunkland"
+		texturefile = "gfx/leaders/SNK/SNK_sion_sol_sunkland.png"
+	}
+	spriteType = {
+		name = "GFX_SNK_tiona_rudolvon_deputy"
+		texturefile = "gfx/leaders/SNK/SNK_tiona_rudolvon_deputy.png"
+	}
+	spriteType = {
+		name = "GFX_SNK_tiona_rudolvon_small"
+		texturefile = "gfx/leaders/SNK/small/SNK_tiona_rudolvon_small.png"
+	}
+	spriteType = {
+		name = "GFX_SNK_keithwood"
+		texturefile = "gfx/leaders/SNK/SNK_keithwood.png"
+	}
+}

@@ -1970,11 +1970,11 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_idea_BUL_tiona_rudolvon_advisor"
-		texturefile = "gfx/leaders/MAC/small/MAC_tiona_rudolvon_small.png"
+		texturefile = "gfx/leaders/SNK/small/SNK_tiona_rudolvon_small.png"
 	}
 	spriteType = {
 		name = "GFX_idea_BUL_tiona_rudolvon_navy_chief"
-		texturefile = "gfx/leaders/MAC/small/MAC_tiona_rudolvon_small.png"
+		texturefile = "gfx/leaders/SNK/small/SNK_tiona_rudolvon_small.png"
 	}
 	spriteType = {
 		name = "GFX_idea_BUL_linsha_kleim_advisor"

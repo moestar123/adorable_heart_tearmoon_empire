@@ -597,8 +597,8 @@ BUL_sync_war_faith_dm_effect = {
 					tag = BUL
 					AND = {
 						OR = {
-							tag = MAC
-							tag = ALB
+							tag = SNK
+							tag = REM
 						}
 						is_in_faction_with = BUL
 					}
@@ -1055,61 +1055,61 @@ BUL_promote_army_to_tier7_effect = {
 	}
 }
 
-# 吞并桑克兰德（MAC）与莱姆诺（ALB）并继承核心、部队、装备与将领
+# 吞并桑克兰德（SNK）与莱姆诺（REM）并继承核心、部队、装备与将领
 BUL_annex_sunkland_and_remno_effect = {
 	if = {
 		limit = {
-			MAC = {
+			SNK = {
 				exists = yes
 				NOT = { has_war_with = ROOT }
 			}
 		}
 		every_state = {
-			limit = { is_core_of = MAC }
+			limit = { is_core_of = SNK }
 			add_core_of = ROOT
 		}
-		MAC = {
+		SNK = {
 			every_character = {
 				limit = { is_unit_leader = yes }
 				set_nationality = ROOT
 			}
 		}
 		annex_country = {
-			target = MAC
+			target = SNK
 			transfer_troops = yes
 		}
 	}
 	else = {
 		every_state = {
-			limit = { is_core_of = MAC }
+			limit = { is_core_of = SNK }
 			add_core_of = ROOT
 		}
 	}
 	if = {
 		limit = {
-			ALB = {
+			REM = {
 				exists = yes
 				NOT = { has_war_with = ROOT }
 			}
 		}
 		every_state = {
-			limit = { is_core_of = ALB }
+			limit = { is_core_of = REM }
 			add_core_of = ROOT
 		}
-		ALB = {
+		REM = {
 			every_character = {
 				limit = { is_unit_leader = yes }
 				set_nationality = ROOT
 			}
 		}
 		annex_country = {
-			target = ALB
+			target = REM
 			transfer_troops = yes
 		}
 	}
 	else = {
 		every_state = {
-			limit = { is_core_of = ALB }
+			limit = { is_core_of = REM }
 			add_core_of = ROOT
 		}
 	}

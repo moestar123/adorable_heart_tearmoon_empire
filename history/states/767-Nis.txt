@@ -1,0 +1,29 @@
+state = {
+	id = 767
+	name = "STATE_767"
+	manpower = 1179472
+	state_category = three
+
+	resources = {
+		steel = 3
+	}
+
+	history = {
+		set_state_flag = is_BUL_state_area
+		set_state_flag = EU_EAST_AREA
+		owner = REM
+		add_core_of = REM
+		set_state_flag = BRGZDQ
+
+		victory_points = { 11887 5 }  ##尼什（莱姆诺王都）
+
+		buildings = {
+			infrastructure = 2
+			industrial_complex = 1
+		}
+	}
+
+	provinces = {
+		630 6634 6998 9602 9756 11857 11868 11887 14666 14667 15651 15652 15653 14349 14695
+	}
+}

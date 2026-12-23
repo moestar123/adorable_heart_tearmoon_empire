@@ -1,19 +1,19 @@
 characters = {
-	MAC_sion_sol_sunkland = {
-		name = MAC_sion_sol_sunkland
+	SNK_sion_sol_sunkland = {
+		name = SNK_sion_sol_sunkland
 		portraits = {
 			civilian = {
-				large = GFX_MAC_sion_sol_sunkland
+				large = GFX_SNK_sion_sol_sunkland
 			}
 			army = {
-				large = GFX_MAC_sion_sol_sunkland
+				large = GFX_SNK_sion_sol_sunkland
 			}
 		}
 		country_leader = {
-			desc = MAC_sion_sol_sunkland_desc
+			desc = SNK_sion_sol_sunkland_desc
 			ideology = enlightened_despotism
 			traits = {
-				MAC_enlightened_idealist_trait
+				SNK_enlightened_idealist_trait
 			}
 			expire = "1965.1.1.1"
 			id = -1
@@ -33,16 +33,16 @@ characters = {
 		}
 	}
 
-	MAC_tiona_rudolvon = {
-		name = MAC_tiona_rudolvon
+	SNK_tiona_rudolvon = {
+		name = SNK_tiona_rudolvon
 		portraits = {
 			army = {
-				large = GFX_MAC_tiona_rudolvon_deputy
-				small = GFX_MAC_tiona_rudolvon_small
+				large = GFX_SNK_tiona_rudolvon_deputy
+				small = GFX_SNK_tiona_rudolvon_small
 			}
 			civilian = {
-				large = GFX_MAC_tiona_rudolvon_deputy
-				small = GFX_MAC_tiona_rudolvon_small
+				large = GFX_SNK_tiona_rudolvon_deputy
+				small = GFX_SNK_tiona_rudolvon_small
 			}
 		}
 		field_marshal = {
@@ -61,11 +61,11 @@ characters = {
 		}
 	}
 
-	MAC_keithwood = {
-		name = MAC_keithwood
+	SNK_keithwood = {
+		name = SNK_keithwood
 		portraits = {
 			army = {
-				large = GFX_MAC_keithwood
+				large = GFX_SNK_keithwood
 			}
 		}
 		corps_commander = {

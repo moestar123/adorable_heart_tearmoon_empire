@@ -1,19 +1,19 @@
 characters = {
-	ALB_abel_remno = {
-		name = ALB_abel_remno
+	REM_abel_remno = {
+		name = REM_abel_remno
 		portraits = {
 			civilian = {
-				large = GFX_ALB_abel_remno
+				large = GFX_REM_abel_remno
 			}
 			army = {
-				large = GFX_ALB_abel_remno_general
+				large = GFX_REM_abel_remno_general
 			}
 		}
 		country_leader = {
-			desc = ALB_abel_remno_desc
+			desc = REM_abel_remno_desc
 			ideology = despotism
 			traits = {
-				ALB_timid_royal_trait
+				REM_timid_royal_trait
 			}
 			expire = "1965.1.1.1"
 			id = -1
@@ -33,20 +33,20 @@ characters = {
 		}
 	}
 
-	ALB_franz_remno = {
-		name = ALB_franz_remno
+	REM_franz_remno = {
+		name = REM_franz_remno
 		portraits = {
 			civilian = {
-				large = GFX_ALB_franz_remno
+				large = GFX_REM_franz_remno
 			}
 		}
 	}
 
-	ALB_griel = {
-		name = ALB_griel
+	REM_griel = {
+		name = REM_griel
 		portraits = {
 			army = {
-				large = GFX_ALB_griel
+				large = GFX_REM_griel
 			}
 		}
 		corps_commander = {

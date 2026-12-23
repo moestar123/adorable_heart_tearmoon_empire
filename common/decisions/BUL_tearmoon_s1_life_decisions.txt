@@ -273,7 +273,7 @@ BUL_bonds_category = {
 }
 
 BUL_domestic_governance_cat = {
-	# 1. 本土九省地图点选：派驻皇女赈灾粮队
+	# 1. 本土七省地图点选：派驻皇女赈灾粮队
 	BUL_map_famine_relief_dec = {
 		icon = GFX_decision_generic_civil_support
 		state_target = yes
@@ -285,10 +285,8 @@ BUL_domestic_governance_cat = {
 				is_controlled_by = BUL
 				OR = {
 					state = 48
-					state = 77
 					state = 211
 					state = 212
-					state = 767
 					state = 770
 					state = 771
 					state = 990
@@ -358,7 +356,7 @@ BUL_domestic_governance_cat = {
 				OR = {
 					state = 212
 					state = 770
-					state = 77
+					state = 771
 					state = 990
 				}
 				NOT = { has_state_flag = BUL_state_estate_purged }

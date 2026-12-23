@@ -8,13 +8,15 @@ on_actions = {
 				clr_country_flag = Not_recommended_country
 				country_lock_all_division_template = yes
 				BUL_tearmoon_calendar_init_effect = yes
+				set_country_flag = BUL_powder_keg_active
+				activate_mission = BUL_powder_keg_mission
 				country_event = {
 					id = BUL_tearmoon.7
 					days = 3
 				}
 			}
-			MAC = {
-				set_variable = { deputy_country_leader_var = token:MAC_tiona_rudolvon_deputy }
+			SNK = {
+				set_variable = { deputy_country_leader_var = token:SNK_tiona_rudolvon_deputy }
 			}
 		}
 	}
@@ -132,7 +134,7 @@ on_actions = {
 				limit = {
 					NOT = { has_global_flag = BUL_tearmoon_sofia_fallen }
 					ROOT = {
-						tag = MAC
+						tag = SNK
 						has_war_with = BUL
 						controls_province = 949
 					}
@@ -140,7 +142,7 @@ on_actions = {
 					FROM.FROM = { state = 48 }
 				}
 				set_global_flag = BUL_tearmoon_sofia_fallen
-				MAC = {
+				SNK = {
 					country_event = {
 						id = BUL_tearmoon.9
 					}
@@ -149,7 +151,7 @@ on_actions = {
 		}
 	}
 
-	on_daily_MAC = {
+	on_daily_SNK = {
 		effect = {
 			if = {
 				limit = {
@@ -171,10 +173,10 @@ on_actions = {
 				limit = {
 					NOT = { has_global_flag = BUL_tearmoon_sofia_fallen }
 					ROOT = { tag = BUL }
-					FROM = { tag = MAC }
+					FROM = { tag = SNK }
 				}
 				set_global_flag = BUL_tearmoon_sofia_fallen
-				MAC = {
+				SNK = {
 					white_peace = BUL
 					country_event = {
 						id = BUL_tearmoon.9

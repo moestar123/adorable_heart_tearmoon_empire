@@ -1,4 +1,36 @@
-# ==================== 迪阿姆帝国：最后期限倒计时任务 & 米娅的圣诺艾尔学院进修决议 ====================
+# ==================== 迪阿姆帝国：开局火药桶倒计时 / 最后期限倒计时任务 & 米娅的圣诺艾尔学院进修决议 ====================
+
+BUL_powder_keg_cat = {
+	BUL_powder_keg_mission = {
+		icon = GFX_decision_generic_ignite_civil_war
+		allowed = { always = no }
+		activation = { always = no }
+		is_good = no
+		selectable_mission = no
+		days_mission_timeout = 365
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_powder_keg_cancel_tt
+				OR = {
+					has_global_flag = THE_BIG_DEPRESSION_has_come
+					has_completed_focus = BUL_tearmoon_all_options_exhausted
+					has_country_flag = BUL_tearmoon_rewind_stage1_loaded
+				}
+			}
+		}
+		complete_effect = {
+			hidden_effect = {
+				clr_country_flag = BUL_powder_keg_active
+			}
+		}
+		timeout_effect = {
+			custom_effect_tooltip = BUL_powder_keg_timeout_tt
+			hidden_effect = {
+				clr_country_flag = BUL_powder_keg_active
+			}
+		}
+	}
+}
 
 BUL_deadline_category = {
 	# 1. 贵族暴动（220天）：行政达到4级「运作正常」即解除

@@ -2882,14 +2882,46 @@ shared_focus = {
 }
 
 shared_focus = {
-	id = BUL_s2_dip_danube_look
-	icon = GFX_BUL_s2_dip_danube_look
-	x = -5
+	id = BUL_s2_dip_balkan_eagle
+	icon = GFX_BUL_s2_dip_guardian_balkans
+	x = 0
 	y = 1
 	relative_position_id = BUL_s2_dip_world_beyond
 	cost = 2
 	prerequisite = {
 		focus = BUL_s2_dip_world_beyond
+	}
+	available = {
+		OR = {
+			ALB = { exists = yes }
+			MAC = { exists = yes }
+		}
+	}
+	bypass = {
+		ALB = { exists = no }
+		MAC = { exists = no }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	ai_will_do = { factor = 90 }
+	completion_reward = {
+		custom_effect_tooltip = BUL_s2_dip_balkan_eagle_tt
+		set_country_flag = BUL_s2_balkan_eagle_unlocked
+		ALB = { enable_country_integration_50_compliance = yes }
+		MAC = { enable_country_integration_50_compliance = yes }
+	}
+}
+
+shared_focus = {
+	id = BUL_s2_dip_danube_look
+	icon = GFX_BUL_s2_dip_danube_look
+	x = -5
+	y = 1
+	relative_position_id = BUL_s2_dip_balkan_eagle
+	cost = 2
+	prerequisite = {
+		focus = BUL_s2_dip_balkan_eagle
 	}
 	available = {
 		ROM = { exists = yes }
@@ -3122,10 +3154,10 @@ shared_focus = {
 	icon = GFX_BUL_s2_dip_gre_southern_threat
 	x = 0
 	y = 1
-	relative_position_id = BUL_s2_dip_world_beyond
+	relative_position_id = BUL_s2_dip_balkan_eagle
 	cost = 2
 	prerequisite = {
-		focus = BUL_s2_dip_world_beyond
+		focus = BUL_s2_dip_balkan_eagle
 	}
 	available = {
 		GRE = {
@@ -3276,10 +3308,10 @@ shared_focus = {
 	icon = GFX_BUL_s2_dip_tur_eastern_republic
 	x = 5
 	y = 1
-	relative_position_id = BUL_s2_dip_world_beyond
+	relative_position_id = BUL_s2_dip_balkan_eagle
 	cost = 2
 	prerequisite = {
-		focus = BUL_s2_dip_world_beyond
+		focus = BUL_s2_dip_balkan_eagle
 	}
 	available = {
 		TUR = { exists = yes }
@@ -3518,7 +3550,7 @@ shared_focus = {
 	icon = GFX_BUL_s2_dip_guardian_balkans
 	x = 0
 	y = 5
-	relative_position_id = BUL_s2_dip_world_beyond
+	relative_position_id = BUL_s2_dip_balkan_eagle
 	cost = 4
 	prerequisite = {
 		focus = BUL_s2_dip_rom_rebuild
