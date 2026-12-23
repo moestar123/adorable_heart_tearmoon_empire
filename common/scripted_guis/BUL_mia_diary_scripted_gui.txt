@@ -269,7 +269,7 @@ scripted_gui = {
 					set_variable = { BUL_mia_diary_ch5_choice = 1 }
 					add_timed_idea = {
 						idea = BUL_diary_ch5_opt1_idea
-						days = 100
+						days = 365
 					}
 				}
 				else_if = {
@@ -277,7 +277,7 @@ scripted_gui = {
 					set_variable = { BUL_mia_diary_ch6_choice = 1 }
 					add_timed_idea = {
 						idea = BUL_diary_ch6_opt1_idea
-						days = 100
+						days = 365
 					}
 				}
 				else_if = {
@@ -285,7 +285,7 @@ scripted_gui = {
 					set_variable = { BUL_mia_diary_ch7_choice = 1 }
 					add_timed_idea = {
 						idea = BUL_diary_ch7_opt1_idea
-						days = 100
+						days = 365
 					}
 				}
 				else_if = {
@@ -293,7 +293,7 @@ scripted_gui = {
 					set_variable = { BUL_mia_diary_ch8_choice = 1 }
 					add_timed_idea = {
 						idea = BUL_diary_ch8_opt1_idea
-						days = 100
+						days = 365
 					}
 				}
 				else_if = {
@@ -343,23 +343,23 @@ scripted_gui = {
 				else_if = {
 					limit = { check_variable = { BUL_mia_diary_cur_ch = 5 } check_variable = { BUL_mia_diary_ch5_choice = 0 } }
 					set_variable = { BUL_mia_diary_ch5_choice = 2 }
-					add_political_power = 100
-					HCP_add_banknote_150 = yes
+					add_political_power = 80
+					HCP_add_banknote_100 = yes
 				}
 				else_if = {
 					limit = { check_variable = { BUL_mia_diary_cur_ch = 6 } check_variable = { BUL_mia_diary_ch6_choice = 0 } }
 					set_variable = { BUL_mia_diary_ch6_choice = 2 }
-					add_political_power = 150
+					add_political_power = 60
 					48 = {
-						add_extra_state_shared_building_slots = 5
+						add_extra_state_shared_building_slots = 2
 						add_building_construction = {
 							type = industrial_complex
-							level = 3
+							level = 1
 							instant_build = yes
 						}
 						add_building_construction = {
 							type = arms_factory
-							level = 2
+							level = 1
 							instant_build = yes
 						}
 					}
@@ -367,25 +367,12 @@ scripted_gui = {
 				else_if = {
 					limit = { check_variable = { BUL_mia_diary_cur_ch = 7 } check_variable = { BUL_mia_diary_ch7_choice = 0 } }
 					set_variable = { BUL_mia_diary_ch7_choice = 2 }
-					add_political_power = 150
-					add_war_support = 0.10
-					every_owned_state = {
-						limit = { is_core_of = BUL }
-						add_building_construction = {
-							type = infrastructure
-							level = 1
-							instant_build = yes
-						}
-					}
+					add_political_power = 60
+					add_war_support = 0.05
 					48 = {
-						add_extra_state_shared_building_slots = 3
+						add_extra_state_shared_building_slots = 2
 						add_building_construction = {
 							type = industrial_complex
-							level = 1
-							instant_build = yes
-						}
-						add_building_construction = {
-							type = arms_factory
 							level = 1
 							instant_build = yes
 						}
@@ -399,8 +386,9 @@ scripted_gui = {
 				else_if = {
 					limit = { check_variable = { BUL_mia_diary_cur_ch = 8 } check_variable = { BUL_mia_diary_ch8_choice = 0 } }
 					set_variable = { BUL_mia_diary_ch8_choice = 2 }
-					add_manpower = 200000
+					add_manpower = 60000
 					add_war_support = 0.05
+					army_experience = 35
 				}
 			}
 		}

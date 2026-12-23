@@ -152,9 +152,6 @@ guiTypes = {
 			position = { x = 58 y = 104 }
 			size = { width = 394 height = 432 }
 			clipping = yes
-			verticalScrollbar = "right_vertical_slider"
-			scroll_wheel_factor = 40
-			smooth_scrolling = yes
 
 			background = {
 				name = "Background"
@@ -166,10 +163,10 @@ guiTypes = {
 				position = { x = 4 y = 4 }
 				font = "hoi_18mbs"
 				text = "BUL_mia_diary_chapter_body_loc"
-				maxWidth = 366
-				maxHeight = 1400
+				maxWidth = 374
+				maxHeight = 424
 				format = left
-				fixedsize = no
+				scrollbartype = "standardtext_slider"
 			}
 		}
 

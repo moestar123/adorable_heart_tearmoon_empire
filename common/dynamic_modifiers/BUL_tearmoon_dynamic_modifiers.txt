@@ -352,6 +352,7 @@ BUL_mia_studying_dm = {
 	research_speed_factor = BUL_mia_study_research
 	consumer_goods_factor = BUL_mia_study_cg
 	industrial_capacity_factory = BUL_mia_study_factory
+	production_speed_buildings_factor = BUL_mia_study_build_speed
 	land_mastery_gain_factor = BUL_mia_study_mastery
 	naval_mastery_gain_factor = BUL_mia_study_mastery
 	air_mastery_gain_factor = BUL_mia_study_mastery

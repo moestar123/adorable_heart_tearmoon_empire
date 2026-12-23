@@ -251,18 +251,18 @@ BUL_apply_famine_tier_values_effect = {
 	}
 	else_if = {
 		limit = { check_variable = { BUL_famine_tier = 5 } }
-		set_variable = { BUL_famine_monthly_pop = 0.10 }
-		set_variable = { BUL_famine_eff_gain = 0.10 }
-		set_variable = { BUL_famine_max_eff = 0.03 }
-		set_variable = { BUL_famine_factory_output = 0.02 }
+		set_variable = { BUL_famine_monthly_pop = 0.15 }
+		set_variable = { BUL_famine_eff_gain = 0.12 }
+		set_variable = { BUL_famine_max_eff = 0.06 }
+		set_variable = { BUL_famine_factory_output = 0.05 }
 		add_dynamic_modifier = { modifier = BUL_imperial_famine_dm_5 }
 	}
 	else_if = {
 		limit = { check_variable = { BUL_famine_tier = 6 } }
-		set_variable = { BUL_famine_monthly_pop = 0.15 }
-		set_variable = { BUL_famine_eff_gain = 0.10 }
-		set_variable = { BUL_famine_max_eff = 0.06 }
-		set_variable = { BUL_famine_factory_output = 0.04 }
+		set_variable = { BUL_famine_monthly_pop = 0.20 }
+		set_variable = { BUL_famine_eff_gain = 0.15 }
+		set_variable = { BUL_famine_max_eff = 0.10 }
+		set_variable = { BUL_famine_factory_output = 0.08 }
 		add_dynamic_modifier = { modifier = BUL_imperial_famine_dm_6 }
 	}
 	else = {
@@ -440,6 +440,7 @@ BUL_academy_init_effect = {
 	set_variable = { BUL_mia_study_research = 0 }
 	set_variable = { BUL_mia_study_cg = 0 }
 	set_variable = { BUL_mia_study_factory = 0 }
+	set_variable = { BUL_mia_study_build_speed = 0 }
 	set_variable = { BUL_mia_study_mastery = 0 }
 	set_variable = { BUL_mia_study_org_regain = 0 }
 
@@ -451,22 +452,25 @@ BUL_academy_init_effect = {
 
 BUL_academy_sync_modifiers_effect = {
 	set_variable = { BUL_mia_study_pp_gain = BUL_study_pol_lv }
-	multiply_variable = { BUL_mia_study_pp_gain = 0.10 }
+	multiply_variable = { BUL_mia_study_pp_gain = 0.15 }
 
 	set_variable = { BUL_mia_study_research = BUL_study_tech_lv }
-	multiply_variable = { BUL_mia_study_research = 0.02 }
+	multiply_variable = { BUL_mia_study_research = 0.025 }
 
 	set_variable = { BUL_mia_study_cg = BUL_study_prod_lv }
-	multiply_variable = { BUL_mia_study_cg = -0.02 }
+	multiply_variable = { BUL_mia_study_cg = -0.025 }
 
 	set_variable = { BUL_mia_study_factory = BUL_study_prod_lv }
-	multiply_variable = { BUL_mia_study_factory = 0.005 }
+	multiply_variable = { BUL_mia_study_factory = 0.015 }
+
+	set_variable = { BUL_mia_study_build_speed = BUL_study_prod_lv }
+	multiply_variable = { BUL_mia_study_build_speed = 0.02 }
 
 	set_variable = { BUL_mia_study_mastery = BUL_study_mil_lv }
-	multiply_variable = { BUL_mia_study_mastery = 0.02 }
+	multiply_variable = { BUL_mia_study_mastery = 0.025 }
 
 	set_variable = { BUL_mia_study_org_regain = BUL_study_mil_lv }
-	multiply_variable = { BUL_mia_study_org_regain = 0.01 }
+	multiply_variable = { BUL_mia_study_org_regain = 0.015 }
 
 	force_update_dynamic_modifier = yes
 }
