@@ -1,1 +1,20 @@
 # 屏蔽原版及父 MOD 的保加利亚旧企业与旧民族精神，迪阿姆帝国专属精神与工业企业统一定义于 common/ideas/BUL_ideas.txt
+# 仅保留父 MOD Middle_East_scripted_effects.txt 引用到的空壳兼容条目（allowed = always = no，不会对任何国家生效），消除 error.log 报错。
+ideas = {
+	country = {
+		BUL_great_depression_1 = { allowed = { always = no } removal_cost = -1 }
+		BUL_great_depression_2 = { allowed = { always = no } removal_cost = -1 }
+		BUL_great_depression_3 = { allowed = { always = no } removal_cost = -1 }
+		BUL_great_depression_4 = { allowed = { always = no } removal_cost = -1 }
+		BUL_great_depression_5 = { allowed = { always = no } removal_cost = -1 }
+		BUL_shell_shocked_spectator_1 = { allowed = { always = no } removal_cost = -1 }
+		BUL_shell_shocked_spectator_2 = { allowed = { always = no } removal_cost = -1 }
+		BUL_shell_shocked_spectator_3 = { allowed = { always = no } removal_cost = -1 }
+		BUL_shell_shocked_spectator_4 = { allowed = { always = no } removal_cost = -1 }
+		BUL_shell_shocked_spectator_5 = { allowed = { always = no } removal_cost = -1 }
+		BUL_decadent_army_1 = { allowed = { always = no } removal_cost = -1 }
+		BUL_decadent_army_2 = { allowed = { always = no } removal_cost = -1 }
+		BUL_decadent_army_3 = { allowed = { always = no } removal_cost = -1 }
+		BUL_decadent_army_4 = { allowed = { always = no } removal_cost = -1 }
+	}
+}

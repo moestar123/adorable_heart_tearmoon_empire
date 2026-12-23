@@ -1257,12 +1257,12 @@ BUL_bonds_sync_dm_effect = {
 
 	# 1. 路德维希·休伊特
 	if = {
-		limit = { check_variable = { BUL_bond_ludwig >= 1 } }
+		limit = { check_variable = { BUL_bond_ludwig > 0 } }
 		add_to_variable = { BUL_bond_pp_gain = 0.08 }
 		add_to_variable = { BUL_bond_stab = 0.02 }
 	}
 	if = {
-		limit = { check_variable = { BUL_bond_ludwig >= 2 } }
+		limit = { check_variable = { BUL_bond_ludwig > 1 } }
 		add_to_variable = { BUL_bond_pp_gain = 0.12 }
 		add_to_variable = { BUL_bond_pp_factor = 0.05 }
 		add_to_variable = { BUL_bond_stab = 0.03 }
@@ -1270,12 +1270,12 @@ BUL_bonds_sync_dm_effect = {
 
 	# 2. 安妮·里特修泰因
 	if = {
-		limit = { check_variable = { BUL_bond_anne >= 1 } }
+		limit = { check_variable = { BUL_bond_anne > 0 } }
 		add_to_variable = { BUL_bond_cg = -0.02 }
 		add_to_variable = { BUL_bond_pop = 0.05 }
 	}
 	if = {
-		limit = { check_variable = { BUL_bond_anne >= 2 } }
+		limit = { check_variable = { BUL_bond_anne > 1 } }
 		add_to_variable = { BUL_bond_cg = -0.03 }
 		add_to_variable = { BUL_bond_pop = 0.05 }
 		add_to_variable = { BUL_bond_stab = 0.03 }
@@ -1283,12 +1283,12 @@ BUL_bonds_sync_dm_effect = {
 
 	# 3. 克萝耶·佛克罗德
 	if = {
-		limit = { check_variable = { BUL_bond_chloe >= 1 } }
+		limit = { check_variable = { BUL_bond_chloe > 0 } }
 		add_to_variable = { BUL_bond_build_speed = 0.03 }
 		add_to_variable = { BUL_bond_trade = 0.08 }
 	}
 	if = {
-		limit = { check_variable = { BUL_bond_chloe >= 2 } }
+		limit = { check_variable = { BUL_bond_chloe > 1 } }
 		add_to_variable = { BUL_bond_build_speed = 0.04 }
 		add_to_variable = { BUL_bond_income = 0.08 }
 		add_to_variable = { BUL_bond_trade = 0.07 }
@@ -1296,12 +1296,12 @@ BUL_bonds_sync_dm_effect = {
 
 	# 4. 阿贝尔·莱姆诺
 	if = {
-		limit = { check_variable = { BUL_bond_abel >= 1 } }
+		limit = { check_variable = { BUL_bond_abel > 0 } }
 		add_to_variable = { BUL_bond_org = 0.03 }
 		add_to_variable = { BUL_bond_ws = 0.03 }
 	}
 	if = {
-		limit = { check_variable = { BUL_bond_abel >= 2 } }
+		limit = { check_variable = { BUL_bond_abel > 1 } }
 		add_to_variable = { BUL_bond_org = 0.04 }
 		add_to_variable = { BUL_bond_atk = 0.04 }
 		add_to_variable = { BUL_bond_ws = 0.04 }
@@ -1309,12 +1309,12 @@ BUL_bonds_sync_dm_effect = {
 
 	# 5. 蒂奥娜·鲁道冯
 	if = {
-		limit = { check_variable = { BUL_bond_tiona >= 1 } }
+		limit = { check_variable = { BUL_bond_tiona > 0 } }
 		add_to_variable = { BUL_bond_research = 0.02 }
 		add_to_variable = { BUL_bond_eff_gain = 0.04 }
 	}
 	if = {
-		limit = { check_variable = { BUL_bond_tiona >= 2 } }
+		limit = { check_variable = { BUL_bond_tiona > 1 } }
 		add_to_variable = { BUL_bond_research = 0.03 }
 		add_to_variable = { BUL_bond_eff_gain = 0.04 }
 		add_to_variable = { BUL_bond_def = 0.04 }
@@ -1322,12 +1322,12 @@ BUL_bonds_sync_dm_effect = {
 
 	# 6. 狄翁·阿莱亚
 	if = {
-		limit = { check_variable = { BUL_bond_dion >= 1 } }
+		limit = { check_variable = { BUL_bond_dion > 0 } }
 		add_to_variable = { BUL_bond_org_regain = 0.04 }
 		add_to_variable = { BUL_bond_army_xp = 0.02 }
 	}
 	if = {
-		limit = { check_variable = { BUL_bond_dion >= 2 } }
+		limit = { check_variable = { BUL_bond_dion > 1 } }
 		add_to_variable = { BUL_bond_org_regain = 0.04 }
 		add_to_variable = { BUL_bond_breakthrough = 0.04 }
 		add_to_variable = { BUL_bond_reinforce = 0.02 }

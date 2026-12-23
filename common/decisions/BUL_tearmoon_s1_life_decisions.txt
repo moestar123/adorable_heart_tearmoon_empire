@@ -277,7 +277,7 @@ BUL_domestic_governance_cat = {
 	BUL_map_famine_relief_dec = {
 		icon = GFX_decision_generic_civil_support
 		state_target = yes
-		on_map_only = yes
+		on_map_mode = map_only
 		target_array = owned_states
 		target_trigger = {
 			FROM = {
@@ -314,7 +314,12 @@ BUL_domestic_governance_cat = {
 				set_state_flag = BUL_state_relieved
 				add_extra_state_shared_building_slots = 1
 				if = {
-					limit = { infrastructure < 5 }
+					limit = {
+						free_building_slots = {
+							building = infrastructure
+							size > 0
+						}
+					}
 					add_building_construction = {
 						type = infrastructure
 						level = 1
@@ -327,7 +332,7 @@ BUL_domestic_governance_cat = {
 				add_to_variable = { BUL_relieved_states_cnt = 1 }
 				if = {
 					limit = {
-						check_variable = { BUL_relieved_states_cnt >= 3 }
+						check_variable = { BUL_relieved_states_cnt > 2 }
 						NOT = { has_country_flag = BUL_relief_milestone_fired }
 					}
 					set_country_flag = BUL_relief_milestone_fired
@@ -344,7 +349,7 @@ BUL_domestic_governance_cat = {
 	BUL_map_purge_estate_dec = {
 		icon = GFX_decision_oppression
 		state_target = yes
-		on_map_only = yes
+		on_map_mode = map_only
 		target_array = owned_states
 		target_trigger = {
 			FROM = {
@@ -385,7 +390,7 @@ BUL_domestic_governance_cat = {
 				add_to_variable = { BUL_purged_estates_cnt = 1 }
 				if = {
 					limit = {
-						check_variable = { BUL_purged_estates_cnt >= 4 }
+						check_variable = { BUL_purged_estates_cnt > 3 }
 						NOT = { has_country_flag = BUL_purge_milestone_fired }
 					}
 					set_country_flag = BUL_purge_milestone_fired
