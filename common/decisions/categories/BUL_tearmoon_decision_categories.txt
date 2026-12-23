@@ -26,6 +26,38 @@ BUL_academy_category = {
 	}
 }
 
+BUL_bonds_category = {
+	icon = GFX_decision_category_generic_political_actions
+	priority = 208
+	scripted_gui = BUL_bonds_ui_window
+	visible_when_empty = yes
+	allowed = {
+		original_tag = BUL
+	}
+	visible = {
+		has_country_flag = BUL_reform_branches_unlocked
+		NOT = { has_country_flag = BUL_tearmoon_bad_end_collapsed }
+	}
+}
+
+BUL_domestic_governance_cat = {
+	icon = GFX_decision_category_generic_economy
+	priority = 207
+	allowed = {
+		original_tag = BUL
+	}
+	visible = {
+		has_country_flag = BUL_reform_branches_unlocked
+		NOT = { has_country_flag = BUL_tearmoon_bad_end_collapsed }
+		OR = {
+			NOT = { has_country_flag = BUL_stage2_unlocked }
+			check_variable = { ubs_load > 0 }
+			check_variable = { BUL_relieved_states_cnt < 9 }
+			check_variable = { BUL_purged_estates_cnt < 4 }
+		}
+	}
+}
+
 BUL_stage2_next_leap_cat = {
 	icon = GFX_decision_category_generic_industry
 	priority = 205

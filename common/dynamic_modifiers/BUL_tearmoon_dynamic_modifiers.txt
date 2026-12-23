@@ -378,3 +378,33 @@ BUL_our_home_our_faith_dm = {
 	army_org_factor = BUL_war_org_var
 	army_org_regain = BUL_war_org_regain_var
 }
+
+# -------------------- 7. 圣诺艾尔与帝国的羁绊（伙伴羁绊养成动态修正） --------------------
+BUL_imperial_bonds_dm = {
+	icon = GFX_idea_BUL_s2_idea_blue_spring
+	enable = {
+		always = yes
+	}
+	remove_trigger = {
+		always = no
+	}
+
+	political_power_gain = BUL_bond_pp_gain
+	political_power_factor = BUL_bond_pp_factor
+	stability_factor = BUL_bond_stab
+	consumer_goods_factor = BUL_bond_cg
+	monthly_population = BUL_bond_pop
+	production_speed_buildings_factor = BUL_bond_build_speed
+	hcp_income_factor_monthly = BUL_bond_income
+	trade_opinion_factor = BUL_bond_trade
+	army_org_factor = BUL_bond_org
+	army_attack_factor = BUL_bond_atk
+	army_defence_factor = BUL_bond_def
+	war_support_factor = BUL_bond_ws
+	research_speed_factor = BUL_bond_research
+	production_factory_efficiency_gain_factor = BUL_bond_eff_gain
+	army_org_regain = BUL_bond_org_regain
+	breakthrough_factor = BUL_bond_breakthrough
+	land_reinforce_rate = BUL_bond_reinforce
+	experience_gain_army = BUL_bond_army_xp
+}

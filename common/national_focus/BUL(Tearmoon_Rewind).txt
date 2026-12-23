@@ -145,6 +145,7 @@ focus_tree = {
 			custom_effect_tooltip = BUL_rewind_empire_reborn_tt
 			hidden_effect = {
 				set_country_flag = BUL_reform_branches_unlocked
+				BUL_bonds_init_effect = yes
 				set_portraits = {
 					character = BUL_mia_luna_tearmoon
 					civilian = {

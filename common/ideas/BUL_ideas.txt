@@ -1528,6 +1528,28 @@ ideas = {
 			}
 		}
 
+		# ==================== 一阶段充实机制：清债信用与赛罗工坊限时民族精神 ====================
+		BUL_debt_free_credit_idea = {
+			picture = BUL_s2_idea_blue_market
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				hcp_income_factor_monthly = 0.10
+			}
+		}
+
+		BUL_celo_clockwork_idea = {
+			picture = BUL_s2_idea_blue_open
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.03
+			}
+		}
+
 	}
 
 	industrial_concern = {

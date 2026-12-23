@@ -1,0 +1,153 @@
+guiTypes = {
+	containerWindowType = {
+		name = "BUL_bonds_ui_window"
+		position = { x = 0 y = 0 }
+		size = { width = 500 height = 246 }
+
+		# 标题与总羁绊进度
+		instantTextboxType = {
+			name = "BUL_bonds_header_title"
+			position = { x = 16 y = 6 }
+			font = "hoi_18mbs"
+			text = "BUL_bonds_gui_title"
+			maxWidth = 320
+			maxHeight = 24
+			format = left
+		}
+
+		instantTextboxType = {
+			name = "BUL_bonds_total_lbl"
+			position = { x = 320 y = 8 }
+			font = "hoi_16mbs"
+			text = "BUL_bonds_gui_total_txt"
+			maxWidth = 164
+			maxHeight = 22
+			format = right
+		}
+
+		instantTextboxType = {
+			name = "BUL_bonds_subtitle"
+			position = { x = 16 y = 30 }
+			font = "hoi_16mbs"
+			text = "BUL_bonds_gui_subtitle"
+			maxWidth = 468
+			maxHeight = 22
+			format = left
+		}
+
+		# ==================== 第一排：路德维希 / 安妮 / 克萝耶 ====================
+		# 1. 路德维希
+		iconType = {
+			name = "BUL_bond_portrait_ludwig"
+			spriteType = "GFX_BUL_ludwig_hewitt_small"
+			position = { x = 16 y = 62 }
+			scale = 0.85
+		}
+		instantTextboxType = {
+			name = "BUL_bond_card_ludwig"
+			position = { x = 74 y = 64 }
+			font = "hoi_16mbs"
+			text = "BUL_bond_card_ludwig_txt"
+			maxWidth = 96
+			maxHeight = 68
+			format = left
+		}
+
+		# 2. 安妮
+		iconType = {
+			name = "BUL_bond_portrait_anne"
+			spriteType = "GFX_BUL_anne_littstein_small"
+			position = { x = 176 y = 62 }
+			scale = 0.85
+		}
+		instantTextboxType = {
+			name = "BUL_bond_card_anne"
+			position = { x = 234 y = 64 }
+			font = "hoi_16mbs"
+			text = "BUL_bond_card_anne_txt"
+			maxWidth = 96
+			maxHeight = 68
+			format = left
+		}
+
+		# 3. 克萝耶
+		iconType = {
+			name = "BUL_bond_portrait_chloe"
+			spriteType = "GFX_BUL_chloe_forkroad_small"
+			position = { x = 336 y = 62 }
+			scale = 0.85
+		}
+		instantTextboxType = {
+			name = "BUL_bond_card_chloe"
+			position = { x = 394 y = 64 }
+			font = "hoi_16mbs"
+			text = "BUL_bond_card_chloe_txt"
+			maxWidth = 96
+			maxHeight = 68
+			format = left
+		}
+
+		# ==================== 第二排：阿贝尔 / 蒂奥娜 / 狄翁 ====================
+		# 4. 阿贝尔
+		iconType = {
+			name = "BUL_bond_portrait_abel"
+			spriteType = "GFX_BUL_abel_remno_small"
+			position = { x = 16 y = 148 }
+			scale = 0.85
+		}
+		instantTextboxType = {
+			name = "BUL_bond_card_abel"
+			position = { x = 74 y = 150 }
+			font = "hoi_16mbs"
+			text = "BUL_bond_card_abel_txt"
+			maxWidth = 96
+			maxHeight = 68
+			format = left
+		}
+
+		# 5. 蒂奥娜
+		iconType = {
+			name = "BUL_bond_portrait_tiona"
+			spriteType = "GFX_idea_BUL_tiona_rudolvon_advisor"
+			position = { x = 176 y = 148 }
+			scale = 0.85
+		}
+		instantTextboxType = {
+			name = "BUL_bond_card_tiona"
+			position = { x = 234 y = 150 }
+			font = "hoi_16mbs"
+			text = "BUL_bond_card_tiona_txt"
+			maxWidth = 96
+			maxHeight = 68
+			format = left
+		}
+
+		# 6. 狄翁
+		iconType = {
+			name = "BUL_bond_portrait_dion"
+			spriteType = "GFX_BUL_dion_alaia_small"
+			position = { x = 336 y = 148 }
+			scale = 0.85
+		}
+		instantTextboxType = {
+			name = "BUL_bond_card_dion"
+			position = { x = 394 y = 150 }
+			font = "hoi_16mbs"
+			text = "BUL_bond_card_dion_txt"
+			maxWidth = 96
+			maxHeight = 68
+			format = left
+		}
+
+		# 底部提示
+		instantTextboxType = {
+			name = "BUL_bonds_footer_tip"
+			position = { x = 16 y = 222 }
+			font = "hoi_16mbs"
+			text = "BUL_bonds_gui_footer_txt"
+			maxWidth = 468
+			maxHeight = 20
+			format = center
+		}
+	}
+}

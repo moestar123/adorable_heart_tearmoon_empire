@@ -69,6 +69,60 @@ on_actions = {
 				}
 				BUL_sync_war_faith_dm_effect = yes
 			}
+
+			# 4. 一阶段充实机制：帝国无债里程碑检定 & 《迪阿姆时报》55天轻量日常小报轮播
+			if = {
+				limit = {
+					has_country_flag = BUL_reform_branches_unlocked
+					NOT = { has_country_flag = BUL_tearmoon_bad_end_collapsed }
+					exists = yes
+				}
+				if = {
+					limit = {
+						NOT = { has_country_flag = BUL_debt_cleared_event_fired }
+						check_variable = { ubs_load <= 0 }
+					}
+					set_country_flag = BUL_debt_cleared_event_fired
+					clamp_variable = { var = ubs_load min = 0 }
+					country_event = { id = BUL_tearmoon_life.22 }
+				}
+				if = {
+					limit = {
+						NOT = { has_country_flag = BUL_stage2_unlocked }
+						check_variable = { BUL_times_issue_idx < 6 }
+					}
+					add_to_variable = { BUL_times_day_counter = 1 }
+					if = {
+						limit = { check_variable = { BUL_times_day_counter >= 55 } }
+						set_variable = { BUL_times_day_counter = 0 }
+						add_to_variable = { BUL_times_issue_idx = 1 }
+						if = {
+							limit = { check_variable = { BUL_times_issue_idx = 1 } }
+							country_event = { id = BUL_tearmoon_life.30 }
+						}
+						else_if = {
+							limit = { check_variable = { BUL_times_issue_idx = 2 } }
+							country_event = { id = BUL_tearmoon_life.31 }
+						}
+						else_if = {
+							limit = { check_variable = { BUL_times_issue_idx = 3 } }
+							country_event = { id = BUL_tearmoon_life.32 }
+						}
+						else_if = {
+							limit = { check_variable = { BUL_times_issue_idx = 4 } }
+							country_event = { id = BUL_tearmoon_life.33 }
+						}
+						else_if = {
+							limit = { check_variable = { BUL_times_issue_idx = 5 } }
+							country_event = { id = BUL_tearmoon_life.34 }
+						}
+						else_if = {
+							limit = { check_variable = { BUL_times_issue_idx = 6 } }
+							country_event = { id = BUL_tearmoon_life.35 }
+						}
+					}
+				}
+			}
 		}
 	}
 

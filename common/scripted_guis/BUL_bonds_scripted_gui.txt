@@ -1,0 +1,9 @@
+scripted_gui = {
+	BUL_bonds_ui_window = {
+		context_type = decision_category
+		window_name = "BUL_bonds_ui_window"
+		visible = {
+			always = yes
+		}
+	}
+}

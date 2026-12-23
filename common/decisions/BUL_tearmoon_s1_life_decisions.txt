@@ -1,0 +1,420 @@
+# ==================== 迪阿姆帝国 一阶段充实机制：伙伴羁绊养成 + 本土省份地图点选救灾/反腐/清债 ====================
+
+BUL_bonds_category = {
+	# 1. 路德维希·休伊特
+	BUL_bond_ludwig_dec = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 25
+		days_remove = 15
+		days_re_enable = 45
+		visible = {
+			has_country_flag = BUL_unlock_advisor_ludwig
+			check_variable = { BUL_bond_ludwig < 2 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_bond_visit_not_busy_tt
+				NOT = { has_country_flag = BUL_bond_visit_busy }
+			}
+		}
+		complete_effect = {
+			set_country_flag = BUL_bond_visit_busy
+		}
+		remove_effect = {
+			clr_country_flag = BUL_bond_visit_busy
+			if = {
+				limit = { check_variable = { BUL_bond_ludwig < 1 } }
+				set_variable = { BUL_bond_ludwig = 1 }
+				BUL_bonds_sync_dm_effect = yes
+				custom_effect_tooltip = BUL_bond_ludwig_lv1_tt
+				hidden_effect = {
+					country_event = { id = BUL_tearmoon_life.1 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { BUL_bond_ludwig < 2 } }
+				set_variable = { BUL_bond_ludwig = 2 }
+				BUL_bonds_sync_dm_effect = yes
+				custom_effect_tooltip = BUL_bond_ludwig_lv2_tt
+				hidden_effect = {
+					country_event = { id = BUL_tearmoon_life.2 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 15
+		}
+	}
+
+	# 2. 安妮·里特修泰因
+	BUL_bond_anne_dec = {
+		icon = GFX_decision_generic_welfare
+		cost = 25
+		days_remove = 15
+		days_re_enable = 45
+		visible = {
+			has_country_flag = BUL_unlock_advisor_anne
+			check_variable = { BUL_bond_anne < 2 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_bond_visit_not_busy_tt
+				NOT = { has_country_flag = BUL_bond_visit_busy }
+			}
+		}
+		complete_effect = {
+			set_country_flag = BUL_bond_visit_busy
+		}
+		remove_effect = {
+			clr_country_flag = BUL_bond_visit_busy
+			if = {
+				limit = { check_variable = { BUL_bond_anne < 1 } }
+				set_variable = { BUL_bond_anne = 1 }
+				BUL_bonds_sync_dm_effect = yes
+				custom_effect_tooltip = BUL_bond_anne_lv1_tt
+				hidden_effect = {
+					country_event = { id = BUL_tearmoon_life.3 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { BUL_bond_anne < 2 } }
+				set_variable = { BUL_bond_anne = 2 }
+				BUL_bonds_sync_dm_effect = yes
+				custom_effect_tooltip = BUL_bond_anne_lv2_tt
+				hidden_effect = {
+					country_event = { id = BUL_tearmoon_life.4 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 15
+		}
+	}
+
+	# 3. 克萝耶·佛克罗德
+	BUL_bond_chloe_dec = {
+		icon = GFX_decision_generic_research
+		cost = 25
+		days_remove = 15
+		days_re_enable = 45
+		visible = {
+			has_country_flag = BUL_unlock_advisor_chloe
+			check_variable = { BUL_bond_chloe < 2 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_bond_visit_not_busy_tt
+				NOT = { has_country_flag = BUL_bond_visit_busy }
+			}
+		}
+		complete_effect = {
+			set_country_flag = BUL_bond_visit_busy
+		}
+		remove_effect = {
+			clr_country_flag = BUL_bond_visit_busy
+			if = {
+				limit = { check_variable = { BUL_bond_chloe < 1 } }
+				set_variable = { BUL_bond_chloe = 1 }
+				BUL_bonds_sync_dm_effect = yes
+				custom_effect_tooltip = BUL_bond_chloe_lv1_tt
+				hidden_effect = {
+					country_event = { id = BUL_tearmoon_life.5 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { BUL_bond_chloe < 2 } }
+				set_variable = { BUL_bond_chloe = 2 }
+				BUL_bonds_sync_dm_effect = yes
+				custom_effect_tooltip = BUL_bond_chloe_lv2_tt
+				hidden_effect = {
+					country_event = { id = BUL_tearmoon_life.6 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 15
+		}
+	}
+
+	# 4. 阿贝尔·莱姆诺
+	BUL_bond_abel_dec = {
+		icon = GFX_decision_generic_army_support
+		cost = 25
+		days_remove = 15
+		days_re_enable = 45
+		visible = {
+			has_country_flag = BUL_unlock_advisor_abel
+			check_variable = { BUL_bond_abel < 2 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_bond_visit_not_busy_tt
+				NOT = { has_country_flag = BUL_bond_visit_busy }
+			}
+		}
+		complete_effect = {
+			set_country_flag = BUL_bond_visit_busy
+		}
+		remove_effect = {
+			clr_country_flag = BUL_bond_visit_busy
+			if = {
+				limit = { check_variable = { BUL_bond_abel < 1 } }
+				set_variable = { BUL_bond_abel = 1 }
+				BUL_bonds_sync_dm_effect = yes
+				custom_effect_tooltip = BUL_bond_abel_lv1_tt
+				hidden_effect = {
+					country_event = { id = BUL_tearmoon_life.7 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { BUL_bond_abel < 2 } }
+				set_variable = { BUL_bond_abel = 2 }
+				BUL_bonds_sync_dm_effect = yes
+				custom_effect_tooltip = BUL_bond_abel_lv2_tt
+				hidden_effect = {
+					country_event = { id = BUL_tearmoon_life.8 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 15
+		}
+	}
+
+	# 5. 蒂奥娜·鲁道冯
+	BUL_bond_tiona_dec = {
+		icon = GFX_decision_generic_construction
+		cost = 25
+		days_remove = 15
+		days_re_enable = 45
+		visible = {
+			has_country_flag = BUL_unlock_advisor_tiona
+			check_variable = { BUL_bond_tiona < 2 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_bond_visit_not_busy_tt
+				NOT = { has_country_flag = BUL_bond_visit_busy }
+			}
+		}
+		complete_effect = {
+			set_country_flag = BUL_bond_visit_busy
+		}
+		remove_effect = {
+			clr_country_flag = BUL_bond_visit_busy
+			if = {
+				limit = { check_variable = { BUL_bond_tiona < 1 } }
+				set_variable = { BUL_bond_tiona = 1 }
+				BUL_bonds_sync_dm_effect = yes
+				custom_effect_tooltip = BUL_bond_tiona_lv1_tt
+				hidden_effect = {
+					country_event = { id = BUL_tearmoon_life.9 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { BUL_bond_tiona < 2 } }
+				set_variable = { BUL_bond_tiona = 2 }
+				BUL_bonds_sync_dm_effect = yes
+				custom_effect_tooltip = BUL_bond_tiona_lv2_tt
+				hidden_effect = {
+					country_event = { id = BUL_tearmoon_life.10 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 15
+		}
+	}
+
+	# 6. 狄翁·阿莱亚
+	BUL_bond_dion_dec = {
+		icon = GFX_decision_generic_prepare_civil_war
+		cost = 25
+		days_remove = 15
+		days_re_enable = 45
+		visible = {
+			has_country_flag = BUL_unlock_chief_dion
+			check_variable = { BUL_bond_dion < 2 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_bond_visit_not_busy_tt
+				NOT = { has_country_flag = BUL_bond_visit_busy }
+			}
+		}
+		complete_effect = {
+			set_country_flag = BUL_bond_visit_busy
+		}
+		remove_effect = {
+			clr_country_flag = BUL_bond_visit_busy
+			if = {
+				limit = { check_variable = { BUL_bond_dion < 1 } }
+				set_variable = { BUL_bond_dion = 1 }
+				BUL_bonds_sync_dm_effect = yes
+				custom_effect_tooltip = BUL_bond_dion_lv1_tt
+				hidden_effect = {
+					country_event = { id = BUL_tearmoon_life.11 }
+				}
+			}
+			else_if = {
+				limit = { check_variable = { BUL_bond_dion < 2 } }
+				set_variable = { BUL_bond_dion = 2 }
+				BUL_bonds_sync_dm_effect = yes
+				custom_effect_tooltip = BUL_bond_dion_lv2_tt
+				hidden_effect = {
+					country_event = { id = BUL_tearmoon_life.12 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 15
+		}
+	}
+}
+
+BUL_domestic_governance_cat = {
+	# 1. 本土九省地图点选：派驻皇女赈灾粮队
+	BUL_map_famine_relief_dec = {
+		icon = GFX_decision_generic_civil_support
+		state_target = yes
+		on_map_only = yes
+		target_array = owned_states
+		target_trigger = {
+			FROM = {
+				is_core_of = BUL
+				is_controlled_by = BUL
+				OR = {
+					state = 48
+					state = 77
+					state = 211
+					state = 212
+					state = 767
+					state = 770
+					state = 771
+					state = 990
+					state = 1089
+				}
+				NOT = { has_state_flag = BUL_state_relieved }
+			}
+		}
+		cost = 20
+		days_remove = 21
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_map_relief_not_busy_tt
+				NOT = { has_country_flag = BUL_map_relief_busy }
+			}
+		}
+		complete_effect = {
+			set_country_flag = BUL_map_relief_busy
+		}
+		remove_effect = {
+			clr_country_flag = BUL_map_relief_busy
+			FROM = {
+				set_state_flag = BUL_state_relieved
+				add_extra_state_shared_building_slots = 1
+				if = {
+					limit = { infrastructure < 5 }
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			add_stability = 0.015
+			hidden_effect = {
+				add_to_variable = { BUL_relieved_states_cnt = 1 }
+				if = {
+					limit = {
+						check_variable = { BUL_relieved_states_cnt >= 3 }
+						NOT = { has_country_flag = BUL_relief_milestone_fired }
+					}
+					set_country_flag = BUL_relief_milestone_fired
+					country_event = { id = BUL_tearmoon_life.20 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 12
+		}
+	}
+
+	# 2. 本土四大旧贵族盘踞省地图点选：查抄旧贵族豪庄
+	BUL_map_purge_estate_dec = {
+		icon = GFX_decision_oppression
+		state_target = yes
+		on_map_only = yes
+		target_array = owned_states
+		target_trigger = {
+			FROM = {
+				is_core_of = BUL
+				is_controlled_by = BUL
+				OR = {
+					state = 212
+					state = 770
+					state = 77
+					state = 990
+				}
+				NOT = { has_state_flag = BUL_state_estate_purged }
+			}
+		}
+		cost = 25
+		days_remove = 28
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_map_purge_not_busy_tt
+				NOT = { has_country_flag = BUL_map_purge_busy }
+			}
+		}
+		complete_effect = {
+			set_country_flag = BUL_map_purge_busy
+		}
+		remove_effect = {
+			clr_country_flag = BUL_map_purge_busy
+			FROM = {
+				set_state_flag = BUL_state_estate_purged
+				add_extra_state_shared_building_slots = 1
+			}
+			add_stability = 0.015
+			subtract_from_variable = { ubs_load = 50 }
+			clamp_variable = { var = ubs_load min = 0 }
+			custom_effect_tooltip = BUL_debt_reduce_50_tt
+			HCP_add_banknote_50 = yes
+			hidden_effect = {
+				add_to_variable = { BUL_purged_estates_cnt = 1 }
+				if = {
+					limit = {
+						check_variable = { BUL_purged_estates_cnt >= 4 }
+						NOT = { has_country_flag = BUL_purge_milestone_fired }
+					}
+					set_country_flag = BUL_purge_milestone_fired
+					country_event = { id = BUL_tearmoon_life.21 }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 14
+		}
+	}
+
+	# 3. 主动偿债：动用财政盈余提前清偿国债
+	BUL_debt_bond_repay_dec = {
+		icon = GFX_decision_generic_industry
+		cost = 35
+		days_remove = 21
+		days_re_enable = 75
+		visible = {
+			check_variable = { ubs_load > 0 }
+		}
+		remove_effect = {
+			subtract_from_variable = { ubs_load = 100 }
+			clamp_variable = { var = ubs_load min = 0 }
+			custom_effect_tooltip = BUL_debt_reduce_100_tt
+			add_stability = 0.01
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+}

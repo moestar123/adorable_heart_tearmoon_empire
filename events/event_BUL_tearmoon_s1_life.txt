@@ -1,0 +1,357 @@
+# ==================== 迪阿姆帝国 一阶段充实机制事件（伙伴羁绊 1-12 / 地方整肃与清债 20-22 / 迪阿姆时报 30-35） ====================
+
+add_namespace = BUL_tearmoon_life
+
+# ==================== 一、伙伴羁绊事件（1 ~ 12） ====================
+
+# 1. 路德维希 Lv.1：深夜金月省的红茶
+country_event = {
+	id = BUL_tearmoon_life.1
+	title = BUL_tearmoon_life.1.t
+	desc = BUL_tearmoon_life.1.d
+	picture = GFX_report_event_BUL_ludwig_office
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.1.a
+		custom_effect_tooltip = BUL_bond_ludwig_lv1_story_tt
+	}
+}
+
+# 2. 路德维希 Lv.2：眼镜后的泪光
+country_event = {
+	id = BUL_tearmoon_life.2
+	title = BUL_tearmoon_life.2.t
+	desc = BUL_tearmoon_life.2.d
+	picture = GFX_report_event_BUL_ludwig_office
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.2.a
+		custom_effect_tooltip = BUL_bond_ludwig_lv2_story_tt
+	}
+}
+
+# 3. 安妮 Lv.1：发带与手帕的秘密
+country_event = {
+	id = BUL_tearmoon_life.3
+	title = BUL_tearmoon_life.3.t
+	desc = BUL_tearmoon_life.3.d
+	picture = GFX_report_event_BUL_anne_palace
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.3.a
+		custom_effect_tooltip = BUL_bond_anne_lv1_story_tt
+	}
+}
+
+# 4. 安妮 Lv.2：永远在你身后
+country_event = {
+	id = BUL_tearmoon_life.4
+	title = BUL_tearmoon_life.4.t
+	desc = BUL_tearmoon_life.4.d
+	picture = GFX_report_event_BUL_peace_of_mind
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.4.a
+		custom_effect_tooltip = BUL_bond_anne_lv2_story_tt
+	}
+}
+
+# 5. 克萝耶 Lv.1：旧书摊上的商路图
+country_event = {
+	id = BUL_tearmoon_life.5
+	title = BUL_tearmoon_life.5.t
+	desc = BUL_tearmoon_life.5.d
+	picture = GFX_report_event_BUL_chloe_talk
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.5.a
+		custom_effect_tooltip = BUL_bond_chloe_lv1_story_tt
+	}
+}
+
+# 6. 克萝耶 Lv.2：佛克罗德商会的赌注
+country_event = {
+	id = BUL_tearmoon_life.6
+	title = BUL_tearmoon_life.6.t
+	desc = BUL_tearmoon_life.6.d
+	picture = GFX_report_event_BUL_mia_chloe_classroom
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.6.a
+		custom_effect_tooltip = BUL_bond_chloe_lv2_story_tt
+	}
+}
+
+# 7. 阿贝尔 Lv.1：清晨马场的木剑
+country_event = {
+	id = BUL_tearmoon_life.7
+	title = BUL_tearmoon_life.7.t
+	desc = BUL_tearmoon_life.7.d
+	picture = GFX_report_event_BUL_abel_closeup
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.7.a
+		custom_effect_tooltip = BUL_bond_abel_lv1_story_tt
+	}
+}
+
+# 8. 阿贝尔 Lv.2：只为你挥出的剑
+country_event = {
+	id = BUL_tearmoon_life.8
+	title = BUL_tearmoon_life.8.t
+	desc = BUL_tearmoon_life.8.d
+	picture = GFX_report_event_BUL_ball_abel_mia
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.8.a
+		custom_effect_tooltip = BUL_bond_abel_lv2_story_tt
+	}
+}
+
+# 9. 蒂奥娜 Lv.1：边陲农庄的月蜜花
+country_event = {
+	id = BUL_tearmoon_life.9
+	title = BUL_tearmoon_life.9.t
+	desc = BUL_tearmoon_life.9.d
+	picture = GFX_report_event_BUL_mia_sweetmoon_flower
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.9.a
+		custom_effect_tooltip = BUL_bond_tiona_lv1_story_tt
+	}
+}
+
+# 10. 蒂奥娜 Lv.2：鲁道冯家的新旗帜
+country_event = {
+	id = BUL_tearmoon_life.10
+	title = BUL_tearmoon_life.10.t
+	desc = BUL_tearmoon_life.10.d
+	picture = GFX_report_event_BUL_tiona_cry
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.10.a
+		custom_effect_tooltip = BUL_bond_tiona_lv2_story_tt
+	}
+}
+
+# 11. 狄翁 Lv.1：校场边的冷笑话
+country_event = {
+	id = BUL_tearmoon_life.11
+	title = BUL_tearmoon_life.11.t
+	desc = BUL_tearmoon_life.11.d
+	picture = GFX_report_event_BUL_sword_duel
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.11.a
+		custom_effect_tooltip = BUL_bond_dion_lv1_story_tt
+	}
+}
+
+# 12. 狄翁 Lv.2：绝不斩向你的剑锋
+country_event = {
+	id = BUL_tearmoon_life.12
+	title = BUL_tearmoon_life.12.t
+	desc = BUL_tearmoon_life.12.d
+	picture = GFX_report_event_BUL_bright_future
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.12.a
+		custom_effect_tooltip = BUL_bond_dion_lv2_story_tt
+	}
+}
+
+# ==================== 二、本土巡视救灾、清查豪庄与清债里程碑事件（20 ~ 22） ====================
+
+# 20. 赈灾里程碑（完成 3 省赈灾）：粮车驶入山谷
+country_event = {
+	id = BUL_tearmoon_life.20
+	title = BUL_tearmoon_life.20.t
+	desc = BUL_tearmoon_life.20.d
+	picture = GFX_report_event_BUL_s2_ordinary_letter
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.20.a
+		add_stability = 0.02
+		add_political_power = 15
+	}
+}
+
+# 21. 反腐里程碑（查抄全部 4 处旧贵族豪庄）：抄没旧贵族账册
+country_event = {
+	id = BUL_tearmoon_life.21
+	title = BUL_tearmoon_life.21.t
+	desc = BUL_tearmoon_life.21.d
+	picture = GFX_report_event_BUL_ludwig_office
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.21.a
+		add_stability = 0.03
+		add_political_power = 25
+		HCP_add_banknote_50 = yes
+	}
+}
+
+# 22. 无债里程碑（帝国债务归零）：无债一身轻！
+country_event = {
+	id = BUL_tearmoon_life.22
+	title = BUL_tearmoon_life.22.t
+	desc = BUL_tearmoon_life.22.d
+	picture = GFX_report_event_BUL_mia_palace
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.22.a
+		add_political_power = 50
+		add_stability = 0.05
+		add_timed_idea = {
+			idea = BUL_debt_free_credit_idea
+			days = 365
+		}
+	}
+}
+
+# ==================== 三、《迪阿姆时报》轻量日常小报事件（30 ~ 35） ====================
+
+# 30. 第 1 期：黄月番茄浓汤风靡索菲亚！
+country_event = {
+	id = BUL_tearmoon_life.30
+	title = BUL_tearmoon_life.30.t
+	desc = BUL_tearmoon_life.30.d
+	picture = GFX_report_event_BUL_mia_palace
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.30.a
+		add_stability = 0.02
+		add_political_power = 20
+	}
+
+	option = {
+		name = BUL_tearmoon_life.30.b
+		add_stability = 0.01
+		HCP_add_banknote_50 = yes
+	}
+}
+
+# 31. 第 2 期：「帝国的睿智」语录集热卖中？
+country_event = {
+	id = BUL_tearmoon_life.31
+	title = BUL_tearmoon_life.31.t
+	desc = BUL_tearmoon_life.31.d
+	picture = GFX_report_event_BUL_rafina_lib
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.31.a
+		add_political_power = 30
+		add_stability = 0.01
+	}
+
+	option = {
+		name = BUL_tearmoon_life.31.b
+		add_political_power = -10
+		add_stability = 0.03
+	}
+}
+
+# 32. 第 3 期：皇宫甜品师的失业危机！
+country_event = {
+	id = BUL_tearmoon_life.32
+	title = BUL_tearmoon_life.32.t
+	desc = BUL_tearmoon_life.32.d
+	picture = GFX_report_event_BUL_anne_palace
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.32.a
+		add_stability = 0.02
+		HCP_add_banknote_50 = yes
+	}
+
+	option = {
+		name = BUL_tearmoon_life.32.b
+		add_political_power = 25
+		add_stability = 0.01
+	}
+}
+
+# 33. 第 4 期：狄翁将军的魔鬼晨练
+country_event = {
+	id = BUL_tearmoon_life.33
+	title = BUL_tearmoon_life.33.t
+	desc = BUL_tearmoon_life.33.d
+	picture = GFX_report_event_BUL_sword_duel
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.33.a
+		army_experience = 15
+		add_war_support = 0.02
+	}
+
+	option = {
+		name = BUL_tearmoon_life.33.b
+		add_political_power = -15
+		army_experience = 25
+	}
+}
+
+# 34. 第 5 期：鲁道冯家的发条小鸟
+country_event = {
+	id = BUL_tearmoon_life.34
+	title = BUL_tearmoon_life.34.t
+	desc = BUL_tearmoon_life.34.d
+	picture = GFX_report_event_BUL_mia_sweetmoon_flower
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.34.a
+		add_political_power = -15
+		add_timed_idea = {
+			idea = BUL_celo_clockwork_idea
+			days = 180
+		}
+	}
+
+	option = {
+		name = BUL_tearmoon_life.34.b
+		add_political_power = 25
+		add_stability = 0.01
+	}
+}
+
+# 35. 第 6 期：索菲亚街头的新灯光
+country_event = {
+	id = BUL_tearmoon_life.35
+	title = BUL_tearmoon_life.35.t
+	desc = BUL_tearmoon_life.35.d
+	picture = GFX_report_event_BUL_s2_our_stage
+	is_triggered_only = yes
+
+	option = {
+		name = BUL_tearmoon_life.35.a
+		add_stability = 0.03
+		add_political_power = 25
+	}
+
+	option = {
+		name = BUL_tearmoon_life.35.b
+		add_stability = 0.02
+		add_war_support = 0.02
+		add_political_power = 15
+	}
+}
