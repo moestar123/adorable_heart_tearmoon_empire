@@ -47,6 +47,9 @@ country_event = {
 					change_tag_from = BUL
 				}
 			}
+			BUL = {
+				add_ideas = BUL_opening_war_no_cap_idea
+			}
 			SNK = {
 				load_oob = "SNK_tearmoon_revolution"
 				declare_war_on = {
@@ -249,6 +252,12 @@ country_event = {
 					has_war_with = BUL
 				}
 				white_peace = BUL
+			}
+			BUL = {
+				if = {
+					limit = { has_idea = BUL_opening_war_no_cap_idea }
+					remove_ideas = BUL_opening_war_no_cap_idea
+				}
 			}
 		}
 	}

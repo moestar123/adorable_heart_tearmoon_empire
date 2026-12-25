@@ -143,8 +143,15 @@ on_actions = {
 				}
 				set_global_flag = BUL_tearmoon_sofia_fallen
 				SNK = {
+					white_peace = BUL
 					country_event = {
 						id = BUL_tearmoon.9
+					}
+				}
+				BUL = {
+					if = {
+						limit = { has_idea = BUL_opening_war_no_cap_idea }
+						remove_ideas = BUL_opening_war_no_cap_idea
 					}
 				}
 			}
@@ -160,6 +167,13 @@ on_actions = {
 					controls_province = 949
 				}
 				set_global_flag = BUL_tearmoon_sofia_fallen
+				white_peace = BUL
+				BUL = {
+					if = {
+						limit = { has_idea = BUL_opening_war_no_cap_idea }
+						remove_ideas = BUL_opening_war_no_cap_idea
+					}
+				}
 				country_event = {
 					id = BUL_tearmoon.9
 				}
@@ -180,6 +194,12 @@ on_actions = {
 					white_peace = BUL
 					country_event = {
 						id = BUL_tearmoon.9
+					}
+				}
+				BUL = {
+					if = {
+						limit = { has_idea = BUL_opening_war_no_cap_idea }
+						remove_ideas = BUL_opening_war_no_cap_idea
 					}
 				}
 			}

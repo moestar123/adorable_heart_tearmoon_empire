@@ -1642,5 +1642,12 @@ ideas = {
 				local_resources_factor = 0.05
 			}
 		}
+
+		BUL_opening_war_no_cap_idea = {
+			name = BUL_opening_war_no_cap_idea
+			modifier = {
+				surrender_limit = 1.0
+			}
+		}
 	}
 }
