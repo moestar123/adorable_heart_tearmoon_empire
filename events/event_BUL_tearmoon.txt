@@ -258,6 +258,7 @@ country_event = {
 					limit = { has_idea = BUL_opening_war_no_cap_idea }
 					remove_ideas = BUL_opening_war_no_cap_idea
 				}
+				set_capital = { state = 48 remember_old_capital = no }
 			}
 		}
 	}
@@ -303,6 +304,7 @@ country_event = {
 				popularity = 0.40
 			}
 			hidden_effect = {
+				set_capital = { state = 48 remember_old_capital = no }
 				load_oob = "BUL_tearmoon_transition_army"
 				remove_ideas = BUL_regency_council_deputy
 				add_ideas = BUL_republic_reorg_committee_deputy

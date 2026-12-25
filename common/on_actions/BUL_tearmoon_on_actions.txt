@@ -153,6 +153,7 @@ on_actions = {
 						limit = { has_idea = BUL_opening_war_no_cap_idea }
 						remove_ideas = BUL_opening_war_no_cap_idea
 					}
+					set_capital = { state = 48 remember_old_capital = no }
 				}
 			}
 		}
@@ -173,6 +174,7 @@ on_actions = {
 						limit = { has_idea = BUL_opening_war_no_cap_idea }
 						remove_ideas = BUL_opening_war_no_cap_idea
 					}
+					set_capital = { state = 48 remember_old_capital = no }
 				}
 				country_event = {
 					id = BUL_tearmoon.9
@@ -201,6 +203,7 @@ on_actions = {
 						limit = { has_idea = BUL_opening_war_no_cap_idea }
 						remove_ideas = BUL_opening_war_no_cap_idea
 					}
+					set_capital = { state = 48 remember_old_capital = no }
 				}
 			}
 		}
