@@ -38,24 +38,24 @@ country_event = {
 		ai_chance = {
 			base = 100
 		}
-		hidden_effect = {
-			if = {
-				limit = {
-					is_ai = no
-				}
-				SNK = {
-					change_tag_from = BUL
-				}
-			}
-			BUL = {
-				add_ideas = BUL_opening_war_no_cap_idea
+		if = {
+			limit = {
+				is_ai = no
 			}
 			SNK = {
-				load_oob = "SNK_tearmoon_revolution"
-				declare_war_on = {
-					target = BUL
-					type = annex_everything
-				}
+				change_tag_from = BUL
+			}
+		}
+		SNK = {
+			load_oob = "SNK_tearmoon_revolution"
+			declare_war_on = {
+				target = BUL
+				type = annex_everything
+			}
+		}
+		hidden_effect = {
+			BUL = {
+				add_ideas = BUL_opening_war_no_cap_idea
 			}
 		}
 	}

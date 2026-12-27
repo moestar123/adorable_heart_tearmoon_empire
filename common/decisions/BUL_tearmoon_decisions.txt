@@ -396,6 +396,183 @@ BUL_academy_category = {
 		ai_will_do = { base = 5 }
 	}
 
+	# ==================== 四大进修科目自动学习开关（最多同时开启2项，兼容熬夜加速） ====================
+	BUL_auto_study_pol_on = {
+		icon = generic_political_discourse
+		cost = 0
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = BUL_academy_graduated }
+			NOT = { has_country_flag = BUL_auto_study_pol }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_auto_study_max_2_tt
+				check_variable = { BUL_auto_study_count < 2 }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = BUL_auto_study_pol_on_tt
+			hidden_effect = {
+				set_country_flag = BUL_auto_study_pol
+				add_to_variable = { BUL_auto_study_count = 1 }
+				BUL_academy_try_auto_study_pol_effect = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BUL_auto_study_pol_off = {
+		icon = generic_political_discourse
+		cost = 0
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = BUL_academy_graduated }
+			has_country_flag = BUL_auto_study_pol
+		}
+		complete_effect = {
+			custom_effect_tooltip = BUL_auto_study_pol_off_tt
+			hidden_effect = {
+				clr_country_flag = BUL_auto_study_pol
+				subtract_from_variable = { BUL_auto_study_count = 1 }
+				clamp_variable = { var = BUL_auto_study_count min = 0 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BUL_auto_study_tech_on = {
+		icon = generic_research
+		cost = 0
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = BUL_academy_graduated }
+			NOT = { has_country_flag = BUL_auto_study_tech }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_auto_study_max_2_tt
+				check_variable = { BUL_auto_study_count < 2 }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = BUL_auto_study_tech_on_tt
+			hidden_effect = {
+				set_country_flag = BUL_auto_study_tech
+				add_to_variable = { BUL_auto_study_count = 1 }
+				BUL_academy_try_auto_study_tech_effect = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BUL_auto_study_tech_off = {
+		icon = generic_research
+		cost = 0
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = BUL_academy_graduated }
+			has_country_flag = BUL_auto_study_tech
+		}
+		complete_effect = {
+			custom_effect_tooltip = BUL_auto_study_tech_off_tt
+			hidden_effect = {
+				clr_country_flag = BUL_auto_study_tech
+				subtract_from_variable = { BUL_auto_study_count = 1 }
+				clamp_variable = { var = BUL_auto_study_count min = 0 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BUL_auto_study_prod_on = {
+		icon = generic_construction
+		cost = 0
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = BUL_academy_graduated }
+			NOT = { has_country_flag = BUL_auto_study_prod }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_auto_study_max_2_tt
+				check_variable = { BUL_auto_study_count < 2 }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = BUL_auto_study_prod_on_tt
+			hidden_effect = {
+				set_country_flag = BUL_auto_study_prod
+				add_to_variable = { BUL_auto_study_count = 1 }
+				BUL_academy_try_auto_study_prod_effect = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BUL_auto_study_prod_off = {
+		icon = generic_construction
+		cost = 0
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = BUL_academy_graduated }
+			has_country_flag = BUL_auto_study_prod
+		}
+		complete_effect = {
+			custom_effect_tooltip = BUL_auto_study_prod_off_tt
+			hidden_effect = {
+				clr_country_flag = BUL_auto_study_prod
+				subtract_from_variable = { BUL_auto_study_count = 1 }
+				clamp_variable = { var = BUL_auto_study_count min = 0 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BUL_auto_study_mil_on = {
+		icon = generic_army_support
+		cost = 0
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = BUL_academy_graduated }
+			NOT = { has_country_flag = BUL_auto_study_mil }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BUL_auto_study_max_2_tt
+				check_variable = { BUL_auto_study_count < 2 }
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = BUL_auto_study_mil_on_tt
+			hidden_effect = {
+				set_country_flag = BUL_auto_study_mil
+				add_to_variable = { BUL_auto_study_count = 1 }
+				BUL_academy_try_auto_study_mil_effect = yes
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
+	BUL_auto_study_mil_off = {
+		icon = generic_army_support
+		cost = 0
+		fire_only_once = no
+		visible = {
+			NOT = { has_country_flag = BUL_academy_graduated }
+			has_country_flag = BUL_auto_study_mil
+		}
+		complete_effect = {
+			custom_effect_tooltip = BUL_auto_study_mil_off_tt
+			hidden_effect = {
+				clr_country_flag = BUL_auto_study_mil
+				subtract_from_variable = { BUL_auto_study_count = 1 }
+				clamp_variable = { var = BUL_auto_study_count min = 0 }
+			}
+		}
+		ai_will_do = { base = 0 }
+	}
+
 	# ==================== 双向思考条决议（互斥、冷却30天、任一端满100锁定） ====================
 	BUL_academy_read_magna_carta = {
 		icon = generic_political_discourse

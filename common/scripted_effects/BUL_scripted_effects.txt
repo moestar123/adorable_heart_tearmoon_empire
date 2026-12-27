@@ -367,6 +367,11 @@ BUL_upgrade_army_tier_effect = {
 BUL_bad_end_collapse_effect = {
 	set_country_flag = BUL_tearmoon_bad_end_collapsed
 	clr_country_flag = BUL_academy_unlocked
+	clr_country_flag = BUL_auto_study_pol
+	clr_country_flag = BUL_auto_study_tech
+	clr_country_flag = BUL_auto_study_prod
+	clr_country_flag = BUL_auto_study_mil
+	set_variable = { BUL_auto_study_count = 0 }
 	set_politics = {
 		ruling_party = democratic
 		elections_allowed = no
@@ -406,6 +411,11 @@ BUL_academy_init_effect = {
 	set_variable = { BUL_academy_cram_uses = 0 }
 	set_variable = { BUL_academy_cram_charges = 0 }
 	set_variable = { BUL_academy_active_studies = 0 }
+	set_variable = { BUL_auto_study_count = 0 }
+	clr_country_flag = BUL_auto_study_pol
+	clr_country_flag = BUL_auto_study_tech
+	clr_country_flag = BUL_auto_study_prod
+	clr_country_flag = BUL_auto_study_mil
 	set_variable = { BUL_academy_adventure_step = 1 }
 
 	# 4 科目等级与当前进度（0→1需1次，1→2需2次，以此类推）
@@ -581,9 +591,94 @@ BUL_academy_advance_semester_effect = {
 	}
 	else = {
 		set_country_flag = BUL_academy_graduated
+		clr_country_flag = BUL_auto_study_pol
+		clr_country_flag = BUL_auto_study_tech
+		clr_country_flag = BUL_auto_study_prod
+		clr_country_flag = BUL_auto_study_mil
+		set_variable = { BUL_auto_study_count = 0 }
 		country_event = {
 			id = BUL_tearmoon.30
 		}
+	}
+}
+
+BUL_academy_try_auto_study_pol_effect = {
+	if = {
+		limit = {
+			has_country_flag = BUL_auto_study_pol
+			has_country_flag = BUL_academy_unlocked
+			NOT = { has_country_flag = BUL_academy_graduated }
+			NOT = { has_country_flag = BUL_tearmoon_bad_end_collapsed }
+			NOT = { has_decision = BUL_study_politics }
+			check_variable = { BUL_academy_active_studies < 2 }
+			NOT = { has_political_power < 15 }
+		}
+		add_political_power = -15
+		activate_decision = BUL_study_politics
+	}
+}
+
+BUL_academy_try_auto_study_tech_effect = {
+	if = {
+		limit = {
+			has_country_flag = BUL_auto_study_tech
+			has_country_flag = BUL_academy_unlocked
+			NOT = { has_country_flag = BUL_academy_graduated }
+			NOT = { has_country_flag = BUL_tearmoon_bad_end_collapsed }
+			NOT = { has_decision = BUL_study_tech }
+			check_variable = { BUL_academy_active_studies < 2 }
+			NOT = { has_political_power < 15 }
+		}
+		add_political_power = -15
+		activate_decision = BUL_study_tech
+	}
+}
+
+BUL_academy_try_auto_study_prod_effect = {
+	if = {
+		limit = {
+			has_country_flag = BUL_auto_study_prod
+			has_country_flag = BUL_academy_unlocked
+			NOT = { has_country_flag = BUL_academy_graduated }
+			NOT = { has_country_flag = BUL_tearmoon_bad_end_collapsed }
+			NOT = { has_decision = BUL_study_prod }
+			check_variable = { BUL_academy_active_studies < 2 }
+			NOT = { has_political_power < 20 }
+		}
+		add_political_power = -20
+		activate_decision = BUL_study_prod
+	}
+}
+
+BUL_academy_try_auto_study_mil_effect = {
+	if = {
+		limit = {
+			has_country_flag = BUL_auto_study_mil
+			has_country_flag = BUL_academy_unlocked
+			NOT = { has_country_flag = BUL_academy_graduated }
+			NOT = { has_country_flag = BUL_tearmoon_bad_end_collapsed }
+			NOT = { has_decision = BUL_study_mil }
+			check_variable = { BUL_academy_active_studies < 2 }
+			NOT = { has_political_power < 25 }
+		}
+		add_political_power = -25
+		activate_decision = BUL_study_mil
+	}
+}
+
+BUL_academy_auto_study_daily_effect = {
+	if = {
+		limit = {
+			has_country_flag = BUL_academy_unlocked
+			NOT = { has_country_flag = BUL_academy_graduated }
+			NOT = { has_country_flag = BUL_tearmoon_bad_end_collapsed }
+			exists = yes
+			check_variable = { BUL_auto_study_count > 0 }
+		}
+		BUL_academy_try_auto_study_pol_effect = yes
+		BUL_academy_try_auto_study_tech_effect = yes
+		BUL_academy_try_auto_study_prod_effect = yes
+		BUL_academy_try_auto_study_mil_effect = yes
 	}
 }
 

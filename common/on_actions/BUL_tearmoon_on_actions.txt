@@ -125,6 +125,18 @@ on_actions = {
 					}
 				}
 			}
+
+			# 5. 圣诺艾尔学院进修自动续期
+			if = {
+				limit = {
+					has_country_flag = BUL_academy_unlocked
+					NOT = { has_country_flag = BUL_academy_graduated }
+					NOT = { has_country_flag = BUL_tearmoon_bad_end_collapsed }
+					exists = yes
+					check_variable = { BUL_auto_study_count > 0 }
+				}
+				BUL_academy_auto_study_daily_effect = yes
+			}
 		}
 	}
 
